@@ -13,10 +13,24 @@
 
   var WA = "919680049176";
 
-  /* Apps Script public web-app URL — set this once Phase 2 is deployed.
-     Left empty the page still works end-to-end: the booking simply goes
-     straight to WhatsApp without being recorded first. */
-  var API = "";
+  /* ---------- clinic portal ----------
+     The portal records the booking and answers what times are still free.
+     Point PORTAL at your own deployment; the two paths under it are fixed.
+
+     Left blank, the page still works end to end exactly as before: the
+     booking goes straight to WhatsApp, and the wheel offers every time in the
+     opening window. Nothing here is a secret — the availability feed returns
+     free gaps and nothing else, never a patient, a name or a count. */
+  var PORTAL = "https://physiobeats-portal-h58z.vercel.app";
+  var API = PORTAL ? PORTAL + "/api/public/booking" : "";
+  var SLOTS_API = PORTAL ? PORTAL + "/api/public/slots" : "";
+
+  /* Which therapist the website books with.
+     Blank means the clinic's first therapist, which is the principal. Set an
+     id here only if bookings should go to somebody else. It must be ONE
+     therapist: pooling everybody would mean a colleague with an empty diary
+     makes every hour look free, and nothing would ever show as taken. */
+  var BOOK_WITH = "";
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -420,8 +434,12 @@
      window and removes times that have already passed today, so an invalid
      combination can never be selected in the first place. */
   var WHEEL_DAYS = 60;
-  var OPEN_MIN = 6 * 60;        // 06:00 — first bookable start (6:00 AM)
-  var CLOSE_MIN = 23 * 60 + 45; // 23:45 — last bookable start (11:45 PM)
+  /* The fallback window, used only until the clinic answers — and if it never
+     does. When the portal is reachable it decides, and these are ignored.
+     Kept in step with the portal's own "first/last appointment starts"
+     settings so a patient is never offered a time it would refuse. */
+  var OPEN_MIN = 6 * 60;   // 06:00 — first bookable start (6:00 AM)
+  var CLOSE_MIN = 23 * 60; // 23:00 — last bookable start (11:00 PM)
   var LEAD_MIN = 5;             // Minimum 5 minutes lead-time buffer
 
   var wheelHasChosen = false;
@@ -512,7 +530,91 @@
     if (iso !== isoOf(now)) return OPEN_MIN;
     return Math.max(OPEN_MIN, now.getHours() * 60 + now.getMinutes() + LEAD_MIN);
   }
-  function slotOk(iso, mins) { return mins >= minAllowed(iso) && mins <= CLOSE_MIN; }
+  /* ---------- what the clinic actually has free ----------
+     One entry per date: { state: "loading"|"ready"|"failed", set: {"09:00":1} }.
+     The times are start times the portal says a consultation will fit into, so
+     a slot with a patient already in it never reaches the wheel and cannot be
+     asked for.
+
+     Every column is built from slotOk, so consulting the clinic here is the
+     only change needed — hour, minute and AM/PM all follow from it. */
+  var avail = {};
+
+  /* Nothing is fetched until somebody actually opens the picker. Most visitors
+     never do, and a request per pageview would be paid for by all of them. */
+  var wheelEngaged = false;
+
+  function availFor(iso) {
+    if (!SLOTS_API || !iso || !wheelEngaged) return null;
+    if (avail[iso]) return avail[iso];
+
+    var entry = { state: "loading", set: {} };
+    avail[iso] = entry;
+
+    var url = SLOTS_API + "?date=" + encodeURIComponent(iso) +
+      (BOOK_WITH ? "&doctorId=" + encodeURIComponent(BOOK_WITH) : "");
+
+    fetch(url, { headers: { Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (data) {
+        var day = data && data.days && data.days[0];
+        /* One therapist, deliberately. Pooling everybody would let a colleague
+           with an empty diary make every hour look free. Without an explicit
+           id that is the first returned, which is the principal. */
+        var doc = day && day.doctors && day.doctors[0];
+        var slots = (doc && doc.consultation && doc.consultation.slots) || [];
+        entry.set = {};
+        slots.forEach(function (s) { entry.set[s] = 1; });
+        entry.state = "ready";
+        onAvailability(iso);
+      })
+      .catch(function () {
+        /* Fail open. A patient who cannot see any time at all is a booking
+           lost outright; one who asks for a time already taken is a message
+           the desk can answer. The wheel falls back to the opening window. */
+        entry.state = "failed";
+        onAvailability(iso);
+      });
+
+    return entry;
+  }
+
+  function onAvailability(iso) {
+    if (wheelSel.date !== iso) return;
+    syncWheel();
+  }
+
+  function paintWhenStatus() {
+    var el = document.getElementById("whenStatus");
+    if (!el) return;
+    var entry = SLOTS_API ? avail[wheelSel.date] : null;
+
+    if (!entry || entry.state === "failed") {
+      el.textContent = entry ? "Couldn't check the diary — showing all times." : "";
+      el.dataset.state = entry ? "warn" : "";
+      return;
+    }
+    if (entry.state === "loading") {
+      el.textContent = "Checking what's free…";
+      el.dataset.state = "";
+      return;
+    }
+    var free = hourOptions(wheelSel.date).length;
+    el.textContent = free
+      ? "Showing free times only."
+      : "Fully booked — please pick another day.";
+    el.dataset.state = free ? "ok" : "warn";
+  }
+
+  function slotOk(iso, mins) {
+    if (mins < minAllowed(iso) || mins > CLOSE_MIN) return false;
+
+    var entry = availFor(iso);
+    // Unknown yet, or the check failed: fall back to the opening window.
+    if (!entry || entry.state !== "ready") return true;
+
+    return entry.set[pad2(Math.floor(mins / 60)) + ":" + pad2(mins % 60)] === 1;
+  }
 
   function minuteOptions(iso, h12, ampm) {
     var base = to24(h12, ampm) * 60, out = [];
@@ -688,6 +790,7 @@
     var out = document.getElementById("whenValue");
     if (out) out.textContent = (wheelHasChosen && wheelText()) ? wheelText() : "Tap to choose date & time";
     if (wheelHasChosen && wheelText()) clearInvalid(document.getElementById("whenToggle"));
+    paintWhenStatus();
     updatePreview();
   }
   function wheelText() {
@@ -849,7 +952,17 @@
     var toggle = document.getElementById("whenToggle");
     var done = document.getElementById("whenDone");
     if (!toggle) return;
-    toggle.addEventListener("click", function () { setWhenOpen(!whenOpen); });
+    toggle.addEventListener("click", function () {
+      var opening = !whenOpen;
+      setWhenOpen(opening);
+      /* First open is when the clinic is asked what is free. Doing it here
+         rather than on page load keeps a request off every visitor who never
+         books. */
+      if (opening && !wheelEngaged) {
+        wheelEngaged = true;
+        syncWheel();
+      }
+    });
     if (done) {
       done.addEventListener("click", function () {
         wheelHasChosen = true;

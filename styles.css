@@ -2579,6 +2579,28 @@ fieldset.field legend {
   display: none;
 }
 
+/* Says whether the times shown are the clinic's real free ones, or the plain
+   opening window because the diary could not be reached. Hidden while empty,
+   so it takes no space until there is something to say. */
+.when-status {
+  margin: 12px 0 0;
+  font: 500 12.5px/1.4 var(--f-body);
+  color: var(--ink-3, #6b7280);
+  text-align: center;
+}
+
+.when-status:empty {
+  display: none;
+}
+
+.when-status[data-state="ok"] {
+  color: var(--teal);
+}
+
+.when-status[data-state="warn"] {
+  color: #b4530f;
+}
+
 .when-done {
   width: 100%;
   margin-top: 14px;

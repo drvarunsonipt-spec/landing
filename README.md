@@ -53,10 +53,52 @@ An audit of V3 found the funnel, not the design, was the problem:
    and `privacy.html` (canonical, `og:image`, `twitter:image`, JSON-LD).
 2. **Fill in `privacy.html`** — publication date, grievance email, retention
    period. It is a working draft, not legal advice; have it reviewed.
-3. **Deploy the backend** and set the `API` constant in `script.js` *and*
-   `review.html`. Without it the site still works; bookings just aren't recorded.
+3. **Check `PORTAL` in `script.js`** points at the live clinic portal, and set
+   the `API` constant in `review.html`. Without `PORTAL` the site still works;
+   bookings just aren't recorded and every time is offered. See below.
 4. **Re-encode `assets/og-image.png`** (380 KB) to JPEG/WebP at ~40–60 KB and
    save it as `assets/og-image.jpg` — the meta tags already point at `.jpg`.
+
+## The picker only offers times the clinic actually has free
+
+The date/time wheel used to generate every 15-minute mark between 6 AM and
+11:45 PM from nothing but the clock. It now asks the portal, so a slot with a
+patient already in it never reaches the wheel and cannot even be enquired
+about.
+
+Two constants at the top of `script.js` control it:
+
+```js
+var PORTAL    = "https://…";  // the clinic portal. Blank = old behaviour.
+var BOOK_WITH = "";           // therapist id. Blank = the first, i.e. the principal.
+```
+
+**Only ever one therapist.** Pooling everybody would mean a colleague with an
+empty diary makes every hour look free, and nothing would ever show as taken.
+
+**How it hangs together.** `slotOk()` is the single gate every column is built
+from — date, hour, minute and AM/PM all derive from it — so consulting the
+clinic there is the only change needed. Availability is fetched per date and
+cached, and only from the moment somebody first opens the picker: most
+visitors never do, and a request on every pageview would be paid for by all of
+them.
+
+**It fails open.** If the portal cannot be reached the wheel falls back to the
+plain opening window and says so under the picker. A patient who can see no
+times at all is a booking lost outright; one who asks for a time already taken
+is a message the front desk can answer.
+
+**Nothing sensitive crosses the wire.** The feed returns free gaps and nothing
+else — never a name, a phone number, an appointment or even a count of them.
+There is no key because there cannot be one: this is public JavaScript, and any
+key in it is readable by anyone who opens developer tools. What protects it is
+that there is nothing worth taking, plus a 60-day cap and edge caching on the
+portal side.
+
+**What this does NOT do.** Two visitors can still ask for the same slot within
+seconds of each other, because the page only checks when it loads the times.
+Stopping that needs a check at the moment of submission, which is not built —
+see `docs/BOOKING-INTEGRATION.md` in the portal repo.
 
 ## The one number on the page
 
