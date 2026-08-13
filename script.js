@@ -21,7 +21,7 @@
      booking goes straight to WhatsApp, and the wheel offers every time in the
      opening window. Nothing here is a secret — the availability feed returns
      free gaps and nothing else, never a patient, a name or a count. */
-  var PORTAL = "https://physiobeats-portal-h58z.vercel.app";
+  var PORTAL = "https://pbms.physiobeats.co.in";
   var API = PORTAL ? PORTAL + "/api/public/booking" : "";
   var SLOTS_API = PORTAL ? PORTAL + "/api/public/slots" : "";
 
