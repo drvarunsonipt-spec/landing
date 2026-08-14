@@ -49,15 +49,15 @@ An audit of V3 found the funnel, not the design, was the problem:
 
 ## ⚠ Before this goes live
 
-1. **Set the domain.** Replace `https://drvarunsoni.in` throughout `index.html`
+1. **Set the domain.** The production URL is `https://physiobeats.co.in`; keep it consistent throughout `index.html`
    and `privacy.html` (canonical, `og:image`, `twitter:image`, JSON-LD).
 2. **Fill in `privacy.html`** — publication date, grievance email, retention
    period. It is a working draft, not legal advice; have it reviewed.
 3. **Check `PORTAL` in `script.js`** points at the live clinic portal, and set
    the `API` constant in `review.html`. Without `PORTAL` the site still works;
    bookings just aren't recorded and every time is offered. See below.
-4. **Re-encode `assets/og-image.png`** (380 KB) to JPEG/WebP at ~40–60 KB and
-   save it as `assets/og-image.jpg` — the meta tags already point at `.jpg`.
+4. **Keep `assets/og-image-v2.png` available publicly.** It is the 1200×630
+   WhatsApp, Open Graph and X link-preview image referenced by the meta tags.
 
 ## The picker only offers times the clinic actually has free
 

@@ -19,7 +19,7 @@ var TAB_REVIEWS  = 'Reviews';
 var EVENT_MINUTES = 45;
 
 // Used to build the review link you send after a session.
-var SITE_URL = 'https://drvarunsoni.in';
+var SITE_URL = 'https://physiobeats.co.in';
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Admin')

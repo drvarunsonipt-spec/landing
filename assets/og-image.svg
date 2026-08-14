@@ -12,7 +12,7 @@
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
 
-  <!-- physioBeats logo -->
+  <!-- PhysioBeats logo -->
   <g transform="translate(90,80)">
     <rect x="0" y="0" width="12" height="52" rx="6" fill="#F36A18"/>
     <rect x="20" y="11" width="12" height="34" rx="6" fill="#E51B10"/>
@@ -20,7 +20,7 @@
     <rect x="60" y="8" width="12" height="18" rx="6" fill="#F36A18"/>
     <rect x="60" y="31" width="12" height="18" rx="6" fill="#F36A18"/>
   </g>
-  <text x="186" y="122" fill="#ffffff" font-size="34" font-weight="700">physioBeats</text>
+  <text x="186" y="122" fill="#ffffff" font-size="34" font-weight="700">PhysioBeats</text>
   <text x="186" y="152" fill="#6fd0d3" font-size="18" font-weight="600" letter-spacing="3">ONLINE PHYSIOTHERAPY</text>
 
   <text x="90" y="320" fill="#ffffff" font-size="92" font-weight="800" letter-spacing="-2">Expert care.</text>
