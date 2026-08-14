@@ -779,13 +779,14 @@ html.theme-anim *::after {
 }
 
 .brand__logo {
-  width: 44px;
+  width: 50px;
   height: 44px;
   flex: none;
-  color: var(--heading);
+  object-fit: contain;
 }
 
 .brand__name {
+  display: block;
   font: 700 18px/1.06 var(--f-head);
   color: var(--heading);
   letter-spacing: -.01em;
