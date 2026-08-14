@@ -3339,7 +3339,47 @@ html.shotmode .scroll-cue {
 }
 
 @media (max-width: 480px) {
+  .site-header .container {
+    gap: 8px;
+  }
+
+  .site-header .brand {
+    gap: 8px;
+    flex: 0 1 auto;
+  }
+
+  .site-header .brand__logo {
+    width: 42px;
+    height: 38px;
+  }
+
+  .site-header .brand__name {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    flex: none;
+    gap: 6px;
+  }
+
+  .theme-btn,
+  .menu-btn,
+  .header-actions .btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border-radius: 14px;
+  }
+
   .brand__tag {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .header-actions .btn {
     display: none;
   }
 }
