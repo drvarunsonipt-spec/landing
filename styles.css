@@ -3378,6 +3378,39 @@ html.shotmode .scroll-cue {
   }
 }
 
+/* Contextual submit action: follows the visitor through the booking section,
+   then gets out of the way when the inline form button is visible. */
+.book-float-submit {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  z-index: 315;
+  width: min(520px, calc(100vw - 32px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, calc(100% + 42px));
+  transition: opacity .25s var(--ease), transform .35s var(--spring), visibility .25s;
+}
+
+.book-float-submit.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.book-float-submit .btn {
+  min-height: 58px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 12px 34px rgba(0, 0, 0, .3);
+}
+
+body.booking-active .wa-fab {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 @media (max-width: 340px) {
   .header-actions .btn {
     display: none;
@@ -3527,7 +3560,7 @@ html.shotmode .scroll-cue {
   display: grid;
   place-items: center;
   box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45);
-  transition: transform 0.25s var(--spring, ease), box-shadow 0.25s var(--ease, ease);
+  transition: transform 0.25s var(--spring, ease), box-shadow 0.25s var(--ease, ease), opacity .2s var(--ease, ease), visibility .2s;
   text-decoration: none;
 }
 
@@ -3593,6 +3626,16 @@ html.shotmode .scroll-cue {
 }
 
 @media (max-width: 768px) {
+  .book-float-submit {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .book-float-submit .btn {
+    min-height: 54px;
+    padding-inline: 18px;
+    font-size: 15px;
+  }
+
   .wa-fab {
     bottom: 80px;
     right: 18px;

@@ -38,10 +38,9 @@ An audit of V3 found the funnel, not the design, was the problem:
   it can only be scrolled deliberately; the summary row shows the chosen slot.
   Each detent fires an 8 ms `navigator.vibrate` tick — Android Chrome only, since
   iOS Safari has never shipped the Vibration API.
-- **New fields**: age, gender, email (optional — only used to send a calendar
-  invite if given), and a required consent checkbox. No phone field: the
-  booking arrives as a WhatsApp message from the patient's own number, so the
-  practice already has their contact the moment it lands.
+- **New fields**: age, gender, WhatsApp number, email (optional — only used to
+  send a calendar invite if given), and a required consent checkbox. The
+  WhatsApp number is included in the pre-filled message and booking record.
 - **Admin panel** with Google sign-in, calendar invites and review moderation —
   see [`apps-script/SETUP.md`](apps-script/SETUP.md).
 - **`privacy.html`** — age, gender and symptom text are sensitive personal data

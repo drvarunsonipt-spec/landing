@@ -58,7 +58,7 @@
     href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 
   <script type="application/ld+json">
   {
@@ -982,10 +982,18 @@
                 </div>
               </div>
 
-              <div class="field">
-                <label for="a-email">Email <span class="opt">(optional)</span></label>
-                <input id="a-email" name="email" type="email" autocomplete="email"
-                  placeholder="Submit your email to get a calendar invite" />
+              <div class="two-col contact-cols">
+                <div class="field">
+                  <label for="a-phone">WhatsApp Number <span class="req">*</span></label>
+                  <input id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                    maxlength="20" placeholder="e.g. +91 98765 43210" aria-describedby="a-phone-hint" required />
+                  <span class="field__hint" id="a-phone-hint">Include the country code if outside India.</span>
+                </div>
+                <div class="field">
+                  <label for="a-email">Email <span class="opt">(optional)</span></label>
+                  <input id="a-email" name="email" type="email" autocomplete="email"
+                    placeholder="For your calendar invite" />
+                </div>
               </div>
 
               <fieldset class="field">
@@ -1065,7 +1073,7 @@
               <button class="btn btn--wa btn--lg btn--block" type="submit" id="apptSubmit">
                 <svg class="ic">
                   <use href="#ic-wa" />
-                </svg> Book Free Consultation
+                </svg> Send Details on WhatsApp
               </button>
               <p class="form-status" id="apptStatus" role="status" aria-live="polite"></p>
               <p class="form-note">Opens WhatsApp with your request pre-filled — send it to confirm your slot.</p>
@@ -1127,6 +1135,15 @@
     </div>
   </footer>
 
+  <!-- Contextual booking action: shown only while the booking section is in view. -->
+  <div class="book-float-submit" id="bookFloatSubmit" aria-hidden="true">
+    <button class="btn btn--wa btn--lg btn--block" type="submit" form="apptForm" id="apptFloatSubmit">
+      <svg class="ic">
+        <use href="#ic-wa" />
+      </svg> Send Details on WhatsApp
+    </button>
+  </div>
+
   <!-- Floating Call Quick Button -->
   <a class="wa-fab call-fab" href="tel:+919680049176" aria-label="Call now">
     <svg class="ic">
@@ -1153,7 +1170,7 @@
     </a>
   </div>
 
-  <script src="script.js?v=13" defer></script>
+  <script src="script.js?v=15" defer></script>
 </body>
 
 </html>

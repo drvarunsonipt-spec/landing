@@ -32,9 +32,9 @@ function sh_(name) {
 }
 
 /* ---------- bookings ----------
-   Column layout (no phone — see public/Code.gs for why):
+   Column layout:
    0 timestamp, 1 name, 2 age, 3 gender, 4 email, 5 date, 6 time,
-   7 concern, 8 issue, 9 status, 10 source, 11 reviewToken */
+   7 concern, 8 issue, 9 status, 10 source, 11 reviewToken, 12 WhatsApp number */
 function listBookings() {
   var sh = sh_(TAB_BOOKINGS);
   if (!sh) return [];
@@ -47,7 +47,7 @@ function listBookings() {
       timestamp: r[0] ? Utilities.formatDate(new Date(r[0]), Session.getScriptTimeZone(), 'd MMM, HH:mm') : '',
       name: r[1], age: r[2], gender: r[3], email: r[4],
       date: r[5], time: r[6], concern: r[7], issue: r[8],
-      status: r[9], source: r[10], token: r[11]
+      status: r[9], source: r[10], token: r[11], phone: r[12]
     });
   }
   return out.reverse();                 // newest first
@@ -63,21 +63,17 @@ function parseWhen_(dateStr, timeStr) {
   return new Date(+d[0], +d[1] - 1, +d[2], h, parseInt(m[2], 10), 0, 0);
 }
 
-/* One click: real Google Calendar invite to the patient and to you, status
-   flipped. There is no phone number on file — the patient's booking arrived
-   as a WhatsApp message from their own number, so the confirmation reply
-   goes in that same existing thread. This hands back the message text to
-   paste there rather than a wa.me link (which needs a number we don't have). */
+/* One click: real Google Calendar invite to the patient and to you, status flipped. */
 function confirmBooking(row) {
   var sh = sh_(TAB_BOOKINGS);
-  var r = sh.getRange(row, 1, 1, 12).getValues()[0];
+  var r = sh.getRange(row, 1, 1, 13).getValues()[0];
   var name = r[1], email = r[4];
   var start = parseWhen_(r[5], r[6]);
   var end = new Date(start.getTime() + EVENT_MINUTES * 60000);
 
   var opts = {
     description: 'Free online physiotherapy consultation.\n\n' +
-                 'Patient: ' + name + '\nAge: ' + r[2] + '\nGender: ' + r[3] +
+                 'Patient: ' + name + '\nAge: ' + r[2] + '\nGender: ' + r[3] + '\nWhatsApp: ' + r[12] +
                  '\nConcern: ' + r[7] + '\n\nDescribed issue:\n' + r[8]
   };
   if (email && /@/.test(email)) {

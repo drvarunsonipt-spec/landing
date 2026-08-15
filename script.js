@@ -61,6 +61,7 @@
     initGenderSeg();
     initWheel();
     initApptForm();
+    initBookingFloat();
     initReviews();
     initCounters();
 
@@ -995,6 +996,7 @@
     var details = [];
     var name = fieldVal(form, "name");
     var age = fieldVal(form, "age");
+    var phone = fieldVal(form, "phone");
     var concern = fieldVal(form, "concern");
     var preferred = wheelText();
     var issue = fieldVal(form, "issue");
@@ -1002,6 +1004,7 @@
     if (name) details.push("Name: " + name);
     if (age) details.push("Age: " + age);
     if (g) details.push("Gender: " + g.value);
+    if (phone) details.push("WhatsApp: " + phone);
     if (email) details.push("Email: " + email);
     if (concern) details.push("Concern: " + concern);
     if (preferred) details.push("Preferred: " + preferred);
@@ -1050,14 +1053,22 @@
   function clearInvalid(el) {
     if (el) {
       el.removeAttribute("aria-invalid");
-      el.removeAttribute("aria-describedby");
+      var descriptions = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (id) {
+        return id && id !== "apptStatus";
+      });
+      if (descriptions.length) el.setAttribute("aria-describedby", descriptions.join(" "));
+      else el.removeAttribute("aria-describedby");
       el.classList.remove("is-invalid");
     }
   }
   function markInvalid(el, statusId) {
     if (el) {
       el.setAttribute("aria-invalid", "true");
-      if (statusId) el.setAttribute("aria-describedby", statusId);
+      if (statusId) {
+        var descriptions = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (descriptions.indexOf(statusId) === -1) descriptions.push(statusId);
+        el.setAttribute("aria-describedby", descriptions.join(" "));
+      }
       el.classList.add("is-invalid");
     }
   }
@@ -1094,15 +1105,18 @@
 
       var nameEl = form.elements["name"],
         ageEl = form.elements["age"],
+        phoneEl = form.elements["phone"],
         emailEl = form.elements["email"],
         concernEl = form.elements["concern"],
         issueEl = form.elements["issue"],
         consentEl = form.elements["consent"];
 
-      var allCheckable = [nameEl, ageEl, emailEl, concernEl, issueEl, consentEl, genderSeg, whenToggle];
+      var allCheckable = [nameEl, ageEl, phoneEl, emailEl, concernEl, issueEl, consentEl, genderSeg, whenToggle];
       allCheckable.forEach(clearInvalid);
 
       var name = (nameEl.value || "").trim();
+      var phone = (phoneEl.value || "").trim();
+      var phoneDigits = phone.replace(/\D/g, "");
       var email = (emailEl.value || "").trim();
       var age = parseInt(ageEl.value, 10);
       var gender = form.querySelector('input[name="gender"]:checked');
@@ -1121,6 +1135,11 @@
         markInvalid(ageEl, "apptStatus");
         invalidElements.push(ageEl);
         if (!firstFailMsg) firstFailMsg = "Please enter a valid age.";
+      }
+      if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+        markInvalid(phoneEl, "apptStatus");
+        invalidElements.push(phoneEl);
+        if (!firstFailMsg) firstFailMsg = "Please enter a valid WhatsApp number.";
       }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         markInvalid(emailEl, "apptStatus");
@@ -1180,7 +1199,7 @@
       }
 
       record({
-        name: name, age: age, gender: gender.value, email: email,
+        name: name, age: age, gender: gender.value, phone: phone, email: email,
         date: wheelSel.date,
         time: wheelSel.hour + ":" + pad2(wheelSel.minute) + " " + wheelSel.ampm,
         concern: concern, issue: issue, source: lastCta
@@ -1189,6 +1208,28 @@
       openWhatsApp(apptMessage());
       status.dataset.state = "ok";
       status.textContent = "Opening WhatsApp — press send to confirm. ✓";
+    });
+  }
+
+  /* Keep the form's WhatsApp handoff within reach while the booking section
+     is visible. Hide it once the inline submit button itself is on screen. */
+  function initBookingFloat() {
+    var book = document.getElementById("book");
+    var floating = document.getElementById("bookFloatSubmit");
+    var inlineSubmit = document.getElementById("apptSubmit");
+    if (!book || !floating || !inlineSubmit) return;
+
+    onScroll(function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var bookRect = book.getBoundingClientRect();
+      var submitRect = inlineSubmit.getBoundingClientRect();
+      var sectionVisible = bookRect.top < vh && bookRect.bottom > 0;
+      var inlineVisible = submitRect.top < vh && submitRect.bottom > 0;
+      var show = sectionVisible && !inlineVisible;
+
+      document.body.classList.toggle("booking-active", sectionVisible);
+      floating.classList.toggle("is-visible", show);
+      floating.setAttribute("aria-hidden", show ? "false" : "true");
     });
   }
 

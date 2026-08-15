@@ -14,11 +14,9 @@ var TAB_REVIEWS    = 'Reviews';
 var MAX_PER_WINDOW = 5;          // submissions allowed per IP-ish key
 var WINDOW_SECONDS = 3600;
 
-/* No phone column: the booking arrives as a WhatsApp message from the
-   patient's own number, so the practice already has their contact the moment
-   it lands — asking for it again in the form would be redundant. */
 var BOOKING_COLS = ['timestamp', 'name', 'age', 'gender', 'email',
-                    'date', 'time', 'concern', 'issue', 'status', 'source', 'reviewToken'];
+                    'date', 'time', 'concern', 'issue', 'status', 'source', 'reviewToken',
+                    'whatsappNumber'];
 var REVIEW_COLS  = ['timestamp', 'token', 'name', 'city', 'rating', 'text', 'status'];
 
 function json_(obj) {
@@ -33,6 +31,14 @@ function sheet_(name, cols) {
     sh = ss.insertSheet(name);
     sh.appendRow(cols);
     sh.setFrozenRows(1);
+  } else {
+    // Extend older booking sheets safely when new columns are introduced.
+    var current = sh.getRange(1, 1, 1, cols.length).getValues()[0];
+    var needsHeaderUpdate = false;
+    for (var i = 0; i < cols.length; i++) {
+      if (String(current[i] || '') !== cols[i]) { needsHeaderUpdate = true; break; }
+    }
+    if (needsHeaderUpdate) sh.getRange(1, 1, 1, cols.length).setValues([cols]);
   }
   return sh;
 }
@@ -78,13 +84,16 @@ function doPost(e) {
     if (body.action === 'review') return submitReview_(body);
 
     var name  = str_(body.name, 120);
+    var phone = str_(body.phone, 40);
     var email = str_(body.email, 160);   // optional — may be blank
-    if (!name) return json_({ ok: false, error: 'invalid' });
+    var phoneDigits = phone.replace(/\D/g, '');
+    if (!name || phoneDigits.length < 10 || phoneDigits.length > 15) {
+      return json_({ ok: false, error: 'invalid' });
+    }
 
-    // Crude rate limit. Apps Script cannot see the client IP and there's no
-    // phone field to key on, so this uses email when given, else name —
-    // weaker than a phone key, but the honeypot above catches most bots.
-    var key = 'rl_' + str_(email || name, 60).toLowerCase();
+    // Apps Script cannot see the client IP, so use the submitted WhatsApp
+    // number as a stable key for a basic replay limit.
+    var key = 'rl_' + phoneDigits;
     var cache = CacheService.getScriptCache();
     var seen = Number(cache.get(key) || 0);
     if (seen >= MAX_PER_WINDOW) return json_({ ok: false, error: 'rate_limited' });
@@ -104,7 +113,8 @@ function doPost(e) {
       str_(body.issue, 2000),
       'pending',
       str_(body.source, 40),
-      token
+      token,
+      phone
     ]);
 
     return json_({ ok: true });

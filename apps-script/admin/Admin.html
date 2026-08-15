@@ -84,6 +84,7 @@
         '<div class="top"><div>' +
           '<div class="who">' + esc(x.name) + '</div>' +
           '<div class="meta">' + esc(x.age) + ' · ' + esc(x.gender) +
+            (x.phone ? ' · WhatsApp ' + esc(x.phone) : '') +
             (x.email ? ' · ' + esc(x.email) : ' · no email given') + '</div>' +
           '<div class="meta">' + esc(x.concern) + ' · via ' + esc(x.source || '—') +
             ' · received ' + esc(x.timestamp) + '</div>' +
@@ -119,9 +120,6 @@
   function confirmIt(row, btn) {
     btn.disabled = true; btn.textContent = 'Working…';
     google.script.run.withSuccessHandler(function (res) {
-      // No phone on file — the patient already messaged us on WhatsApp to
-      // book, so the reply belongs in that same thread, not a fresh wa.me
-      // link (which needs a number we don't have).
       document.getElementById('out' + row).innerHTML =
         '<div class="note">' +
           (res.invited ? 'Calendar invite sent to the patient and added to your calendar.'
