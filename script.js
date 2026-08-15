@@ -966,10 +966,19 @@
     });
     if (done) {
       done.addEventListener("click", function () {
+        // This button is the final form action. Commit the visible wheel values
+        // before the form's submit handler validates and opens WhatsApp.
         wheelHasChosen = true;
         syncWheel();
         setWhenOpen(false);
-        toggle.focus({ preventScroll: true });
+        var form = done.form || document.getElementById("apptForm");
+        if (!form) return;
+        if (typeof form.requestSubmit === "function") {
+          form.requestSubmit();
+        } else {
+          var submit = document.getElementById("apptSubmit");
+          if (submit) submit.click();
+        }
       });
     }
   }
@@ -1079,6 +1088,7 @@
     var status = document.getElementById("apptStatus");
     var genderSeg = document.getElementById("genderSeg");
     var whenToggle = document.getElementById("whenToggle");
+    var consentEl = form.elements["consent"];
 
     ["input", "change"].forEach(function (ev) { form.addEventListener(ev, updatePreview); });
     updatePreview();
@@ -1108,8 +1118,7 @@
         phoneEl = form.elements["phone"],
         emailEl = form.elements["email"],
         concernEl = form.elements["concern"],
-        issueEl = form.elements["issue"],
-        consentEl = form.elements["consent"];
+        issueEl = form.elements["issue"];
 
       var allCheckable = [nameEl, ageEl, phoneEl, emailEl, concernEl, issueEl, consentEl, genderSeg, whenToggle];
       allCheckable.forEach(clearInvalid);

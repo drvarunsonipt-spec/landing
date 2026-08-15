@@ -2136,6 +2136,20 @@ html.menu-open,
   padding: clamp(26px, 4vw, 44px);
 }
 
+/* Grid and fieldset items otherwise keep their min-content width on some
+   mobile browsers, allowing the four-column time wheel to widen the card. */
+.book__grid,
+.book__grid > *,
+#apptForm,
+.two-col,
+.two-col > *,
+.wheel-field,
+.when-panel,
+.wheel,
+.wheel__col {
+  min-width: 0;
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -2207,6 +2221,7 @@ fieldset.field {
   border: 0;
   padding: 0;
   margin: 0 0 18px;
+  min-inline-size: 0;
 }
 
 fieldset.field legend {
@@ -2610,10 +2625,24 @@ fieldset.field legend {
   min-height: 44px;
   border: 0;
   border-radius: 12px;
-  background: var(--teal);
+  background: linear-gradient(180deg, #0E9450, var(--wa-btn) 60%);
   color: #fff;
   font: 600 14.5px/1 var(--f-body);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.when-done:hover {
+  background: linear-gradient(180deg, #0D8A4A, var(--wa-btn-hover) 60%);
+}
+
+.when-done .ic {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
 }
 
 .when-done:focus-visible {
@@ -3222,6 +3251,19 @@ html.shotmode .scroll-cue {
     padding-inline: 20px;
   }
 
+  .book .container {
+    padding-inline: 12px;
+  }
+
+  .book__card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .book__grid {
+    padding: 20px 14px;
+  }
+
   .svc-grid {
     grid-template-columns: 1fr;
   }
@@ -3305,9 +3347,9 @@ html.shotmode .scroll-cue {
   /* The date column carries the longest string ("Wed, 23 Sept" ≈ 102px), so it
      gets the extra room; hour/minute/AM-PM never exceed two glyphs. */
   .wheel {
-    grid-template-columns: 2.4fr 1fr 1fr 1fr;
+    grid-template-columns: minmax(0, 2.4fr) repeat(3, minmax(0, 1fr));
     gap: 2px;
-    padding: 0 6px;
+    padding: 0 4px;
   }
 
   .when-toggle {
@@ -3330,11 +3372,13 @@ html.shotmode .scroll-cue {
   }
 
   .when-panel {
-    padding: 12px;
+    padding: 10px 8px;
   }
 
   .wheel__opt {
-    font-size: 14px;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
   }
 }
 

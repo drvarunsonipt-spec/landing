@@ -58,7 +58,7 @@
     href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 
   <script type="application/ld+json">
   {
@@ -1014,10 +1014,26 @@
                 </select>
               </div>
 
-              <!-- Collapsed by default. The wheel is a nested scroll container, so
-                 leaving it open in the middle of a long page means every thumb
-                 drag that lands on it scrolls the wheel instead of the page.
-                 Behind a disclosure it can only be scrolled deliberately. -->
+              <div class="field">
+                <label for="a-issue">What's troubling you? <span class="req">*</span></label>
+                <textarea id="a-issue" name="issue"
+                  placeholder="Briefly describe the issue — where it hurts, since when, and what makes it worse."
+                  required></textarea>
+              </div>
+
+
+              <div class="field field--consent">
+                <label class="consent">
+                  <input id="a-consent" name="consent" type="checkbox" required />
+                  <span>I agree that my details and description of symptoms will be used to arrange
+                    and deliver my consultation, as set out in the
+                    <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <span
+                      class="req">*</span></span>
+                </label>
+              </div>
+
+              <!-- Kept as the final form step: after choosing a slot, the action
+                 below validates the completed form and opens WhatsApp. -->
               <fieldset class="field wheel-field" id="whenFs">
                 <legend>Preferred Date &amp; Time <span class="req">*</span></legend>
 
@@ -1048,27 +1064,14 @@
                     <div class="wheel__col" data-wheel="ampm" tabindex="0" role="listbox" aria-label="AM or PM"></div>
                   </div>
                   <p class="when-status" id="whenStatus" role="status" aria-live="polite"></p>
-                  <button type="button" class="when-done" id="whenDone">Done</button>
+                  <button type="button" class="when-done" id="whenDone">
+                    <svg class="ic" aria-hidden="true">
+                      <use href="#ic-wa" />
+                    </svg>
+                    Done &amp; Send on WhatsApp
+                  </button>
                 </div>
               </fieldset>
-
-              <div class="field">
-                <label for="a-issue">What's troubling you? <span class="req">*</span></label>
-                <textarea id="a-issue" name="issue"
-                  placeholder="Briefly describe the issue — where it hurts, since when, and what makes it worse."
-                  required></textarea>
-              </div>
-
-
-              <div class="field field--consent">
-                <label class="consent">
-                  <input id="a-consent" name="consent" type="checkbox" required />
-                  <span>I agree that my details and description of symptoms will be used to arrange
-                    and deliver my consultation, as set out in the
-                    <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <span
-                      class="req">*</span></span>
-                </label>
-              </div>
 
               <button class="btn btn--wa btn--lg btn--block" type="submit" id="apptSubmit">
                 <svg class="ic">
@@ -1170,7 +1173,7 @@
     </a>
   </div>
 
-  <script src="script.js?v=15" defer></script>
+  <script src="script.js?v=16" defer></script>
 </body>
 
 </html>
