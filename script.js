@@ -641,7 +641,7 @@
       return;
     }
     if (entries.some(function (entry) { return entry && entry.state === "loading"; })) {
-      el.textContent = "Checking what's free…";
+      el.textContent = "Checking availability…";
       el.dataset.state = "";
       return;
     }
@@ -662,7 +662,7 @@
     var chosen = wheelHasChosen ? selectedSlotRecord() : null;
     el.textContent = (chosen && !onClinicClock(new Date(chosen.startMs)))
       ? "That is " + clinicSlotText(chosen) + " at the clinic."
-      : "Showing free times in " + tzLabel(patientTimeZone) + ".";
+      : "Showing available times in " + tzLabel(patientTimeZone) + ".";
     el.dataset.state = "ok";
   }
 
@@ -1103,7 +1103,7 @@
     if (!form) return "";
     var g = form.querySelector('input[name="gender"]:checked');
     var email = fieldVal(form, "email");
-    var lines = ["Hi Dr. Varun, I'd like to book a free consultation. 🗓"];
+    var lines = ["Hi Dr. Varun, I'd like to book a consultation. 🗓"];
 
     var details = [];
     var name = fieldVal(form, "name");

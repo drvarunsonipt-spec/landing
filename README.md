@@ -70,6 +70,17 @@ India.
   advice still stands and is recorded below.
 - **`404.html`**, breadcrumb / FAQ / practitioner structured data, and one
   cache-busting version across the whole site rather than two.
+- **The free-consultation offer is gone.** Every CTA now reads "Book a
+  consultation"; the price claims that travelled with it — "no payment", "no
+  card", the "Is the first consultation free?" FAQ — are gone from the copy,
+  the `<title>`, the Open Graph and Twitter descriptions, the JSON-LD, the
+  prefilled WhatsApp message and the legacy Apps Script calendar invite. The
+  wheel's own "free" strings meant *unbooked* and now say "available", which
+  is what they always meant and can no longer be misread as a price.
+- **The header CTA is no longer a blank button on a phone.** Its label sits in
+  a span that is `display:none` below 900px, and on the content pages — whose
+  button has no icon inside it — that left an empty green rectangle. A short
+  "Book" takes over at that width, and an `aria-label` names the link.
 
 ## What was new in V5
 
@@ -89,7 +100,11 @@ India.
 
 ## V4 booking foundations retained
 
-- **Free consultation** is the offer everywhere — hero, header, cards, footer.
+- **A consultation** is the offer everywhere — hero, header, cards, footer.
+  The site makes no claim about price. There is no "free", no "no payment",
+  no "no card" anywhere in the copy, the metadata or the schema, and the FAQ
+  carries no cost question. Fees are whatever you tell the patient on
+  WhatsApp once the request arrives.
 - **Every booking CTA leads to the form**, not to an empty WhatsApp thread, so
   every conversation starts with the patient's details already in hand. Service
   cards additionally pre-select the matching concern. The one direct WhatsApp
@@ -125,10 +140,10 @@ India.
    patients live review it, and fill in the grievance email and retention
    period. The warning used to sit on the page itself, in front of patients;
    it belongs here instead.
-2. **Confirm the consultation length.** The site states a **30-minute** free
+2. **Confirm the consultation length.** The site states a **30-minute**
    consultation, taken from `consultationMin` in the portal's own slots feed.
-   Three lines say it — `index.html`, `book.html`, `faq.html` (page copy and
-   its FAQ schema). Change all four if the practice offers something else.
+   Two lines say it — `index.html` and `book.html`. Change both if the practice
+   offers something else.
 3. **Set the domain.** The production URL is `https://physiobeats.co.in`; every
    page's canonical, `og:*`, `twitter:*` and JSON-LD already point at it.
 4. **Check `PORTAL` in `script.js`** points at the live clinic portal. Without

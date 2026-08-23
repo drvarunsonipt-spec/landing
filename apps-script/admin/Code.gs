@@ -72,7 +72,7 @@ function confirmBooking(row) {
   var end = new Date(start.getTime() + EVENT_MINUTES * 60000);
 
   var opts = {
-    description: 'Free online physiotherapy consultation.\n\n' +
+    description: 'Online physiotherapy consultation.\n\n' +
                  'Patient: ' + name + '\nAge: ' + r[2] + '\nGender: ' + r[3] + '\nWhatsApp: ' + r[12] +
                  '\nConcern: ' + r[7] + '\n\nDescribed issue:\n' + r[8]
   };
@@ -81,13 +81,13 @@ function confirmBooking(row) {
     opts.sendInvites = true;
   }
   CalendarApp.getDefaultCalendar()
-    .createEvent('Free consultation — ' + name, start, end, opts);
+    .createEvent('Consultation — ' + name, start, end, opts);
 
   sh.getRange(row, 10).setValue('confirmed');
 
   var when = Utilities.formatDate(start, Session.getScriptTimeZone(), 'EEE d MMM') + ' at ' + r[6];
   var invited = !!(email && /@/.test(email));
-  var msg = 'Hi ' + name + ', your free consultation with Dr. Varun Soni (PT) is confirmed for ' +
+  var msg = 'Hi ' + name + ', your consultation with Dr. Varun Soni (PT) is confirmed for ' +
             when + ' IST.' + (invited ? ' A calendar invite has been sent to ' + email + '.' : '') +
             ' Please join a few minutes early.';
   return {

@@ -2910,6 +2910,11 @@ input[type="checkbox"].is-invalid {
   max-width: 30ch;
 }
 
+/* Shown only where the full header CTA label is hidden — see the 900px query. */
+.header-actions .btn span.compact {
+  display: none;
+}
+
 .footer__creds {
   margin-top: 14px;
   max-width: 34ch;
@@ -3165,8 +3170,15 @@ html.shotmode .scroll-cue {
     display: block;
   }
 
+  /* The full label doesn't fit beside the burger, but hiding it outright left
+     the content pages with a blank green rectangle: their button has no icon
+     inside it, only this label. A short one takes over instead. */
   .header-actions .btn span.full {
     display: none;
+  }
+
+  .header-actions .btn span.compact {
+    display: inline;
   }
 
   .header-actions .btn {
