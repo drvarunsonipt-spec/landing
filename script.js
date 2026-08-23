@@ -435,6 +435,10 @@
      window and removes times that have already passed today, so an invalid
      combination can never be selected in the first place. */
   var WHEEL_DAYS = 60;
+  var CLINIC_TIME_ZONE = "Asia/Kolkata";
+  var CLINIC_OFFSET_MIN = 5 * 60 + 30; // India has no daylight-saving change.
+  var patientTimeZone = "UTC";
+  try { patientTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { }
   /* The fallback window, used only until the clinic answers — and if it never
      does. When the portal is reachable it decides, and these are ignored.
      Kept in step with the portal's own "first/last appointment starts"
@@ -526,10 +530,31 @@
     var h12 = h24 === 0 ? 12 : (h24 > 12 ? h24 - 12 : h24);
     return { h12: h12, ampm: ampm };
   }
-  function minAllowed(iso) {
-    var now = new Date();
-    if (iso !== isoOf(now)) return OPEN_MIN;
-    return Math.max(OPEN_MIN, now.getHours() * 60 + now.getMinutes() + LEAD_MIN);
+  function shiftIso(iso, days) {
+    var p = String(iso || "").split("-").map(Number);
+    if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return iso;
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + days));
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+  function clinicSlotMs(clinicIso, minutes) {
+    var p = String(clinicIso || "").split("-").map(Number);
+    if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return NaN;
+    return Date.UTC(p[0], p[1] - 1, p[2], Math.floor(minutes / 60), minutes % 60) - CLINIC_OFFSET_MIN * 60000;
+  }
+  function zoneParts(ms, timeZone) {
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date(ms));
+    var out = {};
+    parts.forEach(function (part) { if (part.type !== "literal") out[part.type] = part.value; });
+    return {
+      date: out.year + "-" + out.month + "-" + out.day,
+      hour24: parseInt(out.hour, 10), minute: parseInt(out.minute, 10)
+    };
+  }
+  function clinicCandidates(localIso) {
+    return [shiftIso(localIso, -1), localIso, shiftIso(localIso, 1)];
   }
   /* ---------- what the clinic actually has free ----------
      One entry per date: { state: "loading"|"ready"|"failed", set: {"09:00":1} }.
@@ -537,8 +562,8 @@
      a slot with a patient already in it never reaches the wheel and cannot be
      asked for.
 
-     Every column is built from slotOk, so consulting the clinic here is the
-     only change needed — hour, minute and AM/PM all follow from it. */
+     Every wheel column is derived from these returned clinic slots after they
+     are converted to the patient's timezone. */
   var avail = {};
 
   /* Nothing is fetched until somebody actually opens the picker. Most visitors
@@ -580,58 +605,87 @@
     return entry;
   }
 
-  function onAvailability(iso) {
-    if (wheelSel.date !== iso) return;
-    syncWheel();
+  function onAvailability() { syncWheel(); }
+
+  function fallbackTimes() {
+    var times = [];
+    for (var mins = OPEN_MIN; mins <= CLOSE_MIN; mins += 15) times.push(pad2(Math.floor(mins / 60)) + ":" + pad2(mins % 60));
+    return times;
+  }
+
+  /* Convert clinic availability into real instants, then regroup those
+     instants under the patient's local date. Fetching the adjacent clinic
+     dates is necessary because a local day can straddle two days in India. */
+  function localSlotRecords(localIso) {
+    var records = [], seen = {};
+    clinicCandidates(localIso).forEach(function (clinicIso) {
+      var entry = availFor(clinicIso);
+      var times = entry && entry.state === "ready" ? Object.keys(entry.set) : fallbackTimes();
+      times.forEach(function (time) {
+        var pair = String(time).split(":").map(Number);
+        if (pair.length !== 2 || isNaN(pair[0]) || isNaN(pair[1])) return;
+        var clinicMinutes = pair[0] * 60 + pair[1];
+        var startMs = clinicSlotMs(clinicIso, clinicMinutes);
+        if (!isFinite(startMs) || startMs < Date.now() + LEAD_MIN * 60000) return;
+        var local = zoneParts(startMs, patientTimeZone);
+        if (local.date !== localIso || seen[startMs]) return;
+        seen[startMs] = true;
+        records.push({
+          startMs: startMs, startUtc: new Date(startMs).toISOString(),
+          localDate: local.date, localHour24: local.hour24, localMinute: local.minute,
+          clinicDate: clinicIso, clinicHour24: pair[0], clinicMinute: pair[1]
+        });
+      });
+    });
+    records.sort(function (a, b) { return a.startMs - b.startMs; });
+    return records;
   }
 
   function paintWhenStatus() {
     var el = document.getElementById("whenStatus");
     if (!el) return;
-    var entry = SLOTS_API ? avail[wheelSel.date] : null;
-
-    if (!entry || entry.state === "failed") {
-      el.textContent = entry ? "Couldn't check the diary — showing all times." : "";
-      el.dataset.state = entry ? "warn" : "";
+    var entries = SLOTS_API ? clinicCandidates(wheelSel.date).map(function (iso) { return avail[iso]; }) : [];
+    if (!wheelEngaged || !SLOTS_API) {
+      el.textContent = "Times are shown in " + patientTimeZone + ".";
+      el.dataset.state = "";
       return;
     }
-    if (entry.state === "loading") {
+    if (entries.some(function (entry) { return entry && entry.state === "loading"; })) {
       el.textContent = "Checking what's free…";
       el.dataset.state = "";
       return;
     }
-    var free = hourOptions(wheelSel.date).length;
+    if (entries.some(function (entry) { return !entry || entry.state === "failed"; })) {
+      el.textContent = "Couldn't check the diary — showing clinic hours in your local time.";
+      el.dataset.state = "warn";
+      return;
+    }
+    var free = localSlotRecords(wheelSel.date).length;
     el.textContent = free
-      ? "Showing free times only."
+      ? "Showing free times in " + patientTimeZone + "."
       : "Fully booked — please pick another day.";
     el.dataset.state = free ? "ok" : "warn";
   }
 
-  function slotOk(iso, mins) {
-    if (mins < minAllowed(iso) || mins > CLOSE_MIN) return false;
-
-    var entry = availFor(iso);
-    // Unknown yet, or the check failed: fall back to the opening window.
-    if (!entry || entry.state !== "ready") return true;
-
-    return entry.set[pad2(Math.floor(mins / 60)) + ":" + pad2(mins % 60)] === 1;
-  }
-
   function minuteOptions(iso, h12, ampm) {
-    var base = to24(h12, ampm) * 60, out = [];
-    for (var m = 0; m < 60; m += 15) {
-      if (slotOk(iso, base + m)) out.push({ value: m, label: pad2(m) });
-    }
+    var h24 = to24(h12, ampm), out = [], seen = {};
+    localSlotRecords(iso).forEach(function (slot) {
+      if (slot.localHour24 === h24 && !seen[slot.localMinute]) {
+        seen[slot.localMinute] = true;
+        out.push({ value: slot.localMinute, label: pad2(slot.localMinute) });
+      }
+    });
     return out;
   }
   function hourOptions(iso) {
-    var out = [];
-    for (var h24 = 6; h24 <= 23; h24++) {
-      var f = from24(h24);
-      if (minuteOptions(iso, f.h12, f.ampm).length > 0) {
-        out.push({ value: h24, h12: f.h12, ampm: f.ampm, label: String(f.h12) });
+    var out = [], seen = {};
+    localSlotRecords(iso).forEach(function (slot) {
+      if (!seen[slot.localHour24]) {
+        seen[slot.localHour24] = true;
+        var f = from24(slot.localHour24);
+        out.push({ value: slot.localHour24, h12: f.h12, ampm: f.ampm, label: String(f.h12) });
       }
-    }
+    });
     return out;
   }
   function ampmOptions(iso) {
@@ -648,17 +702,34 @@
     var tmr = new Date(); tmr.setDate(tmr.getDate() + 1); tmr = isoOf(tmr);
     for (var i = 0; i < WHEEL_DAYS; i++) {
       var iso = isoOf(d);
-      // Drops today automatically once the last slot has passed.
-      if (minAllowed(iso) <= CLOSE_MIN) {
-        out.push({
-          value: iso,
-          label: iso === today ? "Today" : iso === tmr ? "Tomorrow"
-            : new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short" }).format(d)
-        });
-      }
+      out.push({
+        value: iso,
+        label: iso === today ? "Today" : iso === tmr ? "Tomorrow"
+          : new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short" }).format(d)
+      });
       d.setDate(d.getDate() + 1);
     }
     return out;
+  }
+
+  function selectedSlotRecord() {
+    if (!wheelHasChosen || !wheelSel.date) return null;
+    var h24 = to24(wheelSel.hour, wheelSel.ampm);
+    return localSlotRecords(wheelSel.date).find(function (slot) {
+      return slot.localHour24 === h24 && slot.localMinute === Number(wheelSel.minute);
+    }) || null;
+  }
+  function clinicSlotText(slot) {
+    if (!slot) return "";
+    var f = from24(slot.clinicHour24);
+    return fmtDate(slot.clinicDate) + " at " + f.h12 + ":" + pad2(slot.clinicMinute) + " " + f.ampm + " IST";
+  }
+  function setTimezoneLabels() {
+    var text = "Times shown in " + patientTimeZone;
+    var pill = document.getElementById("timezonePill");
+    var note = document.getElementById("timezoneNote");
+    if (pill) pill.textContent = "Detected timezone: " + patientTimeZone;
+    if (note) note.textContent = text + ". Clinic time (IST) is included in your booking message.";
   }
 
   function update3DRotation(col) {
@@ -795,8 +866,12 @@
     updatePreview();
   }
   function wheelText() {
-    if (!wheelHasChosen || !wheelSel.date || !wheelSel.hour) return "";
-    return fmtDate(wheelSel.date) + " at " + wheelSel.hour + ":" + pad2(wheelSel.minute) + " " + wheelSel.ampm + " IST";
+    var slot = selectedSlotRecord();
+    if (!slot) return "";
+    return new Intl.DateTimeFormat(undefined, {
+      timeZone: patientTimeZone, weekday: "short", day: "numeric", month: "short", year: "numeric",
+      hour: "numeric", minute: "2-digit", timeZoneName: "short"
+    }).format(new Date(slot.startMs));
   }
   /* Commits an explicit index. Keyboard uses this directly rather than moving
      the scroller and reading the position back — that round-trip is what made
@@ -844,6 +919,7 @@
   function initWheel() {
     var wrap = document.getElementById("wheel");
     if (!wrap) return;
+    setTimezoneLabels();
     ["date", "hour", "minute", "ampm"].forEach(function (k) {
       wheelCols[k] = wrap.querySelector('[data-wheel="' + k + '"]');
     });
@@ -988,7 +1064,7 @@
     if (!v) return "";
     try {
       var d = new Date(v + "T00:00:00");
-      return new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(d);
+      return new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(d);
     } catch (e) { return v; }
   }
   function fieldVal(form, n) {
@@ -1008,6 +1084,7 @@
     var phone = fieldVal(form, "phone");
     var concern = fieldVal(form, "concern");
     var preferred = wheelText();
+    var slot = selectedSlotRecord();
     var issue = fieldVal(form, "issue");
 
     if (name) details.push("Name: " + name);
@@ -1016,7 +1093,11 @@
     if (phone) details.push("WhatsApp: " + phone);
     if (email) details.push("Email: " + email);
     if (concern) details.push("Concern: " + concern);
-    if (preferred) details.push("Preferred: " + preferred);
+    if (preferred) {
+      details.push("Preferred (my time): " + preferred);
+      details.push("Clinic time: " + clinicSlotText(slot));
+      details.push("Timezone: " + patientTimeZone);
+    }
     if (issue) details.push("Issue: " + issue);
 
     if (details.length > 0) {
@@ -1089,6 +1170,20 @@
     var genderSeg = document.getElementById("genderSeg");
     var whenToggle = document.getElementById("whenToggle");
     var consentEl = form.elements["consent"];
+
+    /* Service-page links carry the concern into the dedicated booking page. */
+    try {
+      var requestedConcern = new URLSearchParams(location.search).get("concern");
+      var concernSelect = form.elements["concern"];
+      if (requestedConcern && concernSelect) {
+        Array.prototype.some.call(concernSelect.options, function (option) {
+          if (option.value !== requestedConcern && option.text !== requestedConcern) return false;
+          concernSelect.value = option.value;
+          lastCta = "service-page";
+          return true;
+        });
+      }
+    } catch (e) { }
 
     ["input", "change"].forEach(function (ev) { form.addEventListener(ev, updatePreview); });
     updatePreview();
@@ -1207,10 +1302,21 @@
         return;
       }
 
+      var bookedSlot = selectedSlotRecord();
+      var clinicClock = bookedSlot ? from24(bookedSlot.clinicHour24) : null;
       record({
         name: name, age: age, gender: gender.value, phone: phone, email: email,
-        date: wheelSel.date,
-        time: wheelSel.hour + ":" + pad2(wheelSel.minute) + " " + wheelSel.ampm,
+        /* Keep the established date/time fields in clinic time for the PMS,
+           and add the international fields alongside them. */
+        date: bookedSlot ? bookedSlot.clinicDate : wheelSel.date,
+        time: bookedSlot && clinicClock
+          ? clinicClock.h12 + ":" + pad2(bookedSlot.clinicMinute) + " " + clinicClock.ampm
+          : wheelSel.hour + ":" + pad2(wheelSel.minute) + " " + wheelSel.ampm,
+        clinicTimezone: CLINIC_TIME_ZONE,
+        patientDate: bookedSlot ? bookedSlot.localDate : wheelSel.date,
+        patientTime: wheelText(),
+        patientTimezone: patientTimeZone,
+        slotStartUtc: bookedSlot ? bookedSlot.startUtc : "",
         concern: concern, issue: issue, source: lastCta
       });
 

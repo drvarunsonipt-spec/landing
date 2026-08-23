@@ -2595,6 +2595,12 @@ fieldset.field legend {
   display: none;
 }
 
+.timezone-note {
+  margin: -2px 0 10px;
+  color: var(--muted);
+  font: 500 13px/1.45 var(--f-body);
+}
+
 /* Says whether the times shown are the clinic's real free ones, or the plain
    opening window because the diary could not be reached. Hidden while empty,
    so it takes no space until there is something to say. */

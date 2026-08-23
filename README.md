@@ -1,10 +1,9 @@
-# Dr. Varun Soni (PT) — Online Physiotherapy · **V4 "Booking-Gated"**
+# PhysioBeats — Global Online Physiotherapy · **V5 Multi-Page**
 
-V3's liquid-glass design, rebuilt around one idea: **the only way to reach the
-practice is a completed booking form.** The offer up front is a free
-consultation, every booking is recorded before the WhatsApp handoff, and the
-practice gets an admin panel that turns a request into a real calendar invite
-in one click.
+The PhysioBeats liquid-glass design is now a global, multi-page public website.
+The booking flow remains connected to the existing patient management system,
+but clinic availability is converted from Asia/Kolkata into the visitor's local
+timezone before the patient chooses an appointment.
 
 The site itself is still plain HTML/CSS/JS — no npm, no framework, no build
 step. The data layer is a Google Sheet driven by two Apps Script projects.
@@ -22,10 +21,27 @@ An audit of V3 found the funnel, not the design, was the problem:
 | Three unattributed testimonials and an unsourced ★★★★★ on a medical page | Removed. Replaced by a real-numbers band and reviews that only patients you invite can submit, published only after you approve |
 | No canonical, relative OG/JSON-LD image URLs, JSON-LD `url` pointing at `wa.me`, no `FAQPage` schema | All fixed |
 
-## What's new
+## What's new in V5
+
+- **Real public pages** for About, Services, How It Works, Results, Resources,
+  FAQ, Booking, Contact, Privacy and Terms, each with its own metadata and
+  canonical URL.
+- **Global positioning** replaces Pan-India public copy while keeping English
+  as the first website language and the existing PhysioBeats brand.
+- **Local-time booking** treats every PMS slot as an Asia/Kolkata instant,
+  converts it with the browser's IANA timezone and correctly handles local date
+  changes and daylight saving.
+- **PMS compatibility** keeps the established `date` and `time` fields in IST,
+  while adding patient timezone, patient-local time and UTC slot data to the
+  booking payload.
+- **International WhatsApp handoff** includes both the patient's local time and
+  clinic time so the appointment is unambiguous on both sides.
+
+## V4 booking foundations retained
 
 - **Free consultation** is the offer everywhere — hero, header, cards, footer.
-- **No direct-DM links.** All 12 static `wa.me` hrefs became `#book` anchors.
+- **No direct-DM links.** Public calls to action lead to the booking form rather
+  than opening an empty WhatsApp conversation.
   Service cards additionally pre-select the matching concern in the form.
 - **Scroll-wheel date/time picker** — Date · Hour · Minute · AM/PM. The hour
   column is rebuilt from the AM/PM choice, and the minute column from the hour,
@@ -43,8 +59,8 @@ An audit of V3 found the funnel, not the design, was the problem:
   WhatsApp number is included in the pre-filled message and booking record.
 - **Admin panel** with Google sign-in, calendar invites and review moderation —
   see [`apps-script/SETUP.md`](apps-script/SETUP.md).
-- **`privacy.html`** — age, gender and symptom text are sensitive personal data
-  under India's DPDP Act 2023, which V3 collected with no policy and no consent.
+- **`privacy.html`** — covers the submitted health data, timezone information
+  and international processing, with an explicit reminder to obtain legal review.
 
 ## ⚠ Before this goes live
 
@@ -112,8 +128,19 @@ HTML so it is still correct with JS off.
 
 ```
 index.html          landing page + inline SVG sprite (all icons)
+about.html          clinician and care approach
+services.html       detailed service overview
+how-it-works.html   international online-care journey
+results.html        substantiated results and review policy
+resources.html      patient education
+faq.html            booking and care questions
+book.html           dedicated timezone-aware booking flow
+contact.html        international contact route
+terms.html          website and online-care terms
 styles.css          design system + motion system
+pages.css           shared multi-page layouts
 script.js           rAF scroll engine, wheel picker, booking form, reviews
+page.js             theme, navigation and footer behaviour for content pages
 privacy.html        DPDP-facing privacy policy (draft — needs review)
 review.html         private review submission, ?t=TOKEN
 assets/             photos, favicon, OG image
@@ -127,7 +154,7 @@ apps-script/
 ## Run locally
 
 ```bash
-cd ProjectV4 && python -m http.server 8000
+python -m http.server 8000
 ```
 
 ## Two things that will bite you if you edit this
