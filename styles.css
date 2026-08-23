@@ -1781,7 +1781,10 @@ html.menu-open,
   overflow: hidden;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), var(--sh-lg);
   border: 1px solid rgba(255, 255, 255, .55);
-  aspect-ratio: 4 / 4.6;
+  /* Matches the photograph's own 4:5 frame. At 4/4.6 the browser cropped 8%
+     off the height to fill, which clipped the top of the patient's hands and
+     the resistance band — the two things the picture is actually about. */
+  aspect-ratio: 4 / 5;
   background: #0E1B45;
 }
 
