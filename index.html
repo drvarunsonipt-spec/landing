@@ -58,7 +58,7 @@
     href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 
   <script type="application/ld+json">
   {
@@ -70,7 +70,29 @@
     "telephone": "+919680049176",
     "url": "https://physiobeats.co.in/",
     "image": "https://physiobeats.co.in/assets/og-image-v2.png",
-    "areaServed": "Worldwide",
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Worldwide"
+    },
+    "availableLanguage": "English",
+    "isAcceptingNewPatients": true,
+    "founder": {
+      "@type": "Person",
+      "name": "Dr. Varun Soni (PT)",
+      "jobTitle": "Physiotherapist"
+    },
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "name": "Book a free online physiotherapy consultation",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://physiobeats.co.in/book.html",
+        "actionPlatform": [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform"
+        ]
+      }
+    },
     "availableService": [
       { "@type": "MedicalTherapy", "name": "Online Consultation & Treatment" },
       { "@type": "MedicalTherapy", "name": "Back Pain Treatment" },
@@ -110,6 +132,7 @@
     ]
   }
   </script>
+  <meta property="og:locale" content="en" />
 </head>
 
 <body>
@@ -407,6 +430,7 @@
         <a href="how-it-works.html">How It Works</a>
         <a href="results.html">Results</a>
         <a href="resources.html">Resources</a>
+        <a href="faq.html">FAQ</a>
       </nav>
 
       <div class="header-actions">
@@ -418,7 +442,7 @@
             <use href="#ic-moon" />
           </svg>
         </button>
-        <a class="btn btn--wa btn--sm" href="book.html" data-cta="header">
+        <a class="btn btn--wa btn--sm" href="#book" data-cta="header">
           <svg class="ic">
             <use href="#ic-cal" />
           </svg><span class="full">Free Consultation</span>
@@ -438,8 +462,10 @@
     <a class="mm-link" style="--i:3" href="how-it-works.html"><small>04</small>How It Works</a>
     <a class="mm-link" style="--i:4" href="results.html"><small>05</small>Results</a>
     <a class="mm-link" style="--i:5" href="resources.html"><small>06</small>Resources</a>
+    <a class="mm-link" style="--i:6" href="faq.html"><small>07</small>FAQ</a>
+    <a class="mm-link" style="--i:7" href="contact.html"><small>08</small>Contact</a>
     <div class="mm-cta">
-      <a class="btn btn--wa btn--block" href="book.html" data-cta="mobile-menu">
+      <a class="btn btn--wa btn--block" href="#book" data-cta="mobile-menu">
         <svg class="ic">
           <use href="#ic-cal" />
         </svg> Book Your Free Consultation
@@ -473,7 +499,7 @@
           </p>
 
           <div class="hero__cta" data-reveal="up" style="--d:220ms">
-            <a class="btn btn--wa btn--lg btn--pulse" data-magnetic href="book.html" data-cta="hero">
+            <a class="btn btn--wa btn--lg btn--pulse" data-magnetic href="#book" data-cta="hero">
               <svg class="ic">
                 <use href="#ic-cal" />
               </svg> Book Your Free Consultation
@@ -593,7 +619,7 @@
                 <span class="res-meta__item"><strong>Target:</strong> Lateral Postural Shift &amp; Spine Curve</span>
                 <span class="res-meta__item"><strong>Outcome:</strong> Restored Symmetry &amp; Zero Pain</span>
               </div>
-              <a class="btn btn--wa btn--sm" href="book.html" data-cta="results-case">
+              <a class="btn btn--wa btn--sm" href="#book" data-cta="results-case">
                 <svg class="ic">
                   <use href="#ic-cal" />
                 </svg> Start Your Transformation
@@ -650,7 +676,7 @@
             <h3>Online Consultation &amp; Treatment</h3>
             <p>A complete assessment and treatment session over video — understand your condition and start care the
               same day.</p>
-            <a class="link-arrow" href="book.html?concern=Online%20Consultation%20%26%20Treatment" data-cta="svc-consult"
+            <a class="link-arrow" href="#book" data-cta="svc-consult"
               data-concern="Online Consultation &amp; Treatment">Book free consultation <svg class="ic">
                 <use href="#ic-arrow" />
               </svg></a>
@@ -664,7 +690,7 @@
             <h3>Back Pain Treatment</h3>
             <p>Relieve lower-back and spinal pain with targeted mobility, strengthening and posture correction you do at
               home.</p>
-            <a class="link-arrow" href="book.html?concern=Back%20Pain%20Treatment" data-cta="svc-back" data-concern="Back Pain Treatment">Book free
+            <a class="link-arrow" href="#book" data-cta="svc-back" data-concern="Back Pain Treatment">Book free
               consultation <svg class="ic">
                 <use href="#ic-arrow" />
               </svg></a>
@@ -678,7 +704,7 @@
             <h3>Neck Pain &amp; Posture</h3>
             <p>Ease stiffness, tension headaches and “tech neck” with posture retraining and gentle, guided release
               work.</p>
-            <a class="link-arrow" href="book.html?concern=Neck%20Pain%20%26%20Posture" data-cta="svc-neck" data-concern="Neck Pain &amp; Posture">Book free
+            <a class="link-arrow" href="#book" data-cta="svc-neck" data-concern="Neck Pain &amp; Posture">Book free
               consultation <svg class="ic">
                 <use href="#ic-arrow" />
               </svg></a>
@@ -692,7 +718,7 @@
             <h3>Knee Pain &amp; Mobility Rehab</h3>
             <p>Rebuild pain-free movement after injury, arthritis or overuse with progressive strengthening and load
               control.</p>
-            <a class="link-arrow" href="book.html?concern=Knee%20Pain%20%26%20Mobility%20Rehab" data-cta="svc-knee" data-concern="Knee Pain &amp; Mobility Rehab">Book
+            <a class="link-arrow" href="#book" data-cta="svc-knee" data-concern="Knee Pain &amp; Mobility Rehab">Book
               free consultation <svg class="ic">
                 <use href="#ic-arrow" />
               </svg></a>
@@ -706,7 +732,7 @@
             <h3>ACL Injury / Reconstruction Rehabilitation</h3>
             <p>Structured post-surgical and non-surgical ACL rehab to restore strength, stability and confidence to
               return to sport.</p>
-            <a class="link-arrow" href="book.html?concern=ACL%20Injury%20%2F%20Reconstruction%20Rehabilitation" data-cta="svc-acl"
+            <a class="link-arrow" href="#book" data-cta="svc-acl"
               data-concern="ACL Injury / Reconstruction Rehabilitation">Book free consultation <svg class="ic">
                 <use href="#ic-arrow" />
               </svg></a>
@@ -720,7 +746,7 @@
             <h3>Full-Body Mobility, Strength &amp; Conditioning</h3>
             <p>Move better and stay resilient with a progressive mobility, strength and conditioning plan for everyday
               life.</p>
-            <a class="link-arrow" href="book.html?concern=Full-Body%20Mobility%2C%20Strength%20%26%20Conditioning" data-cta="svc-mobility"
+            <a class="link-arrow" href="#book" data-cta="svc-mobility"
               data-concern="Full-Body Mobility, Strength &amp; Conditioning">Book free consultation <svg class="ic">
                 <use href="#ic-arrow" />
               </svg></a>
@@ -772,7 +798,7 @@
         </div>
 
         <div class="how__cta" data-reveal="up">
-          <a class="btn btn--wa btn--lg" data-magnetic href="book.html" data-cta="how">
+          <a class="btn btn--wa btn--lg" data-magnetic href="#book" data-cta="how">
             <svg class="ic">
               <use href="#ic-cal" />
             </svg> Start Step 1 — Book Free
@@ -958,7 +984,7 @@
         <div class="section-head section-head--center" data-reveal="up">
           <span class="eyebrow">Free Consultation</span>
           <h2 class="h2" id="bk-title">Book your <span class="accent">free consultation.</span></h2>
-          <p class="lead">Tell us who you are and when suits you. No payment, no card — it takes under a minute.</p>
+          <p class="lead">A 30-minute video consultation with a qualified physiotherapist. No payment, no card — the form takes under a minute.</p>
         </div>
 
         <div class="book__card" data-reveal="up" style="--d:120ms">
@@ -985,9 +1011,14 @@
               <div class="two-col contact-cols">
                 <div class="field">
                   <label for="a-phone">WhatsApp Number <span class="req">*</span></label>
-                  <input id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
-                    maxlength="20" placeholder="e.g. +91 98765 43210" aria-describedby="a-phone-hint" required />
-                  <span class="field__hint" id="a-phone-hint">Use your complete international number with country code.</span>
+                  <div class="phone-row">
+                    <select id="a-dial" name="dial" class="phone-row__dial"
+                      aria-label="Country dialling code"></select>
+                    <input id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national"
+                      maxlength="18" placeholder="98765 43210" aria-describedby="a-phone-hint phoneEcho" required />
+                  </div>
+                  <span class="field__hint" id="a-phone-hint">Pick your country, then type the number without the country code.</span>
+                  <span class="field__echo" id="phoneEcho" aria-live="polite"></span>
                 </div>
                 <div class="field">
                   <label for="a-email">Email <span class="opt">(optional)</span></label>
@@ -1101,40 +1132,48 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__top">
-        <div>
-          <a class="brand" href="index.html">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="PhysioBeats home">
             <img class="brand__logo" src="assets/physiobeats-logo.png" alt="" width="50" height="44" />
-            <span class="brand__name" style="color:#fff">PhysioBeats</span>
+            <span class="brand__name">PhysioBeats</span>
           </a>
           <p class="footer__tagline">Your Partner in Pain Relief, Recovery &amp; Performance</p>
+          <p class="footer__creds">Dr. Varun Soni (PT) &nbsp;·&nbsp; BPT &nbsp;·&nbsp; COMT &nbsp;·&nbsp; CDCT &nbsp;·&nbsp; CDNT &nbsp;·&nbsp; CSTT &nbsp;·&nbsp; CIASTM</p>
         </div>
-
-        <nav aria-label="Footer">
-          <h3>Explore</h3>
+        <nav aria-label="Care">
+          <h3>Care</h3>
           <div class="footer__links">
             <a href="services.html">Services</a>
             <a href="how-it-works.html">How It Works</a>
             <a href="results.html">Results</a>
-            <a href="faq.html">FAQ</a>
-            <a href="book.html">Book Free Consultation</a>
-            <a href="privacy.html">Privacy Policy</a>
+            <a href="resources.html">Resources</a>
+            <a href="book.html">Book a Consultation</a>
           </div>
         </nav>
-
+        <nav aria-label="Practice">
+          <h3>Practice</h3>
+          <div class="footer__links">
+            <a href="about.html">About</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms</a>
+          </div>
+        </nav>
         <div class="footer__contact">
-          <h3>Get in Touch</h3>
-          <a class="footer__wa" href="book.html" data-cta="footer">
+          <h3>Start Here</h3>
+          <a class="footer__wa" href="#book" data-cta="footer">
             <svg class="ic">
               <use href="#ic-cal" />
             </svg> Book a Free Consultation
           </a>
-          <p>Expert Care. Anywhere, Anytime.<br />International enquiries are welcome.</p>
+          <p>Appointments are shown in your own timezone.<br />International enquiries are welcome.</p>
         </div>
       </div>
-
+      <p class="footer__notice">PhysioBeats provides online physiotherapy consultations and telerehabilitation. It does not provide emergency care. If symptoms are severe, sudden or quickly worsening, contact your local emergency service.</p>
       <div class="footer__bottom">
-        <span>BPT&nbsp;|&nbsp;COMT&nbsp;|&nbsp;CDCT&nbsp;|&nbsp;CDNT&nbsp;|&nbsp;CSTT&nbsp;|&nbsp;CIASTM</span>
-        <span>© <span id="year">2026</span> Dr. Varun Soni (PT) · Online Physiotherapy. Photos via Unsplash.</span>
+        <span>© <span id="year">2026</span> PhysioBeats · Dr. Varun Soni (PT)</span>
+        <span>Online physiotherapy &amp; telerehabilitation, worldwide &nbsp;·&nbsp; Stock photography via Unsplash</span>
       </div>
     </div>
   </footer>
@@ -1148,33 +1187,26 @@
     </button>
   </div>
 
-  <!-- Floating Call Quick Button -->
-  <a class="wa-fab call-fab" href="tel:+919680049176" aria-label="Call now">
-    <svg class="ic">
-      <use href="#ic-phone" />
-    </svg>
-    <span class="wa-fab__tooltip">Call now</span>
-  </a>
-
-  <!-- Floating WhatsApp Quick Button -->
-  <a class="wa-fab" href="https://wa.me/919680049176" target="_blank" rel="noopener noreferrer"
-    aria-label="Quick chat on WhatsApp">
+  <!-- Floating WhatsApp — a question, not a booking. Opens with an opening
+       line already written so the conversation never starts blank. -->
+  <a class="wa-fab" href="https://wa.me/919680049176?text=Hi%20Dr.%20Varun%2C%20I%20have%20a%20question%20about%20online%20physiotherapy."
+    target="_blank" rel="noopener noreferrer" data-cta="fab-question" aria-label="Ask a question on WhatsApp">
     <svg class="ic">
       <use href="#ic-wa" />
     </svg>
-    <span class="wa-fab__tooltip">Chat with us</span>
+    <span class="wa-fab__tooltip">Ask a question</span>
   </a>
 
   <!-- ==================== MOBILE STICKY BAR ==================== -->
   <div class="mobile-bar" id="mobileBar">
-    <a class="btn btn--wa btn--block" href="book.html" data-cta="mobile-bar">
+    <a class="btn btn--wa btn--block" href="#book" data-cta="mobile-bar">
       <svg class="ic">
         <use href="#ic-cal" />
       </svg> Book Your Free Consultation
     </a>
   </div>
 
-  <script src="script.js?v=18" defer></script>
+  <script src="script.js?v=21" defer></script>
 </body>
 
 </html>

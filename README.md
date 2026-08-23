@@ -1,4 +1,4 @@
-# PhysioBeats — Global Online Physiotherapy · **V5 Multi-Page**
+# PhysioBeats — Global Online Physiotherapy · **V6 Multi-Page**
 
 The PhysioBeats liquid-glass design is now a global, multi-page public website.
 The booking flow remains connected to the existing patient management system,
@@ -6,7 +6,9 @@ but clinic availability is converted from Asia/Kolkata into the visitor's local
 timezone before the patient chooses an appointment.
 
 The site itself is still plain HTML/CSS/JS — no npm, no framework, no build
-step. The data layer is a Google Sheet driven by two Apps Script projects.
+step. Bookings and availability go to the clinic portal at `PORTAL` in
+`script.js`; the `apps-script/` directory is the earlier Google Sheet backend,
+kept for reference.
 
 ## Why V4 exists
 
@@ -21,7 +23,55 @@ An audit of V3 found the funnel, not the design, was the problem:
 | Three unattributed testimonials and an unsourced ★★★★★ on a medical page | Removed. Replaced by a real-numbers band and reviews that only patients you invite can submit, published only after you approve |
 | No canonical, relative OG/JSON-LD image URLs, JSON-LD `url` pointing at `wa.me`, no `FAQPage` schema | All fixed |
 
-## What's new in V5
+## What's new in V6
+
+Every page now carries the same header, mobile menu and footer, and the
+booking flow was rebuilt around the assumption that the patient is *not* in
+India.
+
+- **International phone field.** The country dialling code is a control of its
+  own, defaulted from the visitor's timezone (falling back to their locale) and
+  chosen from a full list. The two halves are joined into one E.164 number for
+  the WhatsApp message and the recorded booking, a leading national trunk `0`
+  is dropped, and a live readout shows the patient exactly what will be dialled.
+  A free-text "include your country code" box produced numbers nobody could
+  call back.
+- **Human timezone names.** Patients saw raw IANA identifiers — `Asia/Calcutta`,
+  `America/Argentina/Buenos_Aires`. They now see `India Standard Time (GMT+5:30)`
+  and `Eastern Daylight Time (GMT-4)`, resolved at the chosen instant so the
+  daylight-saving name is the right one.
+- **Both clocks, before committing.** The picker shows the matching clinic time
+  under the wheel rather than only afterwards in the message — and suppresses
+  it entirely, along with the offset suffix, for a patient already on the
+  clinic's clock, where it was pure noise.
+- **The picker asks the clinic however it was opened.** Availability used to be
+  fetched only when the disclosure's own toggle was clicked. Submitting the
+  form without a slot also opens the picker, and that route left the wheel
+  offering plain opening hours — including slots already taken.
+- **Only a real drag counts as choosing.** `selectIndex()` scrolls the columns
+  programmatically whenever the panel opens or rebuilds, and that was being
+  read as a choice: merely opening the picker filled in a time the patient had
+  never looked at, which then went out as "Preferred".
+- **The landing page keeps its own visitors.** Its CTAs pointed at `book.html`
+  even though the whole form sits on the page, which threw the visitor out of
+  the funnel mid-scroll — and made the service cards' `data-concern` prefill
+  dead code, since the select was set and then abandoned. They now scroll to
+  `#book`. Cross-page CTAs carry their source in `?src=` instead.
+- **No more unsolicited sound.** Wheel detents synthesised an audible click
+  through Web Audio for anyone without a vibration motor, so a medical booking
+  page beeped at desktop and iOS visitors. Vibration only, where it exists.
+- **The reviews feed no longer 405s on every pageview.** It was pointed at the
+  POST-only booking endpoint, which answered `405` and logged a CORS error in
+  every visitor's console while never showing anything. It has its own
+  `REVIEWS_API` constant now, blank until a feed really exists.
+- **The public privacy policy no longer carries an internal to-do.** A banner
+  addressed to the site owner — "Before you publish this page… have a lawyer
+  review it" — was rendering on the live page. It is gone from the page; the
+  advice still stands and is recorded below.
+- **`404.html`**, breadcrumb / FAQ / practitioner structured data, and one
+  cache-busting version across the whole site rather than two.
+
+## What was new in V5
 
 - **Real public pages** for About, Services, How It Works, Results, Resources,
   FAQ, Booking, Contact, Privacy and Terms, each with its own metadata and
@@ -40,9 +90,11 @@ An audit of V3 found the funnel, not the design, was the problem:
 ## V4 booking foundations retained
 
 - **Free consultation** is the offer everywhere — hero, header, cards, footer.
-- **No direct-DM links.** Public calls to action lead to the booking form rather
-  than opening an empty WhatsApp conversation.
-  Service cards additionally pre-select the matching concern in the form.
+- **Every booking CTA leads to the form**, not to an empty WhatsApp thread, so
+  every conversation starts with the patient's details already in hand. Service
+  cards additionally pre-select the matching concern. The one direct WhatsApp
+  link is the floating "Ask a question" button, which is for questions rather
+  than bookings and opens with an opening line already written.
 - **Scroll-wheel date/time picker** — Date · Hour · Minute · AM/PM. The hour
   column is rebuilt from the AM/PM choice, and the minute column from the hour,
   which is what enforces the 6:00 AM–11:00 PM window and hides times that have
@@ -52,11 +104,14 @@ An audit of V3 found the funnel, not the design, was the problem:
   the middle of a long page swallows every thumb drag that lands on it, so on a
   phone the page would stop scrolling and the wheel would spin instead. Collapsed,
   it can only be scrolled deliberately; the summary row shows the chosen slot.
-  Each detent fires an 8 ms `navigator.vibrate` tick — Android Chrome only, since
-  iOS Safari has never shipped the Vibration API.
-- **New fields**: age, gender, WhatsApp number, email (optional — only used to
-  send a calendar invite if given), and a required consent checkbox. The
-  WhatsApp number is included in the pre-filled message and booking record.
+  Each detent fires a short `navigator.vibrate` tick where a motor exists —
+  Android Chrome in practice, since iOS Safari has never shipped the Vibration
+  API. Nothing is substituted where it doesn't: a booking page has no business
+  making noise at a visitor who never asked for any.
+- **New fields**: age, gender, WhatsApp number (country code + national
+  number, joined into E.164), email (optional — only used to send a calendar
+  invite if given), and a required consent checkbox. The WhatsApp number is
+  included in the pre-filled message and booking record.
 - **Admin panel** with Google sign-in, calendar invites and review moderation —
   see [`apps-script/SETUP.md`](apps-script/SETUP.md).
 - **`privacy.html`** — covers the submitted health data, timezone information
@@ -64,15 +119,28 @@ An audit of V3 found the funnel, not the design, was the problem:
 
 ## ⚠ Before this goes live
 
-1. **Set the domain.** The production URL is `https://physiobeats.co.in`; keep it consistent throughout `index.html`
-   and `privacy.html` (canonical, `og:image`, `twitter:image`, JSON-LD).
-2. **Fill in `privacy.html`** — publication date, grievance email, retention
-   period. It is a working draft, not legal advice; have it reviewed.
-3. **Check `PORTAL` in `script.js`** points at the live clinic portal, and set
-   the `API` constant in `review.html`. Without `PORTAL` the site still works;
-   bookings just aren't recorded and every time is offered. See below.
-4. **Keep `assets/og-image-v2.png` available publicly.** It is the 1200×630
+1. **`privacy.html` still needs a lawyer.** It is a working draft covering the
+   data this site actually collects, not legal advice. Have somebody familiar
+   with cross-border health data, India's DPDP Act 2023 and the rules where
+   patients live review it, and fill in the grievance email and retention
+   period. The warning used to sit on the page itself, in front of patients;
+   it belongs here instead.
+2. **Confirm the consultation length.** The site states a **30-minute** free
+   consultation, taken from `consultationMin` in the portal's own slots feed.
+   Three lines say it — `index.html`, `book.html`, `faq.html` (page copy and
+   its FAQ schema). Change all four if the practice offers something else.
+3. **Set the domain.** The production URL is `https://physiobeats.co.in`; every
+   page's canonical, `og:*`, `twitter:*` and JSON-LD already point at it.
+4. **Check `PORTAL` in `script.js`** points at the live clinic portal. Without
+   it the site still works; bookings just aren't recorded and every time is
+   offered. See below.
+5. **`REVIEWS_API` and `review.html`'s `API` are both blank.** The review
+   system is inert until they point at an endpoint that really exists. Nothing
+   breaks meanwhile — the reviews block simply stays hidden.
+6. **Keep `assets/og-image-v2.png` available publicly.** It is the 1200×630
    WhatsApp, Open Graph and X link-preview image referenced by the meta tags.
+7. **Serve `404.html` as the 404 document** in your host's config; it is not
+   automatic on every static host.
 
 ## The picker only offers times the clinic actually has free
 
@@ -128,6 +196,7 @@ HTML so it is still correct with JS off.
 
 ```
 index.html          landing page + inline SVG sprite (all icons)
+404.html            not-found page, shared chrome
 about.html          clinician and care approach
 services.html       detailed service overview
 how-it-works.html   international online-care journey
@@ -143,7 +212,9 @@ script.js           rAF scroll engine, wheel picker, booking form, reviews
 page.js             theme, navigation and footer behaviour for content pages
 privacy.html        DPDP-facing privacy policy (draft — needs review)
 review.html         private review submission, ?t=TOKEN
-assets/             photos, favicon, OG image
+sitemap.xml         all eleven public URLs
+robots.txt          allows everything except review.html
+assets/             photos, logo, OG image
 apps-script/
   SETUP.md          deploy guide — start here
   public/Code.gs    write-only booking endpoint + approved-reviews feed

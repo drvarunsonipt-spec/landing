@@ -25,6 +25,13 @@
   var API = PORTAL ? PORTAL + "/api/public/booking" : "";
   var SLOTS_API = PORTAL ? PORTAL + "/api/public/slots" : "";
 
+  /* Approved-patient reviews. Deliberately its own constant and deliberately
+     blank: the booking endpoint is POST-only, so the old `API + "?action=reviews"`
+     call answered 405 on every single pageview and logged a CORS error in every
+     visitor's console while never showing anything. Set this only to a URL that
+     really returns { reviews: [...] }. */
+  var REVIEWS_API = "";
+
   /* Which therapist the website books with.
      Blank means the clinic's first therapist, which is the principal. Set an
      id here only if bookings should go to somebody else. It must be ONE
@@ -34,9 +41,6 @@
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(pointer: fine)").matches;
-
-  // screenshot helper: ?shot=1 disables viewport-height hero sizing for full-page captures
-  if (/[?&]shot=/.test(location.search)) document.documentElement.classList.add("shotmode");
 
   /* ---------- shared rAF scroll/resize dispatcher ---------- */
   var fns = [];
@@ -59,6 +63,7 @@
     initFaq();
     initCtaTracking();
     initGenderSeg();
+    initPhone();
     initWheel();
     initApptForm();
     initBookingFloat();
@@ -392,6 +397,15 @@
   var lastCta = "direct";
   function initCtaTracking() {
     document.querySelectorAll("[data-cta]").forEach(function (el) {
+      /* On the landing page the form is right there, so the variable is
+         enough. Every other page reaches the form by navigating, which throws
+         the variable away — so the source rides along in the URL instead and
+         is picked back up by initApptForm(). */
+      var href = el.getAttribute("href") || "";
+      if (/^book\.html/.test(href) && href.indexOf("src=") === -1) {
+        el.setAttribute("href", href + (href.indexOf("?") === -1 ? "?" : "&") +
+          "src=" + encodeURIComponent(el.getAttribute("data-cta") || "direct"));
+      }
       el.addEventListener("click", function () {
         lastCta = el.getAttribute("data-cta") || "direct";
         var concern = el.getAttribute("data-concern");
@@ -448,75 +462,19 @@
   var LEAD_MIN = 5;             // Minimum 5 minutes lead-time buffer
 
   var wheelHasChosen = false;
+  var userDroveWheel = false;
   var wheelSel = { date: "", hour: 0, minute: 0, ampm: "AM" };
   var wheelCols = {};
 
-  /* Web Audio API mechanical detent tick synthesizer for non-haptic / desktop devices */
-  var audioCtx = null;
-  function playClickSound() {
-    try {
-      if (!audioCtx) {
-        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.008);
-
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.008);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start(audioCtx.currentTime);
-      osc.stop(audioCtx.currentTime + 0.008);
-    } catch (e) { }
-  }
-
-  /* Universal Haptic & Audio Feedback System (Android, iOS iPhone/iPad, Desktop) */
+  /* Detent feedback is vibration only, and only where the device really has a
+     motor. The previous build synthesised an audible click through Web Audio
+     for everyone else, which meant a medical booking page beeped at desktop
+     and iOS visitors who had asked for no sound at all. */
   var canVibrate = typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
-  var isIOS = typeof navigator !== "undefined" && (/iPad|iPhone|iPod/.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
-
-  function unlockAudio() {
-    try {
-      if (!audioCtx) {
-        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) audioCtx = new AudioContextClass();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-    } catch (e) { }
-  }
-
-  // Pre-unlock Web Audio on first user interaction for iOS Safari compliance
-  if (typeof window !== "undefined") {
-    ["touchstart", "touchend", "mousedown", "click"].forEach(function (evt) {
-      window.addEventListener(evt, unlockAudio, { once: true, passive: true });
-    });
-  }
 
   function haptic(ms) {
-    if (reduced) return;
-    var dur = typeof ms === "number" ? ms : 25;
-    
-    // Physical motor vibration for Android and supported WebKit browsers
-    if (canVibrate) {
-      try { navigator.vibrate(dur); } catch (e) { }
-    }
-    
-    // Tactile audio click tick for iOS Safari (where Apple restricts raw motor API) & Desktop
-    if (isIOS || !canVibrate) {
-      playClickSound();
-    }
+    if (reduced || !canVibrate) return;
+    try { navigator.vibrate(typeof ms === "number" ? ms : 12); } catch (e) { }
   }
 
   function pad2(n) { return String(n).padStart(2, "0"); }
@@ -553,6 +511,38 @@
       hour24: parseInt(out.hour, 10), minute: parseInt(out.minute, 10)
     };
   }
+  /* Minutes that `zone` is ahead of UTC at `at`. Used only for display. */
+  function zoneOffsetMin(zone, at) {
+    var p = zoneParts(at.getTime(), zone);
+    var d = p.date.split("-").map(Number);
+    return Math.round((Date.UTC(d[0], d[1] - 1, d[2], p.hour24, p.minute) -
+      Math.floor(at.getTime() / 60000) * 60000) / 60000);
+  }
+  function gmtLabel(zone, at) {
+    var m = zoneOffsetMin(zone, at);
+    if (!isFinite(m)) return "";
+    var sign = m < 0 ? "-" : "+";
+    m = Math.abs(m);
+    var h = Math.floor(m / 60), mm = m % 60;
+    return "GMT" + sign + h + (mm ? ":" + pad2(mm) : "");
+  }
+  /* Patients should never be shown a raw IANA identifier. "Asia/Calcutta" or
+     "America/Argentina/Buenos_Aires" reads like a database key; "India Standard
+     Time (GMT+5:30)" reads like a clinic. */
+  function tzLabel(zone) {
+    var z = zone || patientTimeZone;
+    var now = new Date();
+    var name = "";
+    try {
+      var part = new Intl.DateTimeFormat("en", { timeZone: z, timeZoneName: "long" })
+        .formatToParts(now).find(function (x) { return x.type === "timeZoneName"; });
+      if (part && !/^GMT/.test(part.value)) name = part.value;
+    } catch (e) { }
+    if (!name) name = String(z).split("/").pop().replace(/_/g, " ");
+    var off = gmtLabel(z, now);
+    return off ? name + " (" + off + ")" : name;
+  }
+
   function clinicCandidates(localIso) {
     return [shiftIso(localIso, -1), localIso, shiftIso(localIso, 1)];
   }
@@ -646,7 +636,7 @@
     if (!el) return;
     var entries = SLOTS_API ? clinicCandidates(wheelSel.date).map(function (iso) { return avail[iso]; }) : [];
     if (!wheelEngaged || !SLOTS_API) {
-      el.textContent = "Times are shown in " + patientTimeZone + ".";
+      el.textContent = "Times are shown in " + tzLabel(patientTimeZone) + ".";
       el.dataset.state = "";
       return;
     }
@@ -661,10 +651,19 @@
       return;
     }
     var free = localSlotRecords(wheelSel.date).length;
-    el.textContent = free
-      ? "Showing free times in " + patientTimeZone + "."
-      : "Fully booked — please pick another day.";
-    el.dataset.state = free ? "ok" : "warn";
+    if (!free) {
+      el.textContent = "Fully booked — please pick another day.";
+      el.dataset.state = "warn";
+      return;
+    }
+    /* Both clocks, side by side. An international patient booking across a
+       date line wants to see the clinic's own time before they commit, not
+       only afterwards in the message. */
+    var chosen = wheelHasChosen ? selectedSlotRecord() : null;
+    el.textContent = (chosen && !onClinicClock(new Date(chosen.startMs)))
+      ? "That is " + clinicSlotText(chosen) + " at the clinic."
+      : "Showing free times in " + tzLabel(patientTimeZone) + ".";
+    el.dataset.state = "ok";
   }
 
   function minuteOptions(iso, h12, ampm) {
@@ -724,12 +723,23 @@
     var f = from24(slot.clinicHour24);
     return fmtDate(slot.clinicDate) + " at " + f.h12 + ":" + pad2(slot.clinicMinute) + " " + f.ampm + " IST";
   }
+  /* True when the patient is already on the clinic's wall clock — in which
+     case every "and here is the clinic time too" line is noise. */
+  function onClinicClock(at) {
+    var t = at || new Date();
+    return zoneOffsetMin(patientTimeZone, t) === zoneOffsetMin(CLINIC_TIME_ZONE, t);
+  }
   function setTimezoneLabels() {
-    var text = "Times shown in " + patientTimeZone;
+    var label = tzLabel(patientTimeZone);
     var pill = document.getElementById("timezonePill");
     var note = document.getElementById("timezoneNote");
-    if (pill) pill.textContent = "Detected timezone: " + patientTimeZone;
-    if (note) note.textContent = text + ". Clinic time (IST) is included in your booking message.";
+    if (pill) pill.textContent = "Your timezone: " + label;
+    if (note) {
+      note.textContent = onClinicClock()
+        ? "Appointments are shown in " + label + "."
+        : "Appointments are shown in " + label +
+          ". Your booking also carries the matching clinic time in India, so both sides mean the same moment.";
+    }
   }
 
   function update3DRotation(col) {
@@ -865,13 +875,20 @@
     paintWhenStatus();
     updatePreview();
   }
-  function wheelText() {
+  /* `withZone` is what separates the two audiences. On screen the patient is
+     reading their own clock and the offset is noise, so it is dropped whenever
+     it matches the clinic's. In the message somebody else has to act on the
+     time, so it is always spelled out. */
+  function wheelText(withZone) {
     var slot = selectedSlotRecord();
     if (!slot) return "";
-    return new Intl.DateTimeFormat(undefined, {
+    var at = new Date(slot.startMs);
+    var opts = {
       timeZone: patientTimeZone, weekday: "short", day: "numeric", month: "short", year: "numeric",
-      hour: "numeric", minute: "2-digit", timeZoneName: "short"
-    }).format(new Date(slot.startMs));
+      hour: "numeric", minute: "2-digit"
+    };
+    if (withZone || !onClinicClock(at)) opts.timeZoneName = "short";
+    return new Intl.DateTimeFormat(undefined, opts).format(at);
   }
   /* Commits an explicit index. Keyboard uses this directly rather than moving
      the scroller and reading the position back — that round-trip is what made
@@ -946,9 +963,17 @@
       if (!col) return;
       var t = null;
       col._lastIdx = -1;
+      /* Only a real drag/flick/wheel counts as choosing. `selectIndex()` also
+         scrolls these columns — when the panel opens, and on every rebuild —
+         and treating that as a choice meant merely opening the picker filled
+         in a time the patient had never looked at, which then went out in the
+         WhatsApp message as "Preferred". */
+      ["pointerdown", "touchstart", "wheel"].forEach(function (ev) {
+        col.addEventListener(ev, function () { userDroveWheel = true; }, { passive: true });
+      });
       // Debounced rather than `scrollend` — Safari still lacks that event.
       col.addEventListener("scroll", function () {
-        wheelHasChosen = true;
+        if (userDroveWheel) wheelHasChosen = true;
         update3DRotation(col);
         // Tick the highlight and haptics per detent as it passes the centre,
         // rather than waiting for the debounce — that's what makes it feel
@@ -1010,6 +1035,16 @@
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     if (!open) return;
 
+    /* First reveal is when the clinic gets asked what is free. Kept here rather
+       than in the toggle's click handler so the same thing happens when a
+       failed submit opens the picker instead — that route used to leave the
+       wheel offering plain opening hours, including slots already taken. Still
+       off page load, so the request is paid for only by visitors who book. */
+    if (!wheelEngaged) {
+      wheelEngaged = true;
+      syncWheel();
+    }
+
     // Now that the panel has layout, put every column back on its selection.
     ["date", "hour", "minute", "ampm"].forEach(function (k) {
       var col = wheelCols[k];
@@ -1030,15 +1065,7 @@
     var done = document.getElementById("whenDone");
     if (!toggle) return;
     toggle.addEventListener("click", function () {
-      var opening = !whenOpen;
-      setWhenOpen(opening);
-      /* First open is when the clinic is asked what is free. Doing it here
-         rather than on page load keeps a request off every visitor who never
-         books. */
-      if (opening && !wheelEngaged) {
-        wheelEngaged = true;
-        syncWheel();
-      }
+      setWhenOpen(!whenOpen);
     });
     if (done) {
       done.addEventListener("click", function () {
@@ -1081,9 +1108,9 @@
     var details = [];
     var name = fieldVal(form, "name");
     var age = fieldVal(form, "age");
-    var phone = fieldVal(form, "phone");
+    var phone = fullPhone();
     var concern = fieldVal(form, "concern");
-    var preferred = wheelText();
+    var preferred = wheelText(true);
     var slot = selectedSlotRecord();
     var issue = fieldVal(form, "issue");
 
@@ -1094,9 +1121,12 @@
     if (email) details.push("Email: " + email);
     if (concern) details.push("Concern: " + concern);
     if (preferred) {
-      details.push("Preferred (my time): " + preferred);
-      details.push("Clinic time: " + clinicSlotText(slot));
-      details.push("Timezone: " + patientTimeZone);
+      var sameClock = slot && onClinicClock(new Date(slot.startMs));
+      details.push(sameClock ? "Preferred: " + preferred : "Preferred (my time): " + preferred);
+      if (!sameClock) {
+        details.push("Clinic time: " + clinicSlotText(slot));
+        details.push("Timezone: " + tzLabel(patientTimeZone));
+      }
     }
     if (issue) details.push("Issue: " + issue);
 
@@ -1163,6 +1193,136 @@
     }
   }
 
+  /* ---------- international dialling code ----------
+     A clinic that takes bookings from anywhere cannot rely on a stranger
+     typing "+44" correctly into a free-text box, and a number without a
+     country code is a number nobody can call back. The code is chosen from a
+     list, defaulted from the visitor's own timezone (falling back to their
+     locale), and the two halves are joined into one E.164 number for the
+     WhatsApp message, the preview and the recorded booking. */
+  var DIAL_CODES =
+    "AF:93:Afghanistan|AL:355:Albania|DZ:213:Algeria|AD:376:Andorra|AO:244:Angola|AG:1268:Antigua & Barbuda|AR:54:Argentina|AM:374:Armenia|" +
+    "AW:297:Aruba|AU:61:Australia|AT:43:Austria|AZ:994:Azerbaijan|BS:1242:Bahamas|BH:973:Bahrain|BD:880:Bangladesh|BB:1246:Barbados|" +
+    "BY:375:Belarus|BE:32:Belgium|BZ:501:Belize|BJ:229:Benin|BM:1441:Bermuda|BT:975:Bhutan|BO:591:Bolivia|BA:387:Bosnia & Herzegovina|" +
+    "BW:267:Botswana|BR:55:Brazil|VG:1284:British Virgin Islands|BN:673:Brunei|BG:359:Bulgaria|BF:226:Burkina Faso|BI:257:Burundi|" +
+    "KH:855:Cambodia|CM:237:Cameroon|CA:1:Canada|CV:238:Cape Verde|KY:1345:Cayman Islands|CF:236:Central African Republic|TD:235:Chad|" +
+    "CL:56:Chile|CN:86:China|CO:57:Colombia|KM:269:Comoros|CG:242:Congo - Brazzaville|CD:243:Congo - Kinshasa|CR:506:Costa Rica|" +
+    "CI:225:Côte d’Ivoire|HR:385:Croatia|CU:53:Cuba|CW:599:Curacao|CY:357:Cyprus|CZ:420:Czechia|DK:45:Denmark|DJ:253:Djibouti|DM:1767:Dominica|" +
+    "DO:1809:Dominican Republic|EC:593:Ecuador|EG:20:Egypt|SV:503:El Salvador|GQ:240:Equatorial Guinea|ER:291:Eritrea|EE:372:Estonia|" +
+    "SZ:268:Eswatini|ET:251:Ethiopia|FJ:679:Fiji|FI:358:Finland|FR:33:France|GF:594:French Guiana|PF:689:French Polynesia|GA:241:Gabon|" +
+    "GM:220:Gambia|GE:995:Georgia|DE:49:Germany|GH:233:Ghana|GI:350:Gibraltar|GR:30:Greece|GL:299:Greenland|GD:1473:Grenada|GP:590:Guadeloupe|" +
+    "GU:1671:Guam|GT:502:Guatemala|GG:44:Guernsey|GN:224:Guinea|GW:245:Guinea-Bissau|GY:592:Guyana|HT:509:Haiti|HN:504:Honduras|" +
+    "HK:852:Hong Kong SAR China|HU:36:Hungary|IS:354:Iceland|IN:91:India|ID:62:Indonesia|IR:98:Iran|IQ:964:Iraq|IE:353:Ireland|IM:44:Isle of Man|" +
+    "IL:972:Israel|IT:39:Italy|JM:1876:Jamaica|JP:81:Japan|JE:44:Jersey|JO:962:Jordan|KZ:7:Kazakhstan|KE:254:Kenya|KI:686:Kiribati|KW:965:Kuwait|" +
+    "KG:996:Kyrgyzstan|LA:856:Laos|LV:371:Latvia|LB:961:Lebanon|LS:266:Lesotho|LR:231:Liberia|LY:218:Libya|LI:423:Liechtenstein|LT:370:Lithuania|" +
+    "LU:352:Luxembourg|MO:853:Macao SAR China|MG:261:Madagascar|MW:265:Malawi|MY:60:Malaysia|MV:960:Maldives|ML:223:Mali|MT:356:Malta|" +
+    "MH:692:Marshall Islands|MQ:596:Martinique|MR:222:Mauritania|MU:230:Mauritius|MX:52:Mexico|FM:691:Micronesia|MD:373:Moldova|MC:377:Monaco|" +
+    "MN:976:Mongolia|ME:382:Montenegro|MA:212:Morocco|MZ:258:Mozambique|MM:95:Myanmar (Burma)|NA:264:Namibia|NP:977:Nepal|NL:31:Netherlands|" +
+    "NC:687:New Caledonia|NZ:64:New Zealand|NI:505:Nicaragua|NE:227:Niger|NG:234:Nigeria|MK:389:North Macedonia|NO:47:Norway|OM:968:Oman|" +
+    "PK:92:Pakistan|PW:680:Palau|PS:970:Palestinian Territories|PA:507:Panama|PG:675:Papua New Guinea|PY:595:Paraguay|PE:51:Peru|" +
+    "PH:63:Philippines|PL:48:Poland|PT:351:Portugal|PR:1787:Puerto Rico|QA:974:Qatar|RE:262:Reunion|RO:40:Romania|RU:7:Russia|RW:250:Rwanda|" +
+    "WS:685:Samoa|SM:378:San Marino|SA:966:Saudi Arabia|SN:221:Senegal|RS:381:Serbia|SC:248:Seychelles|SL:232:Sierra Leone|SG:65:Singapore|" +
+    "SK:421:Slovakia|SI:386:Slovenia|SB:677:Solomon Islands|SO:252:Somalia|ZA:27:South Africa|KR:82:South Korea|SS:211:South Sudan|ES:34:Spain|" +
+    "LK:94:Sri Lanka|KN:1869:St. Kitts & Nevis|LC:1758:St. Lucia|VC:1784:St. Vincent & Grenadines|SD:249:Sudan|SR:597:Suriname|SE:46:Sweden|" +
+    "CH:41:Switzerland|SY:963:Syria|TW:886:Taiwan|TJ:992:Tajikistan|TZ:255:Tanzania|TH:66:Thailand|TL:670:Timor-Leste|TG:228:Togo|TO:676:Tonga|" +
+    "TT:1868:Trinidad & Tobago|TN:216:Tunisia|TR:90:Turkiye|TM:993:Turkmenistan|TC:1649:Turks & Caicos Islands|UG:256:Uganda|UA:380:Ukraine|" +
+    "AE:971:United Arab Emirates|GB:44:United Kingdom|US:1:United States|UY:598:Uruguay|UZ:998:Uzbekistan|VU:678:Vanuatu|VE:58:Venezuela|" +
+    "VN:84:Vietnam|VI:1340:U.S. Virgin Islands|YE:967:Yemen|ZM:260:Zambia|ZW:263:Zimbabwe";
+  var TZ_REGION =
+    "US:America/New_York,America/Chicago,America/Denver,America/Los_Angeles,America/Phoenix,America/Anchorage,America/Detroit,America/Indiana/Indianapolis,Pacific/Honolulu,US/Eastern,US/Central,US/Mountain,US/Pacific;" +
+    "CA:America/Toronto,America/Vancouver,America/Edmonton,America/Winnipeg,America/Halifax,America/St_Johns,America/Montreal,America/Regina;" +
+    "GB:Europe/London;IE:Europe/Dublin;IN:Asia/Kolkata,Asia/Calcutta;PK:Asia/Karachi;BD:Asia/Dhaka;LK:Asia/Colombo;NP:Asia/Kathmandu;" +
+    "AE:Asia/Dubai;SA:Asia/Riyadh;QA:Asia/Qatar;KW:Asia/Kuwait;BH:Asia/Bahrain;OM:Asia/Muscat;IL:Asia/Jerusalem,Asia/Tel_Aviv;" +
+    "TR:Europe/Istanbul,Asia/Istanbul;RU:Europe/Moscow,Asia/Yekaterinburg,Asia/Novosibirsk,Asia/Vladivostok,Europe/Samara;" +
+    "AU:Australia/Sydney,Australia/Melbourne,Australia/Brisbane,Australia/Perth,Australia/Adelaide,Australia/Darwin,Australia/Hobart;" +
+    "NZ:Pacific/Auckland;SG:Asia/Singapore;MY:Asia/Kuala_Lumpur;ID:Asia/Jakarta,Asia/Makassar,Asia/Jayapura;TH:Asia/Bangkok;" +
+    "VN:Asia/Ho_Chi_Minh,Asia/Saigon;PH:Asia/Manila;HK:Asia/Hong_Kong;TW:Asia/Taipei;CN:Asia/Shanghai,Asia/Urumqi,Asia/Chongqing;JP:Asia/Tokyo;" +
+    "KR:Asia/Seoul;DE:Europe/Berlin;FR:Europe/Paris;ES:Europe/Madrid,Atlantic/Canary;IT:Europe/Rome;NL:Europe/Amsterdam;BE:Europe/Brussels;" +
+    "CH:Europe/Zurich;AT:Europe/Vienna;SE:Europe/Stockholm;NO:Europe/Oslo;DK:Europe/Copenhagen;FI:Europe/Helsinki;PL:Europe/Warsaw;" +
+    "PT:Europe/Lisbon;GR:Europe/Athens;CZ:Europe/Prague;HU:Europe/Budapest;RO:Europe/Bucharest;BG:Europe/Sofia;HR:Europe/Zagreb;" +
+    "RS:Europe/Belgrade;UA:Europe/Kyiv,Europe/Kiev;SK:Europe/Bratislava;SI:Europe/Ljubljana;LT:Europe/Vilnius;LV:Europe/Riga;EE:Europe/Tallinn;" +
+    "IS:Atlantic/Reykjavik;LU:Europe/Luxembourg;MT:Europe/Malta;CY:Asia/Nicosia,Europe/Nicosia;ZA:Africa/Johannesburg;NG:Africa/Lagos;" +
+    "KE:Africa/Nairobi;EG:Africa/Cairo;MA:Africa/Casablanca;GH:Africa/Accra;TZ:Africa/Dar_es_Salaam;UG:Africa/Kampala;ET:Africa/Addis_Ababa;" +
+    "DZ:Africa/Algiers;TN:Africa/Tunis;ZW:Africa/Harare;ZM:Africa/Lusaka;MU:Indian/Mauritius;" +
+    "BR:America/Sao_Paulo,America/Bahia,America/Fortaleza,America/Manaus,America/Recife;AR:America/Argentina/Buenos_Aires,America/Buenos_Aires;" +
+    "CL:America/Santiago;CO:America/Bogota;PE:America/Lima;MX:America/Mexico_City,America/Tijuana,America/Monterrey,America/Cancun;" +
+    "VE:America/Caracas;EC:America/Guayaquil;UY:America/Montevideo;PY:America/Asuncion;BO:America/La_Paz;CR:America/Costa_Rica;PA:America/Panama;" +
+    "GT:America/Guatemala;DO:America/Santo_Domingo;JM:America/Jamaica;TT:America/Port_of_Spain;PR:America/Puerto_Rico;FJ:Pacific/Fiji";
+
+  var dialList = null;
+  function dialCodes() {
+    if (!dialList) {
+      dialList = DIAL_CODES.split("|").map(function (row) {
+        var p = row.split(":");
+        return { iso: p[0], dial: p[1], name: p[2] };
+      });
+    }
+    return dialList;
+  }
+  function detectRegion() {
+    var zones = {};
+    TZ_REGION.split(";").forEach(function (group) {
+      var p = group.split(":");
+      p[1].split(",").forEach(function (z) { zones[z] = p[0]; });
+    });
+    if (zones[patientTimeZone]) return zones[patientTimeZone];
+    var langs = (navigator.languages && navigator.languages.length)
+      ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < langs.length; i++) {
+      var m = /[-_]([A-Za-z]{2})(?:$|[-_])/.exec(langs[i]);
+      if (m) return m[1].toUpperCase();
+    }
+    try {
+      var r = new Intl.Locale(navigator.language).maximize().region;
+      if (r) return r;
+    } catch (e) { }
+    return "IN";
+  }
+  /* One number, E.164, no separators — the format WhatsApp and every dialler
+     agree on. A leading 0 is a national trunk prefix and never belongs after
+     a country code, so it is dropped. */
+  function fullPhone() {
+    var form = document.getElementById("apptForm");
+    if (!form) return "";
+    var local = String(fieldVal(form, "phone")).replace(/\D/g, "").replace(/^0+/, "");
+    if (!local) return "";
+    var dial = fieldVal(form, "dial");
+    return dial ? "+" + dial + local : "+" + local;
+  }
+  function paintPhoneEcho() {
+    var echo = document.getElementById("phoneEcho");
+    if (!echo) return;
+    var form = document.getElementById("apptForm");
+    var full = fullPhone();
+    if (!full) { echo.textContent = ""; return; }
+    var dial = form ? fieldVal(form, "dial") : "";
+    echo.textContent = "We’ll reply on +" + dial + " " + full.slice(dial.length + 1);
+  }
+  function initPhone() {
+    var sel = document.getElementById("a-dial");
+    if (!sel) return;
+    var region = detectRegion();
+    var fallback = null;
+    dialCodes().forEach(function (c) {
+      var opt = document.createElement("option");
+      opt.value = c.dial;
+      opt.textContent = c.name + " +" + c.dial;
+      opt.setAttribute("data-iso", c.iso);
+      sel.appendChild(opt);
+      if (c.iso === region) fallback = opt;
+      if (c.iso === "IN" && !fallback) { /* last resort, set below */ }
+    });
+    if (fallback) fallback.selected = true;
+    else {
+      var india = sel.querySelector('[data-iso="IN"]');
+      if (india) india.selected = true;
+    }
+    sel.addEventListener("change", paintPhoneEcho);
+    var input = document.getElementById("a-phone");
+    if (input) input.addEventListener("input", paintPhoneEcho);
+    paintPhoneEcho();
+  }
+
   function initApptForm() {
     var form = document.getElementById("apptForm");
     if (!form) return;
@@ -1171,15 +1331,19 @@
     var whenToggle = document.getElementById("whenToggle");
     var consentEl = form.elements["consent"];
 
-    /* Service-page links carry the concern into the dedicated booking page. */
+    /* Service-page links carry the concern — and the CTA that produced the
+       click — into the dedicated booking page. */
     try {
-      var requestedConcern = new URLSearchParams(location.search).get("concern");
+      var params = new URLSearchParams(location.search);
+      var requestedSource = params.get("src");
+      if (requestedSource) lastCta = requestedSource.slice(0, 40);
+      var requestedConcern = params.get("concern");
       var concernSelect = form.elements["concern"];
       if (requestedConcern && concernSelect) {
         Array.prototype.some.call(concernSelect.options, function (option) {
           if (option.value !== requestedConcern && option.text !== requestedConcern) return false;
           concernSelect.value = option.value;
-          lastCta = "service-page";
+          if (!requestedSource) lastCta = "service-page";
           return true;
         });
       }
@@ -1219,8 +1383,11 @@
       allCheckable.forEach(clearInvalid);
 
       var name = (nameEl.value || "").trim();
-      var phone = (phoneEl.value || "").trim();
+      var phone = fullPhone();
+      /* E.164: at most 15 digits including the country code, and a national
+         number short enough to be nothing but a typo below about five. */
       var phoneDigits = phone.replace(/\D/g, "");
+      var localDigits = (phoneEl.value || "").replace(/\D/g, "").replace(/^0+/, "");
       var email = (emailEl.value || "").trim();
       var age = parseInt(ageEl.value, 10);
       var gender = form.querySelector('input[name="gender"]:checked');
@@ -1240,10 +1407,10 @@
         invalidElements.push(ageEl);
         if (!firstFailMsg) firstFailMsg = "Please enter a valid age.";
       }
-      if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      if (localDigits.length < 5 || phoneDigits.length < 8 || phoneDigits.length > 15) {
         markInvalid(phoneEl, "apptStatus");
         invalidElements.push(phoneEl);
-        if (!firstFailMsg) firstFailMsg = "Please enter a valid WhatsApp number.";
+        if (!firstFailMsg) firstFailMsg = "Please enter your WhatsApp number without the country code — pick the country beside it.";
       }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         markInvalid(emailEl, "apptStatus");
@@ -1306,6 +1473,8 @@
       var clinicClock = bookedSlot ? from24(bookedSlot.clinicHour24) : null;
       record({
         name: name, age: age, gender: gender.value, phone: phone, email: email,
+        /* Raw IANA id here on purpose: the label the patient reads is for
+           people, this field is for the calendar and the diary. */
         /* Keep the established date/time fields in clinic time for the PMS,
            and add the international fields alongside them. */
         date: bookedSlot ? bookedSlot.clinicDate : wheelSel.date,
@@ -1384,8 +1553,8 @@
   function initReviews() {
     var block = document.getElementById("reviewsBlock");
     var grid = document.getElementById("reviewsGrid");
-    if (!block || !grid || !API) return;
-    fetch(API + "?action=reviews")
+    if (!block || !grid || !REVIEWS_API) return;
+    fetch(REVIEWS_API)
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         var list = (data && data.reviews) || [];

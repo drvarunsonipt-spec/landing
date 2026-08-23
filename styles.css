@@ -2236,6 +2236,42 @@ fieldset.field legend {
   color: var(--muted);
 }
 
+/* --- International phone ---
+   The dial code is a control of its own so a patient abroad never has to know
+   the notation. It keeps its own column at a width that fits "+000" plus the
+   start of a country name; the number itself takes the rest of the row. */
+.phone-row {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.phone-row__dial {
+  /* Collapsed, the control is narrower than most country names, so the label
+     is clipped — which is why the echo line under the field spells the whole
+     number out. Opened, the native picker shows every name in full. */
+  text-overflow: ellipsis;
+  padding-right: 34px;
+  background-position: right 12px center;
+}
+
+.field__echo {
+  font: 600 12.5px/1.45 var(--f-body);
+  color: var(--accent-text);
+  min-height: 1.45em;
+}
+
+.field__echo:empty {
+  display: none;
+}
+
+@media (max-width: 420px) {
+  .phone-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Honeypot — off-screen for humans, irresistible to bots. */
 .hp {
   position: absolute;
@@ -2258,8 +2294,8 @@ fieldset.field legend {
 }
 
 .consent input {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex: none;
   margin-top: 2px;
   accent-color: var(--teal);
@@ -2853,7 +2889,7 @@ input[type="checkbox"].is-invalid {
 
 .footer__top {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1.15fr;
+  grid-template-columns: 1.5fr .85fr .85fr 1.1fr;
   gap: 40px;
   padding-bottom: 38px;
   border-bottom: 1px solid rgba(255, 255, 255, .14);
@@ -2872,6 +2908,28 @@ input[type="checkbox"].is-invalid {
   font: italic 500 18.5px/1.5 var(--f-serif);
   color: var(--teal-on-navy);
   max-width: 30ch;
+}
+
+.footer__creds {
+  margin-top: 14px;
+  max-width: 34ch;
+  font: 600 11.5px/1.7 var(--f-body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #8195C4;
+}
+
+/* Stated once, in the same place, on every page: this is not urgent care. */
+.footer__notice {
+  padding-top: 24px;
+  max-width: 92ch;
+  font: 400 13px/1.65 var(--f-body);
+  color: #96A7CE;
+}
+
+.footer__notice + .footer__bottom {
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
 }
 
 .footer h3 {
@@ -3132,6 +3190,7 @@ html.shotmode .scroll-cue {
     grid-template-columns: 1fr 1fr;
   }
 
+  .footer__brand,
   .footer__contact {
     grid-column: 1 / -1;
   }
