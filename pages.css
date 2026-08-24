@@ -28,7 +28,7 @@
 .breadcrumbs a { color: var(--accent-text); }
 .inner-title {
   max-width: 16ch;
-  font: 800 clamp(38px, 6vw, 72px)/1.04 var(--f-display);
+  font: 800 clamp(38px, 6vw, 72px)/1.2 var(--f-display);
   letter-spacing: -.045em;
   color: var(--heading);
 }

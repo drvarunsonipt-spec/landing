@@ -32,6 +32,10 @@
   --f-head: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-serif: "Fraunces", Georgia, serif;
+  /* pages.css asks for this by name. Undefined, it silently killed every
+     `font:` shorthand that referenced it — taking the size and weight with
+     it — so inner-page H1s rendered at the browser default. */
+  --f-display: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -320,7 +324,10 @@ h3,
 h4 {
   font-family: var(--f-head);
   margin: 0;
-  line-height: 1.08;
+  /* Measured: Sora's descenders overflow any line box tighter than 1.2. It
+     only shows on y/g/j/p/q, and only where an ancestor clips — which
+     .inner-hero (overflow:hidden) and body.inner-page (overflow:clip) both do. */
+  line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--heading);
 }
@@ -482,7 +489,7 @@ html.theme-anim *::after {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font: 600 12.5px/1 var(--f-body);
+  font: 600 12.5px/1.25 var(--f-body);
   letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--accent-text);
@@ -787,7 +794,9 @@ html.theme-anim *::after {
 
 .brand__name {
   display: block;
-  font: 700 18px/1.06 var(--f-head);
+  /* 1.06 clipped the tail of the "y" in PhysioBeats — in the header and the
+     footer, on every page. */
+  font: 700 18px/1.2 var(--f-head);
   color: var(--heading);
   letter-spacing: -.01em;
 }
@@ -1436,7 +1445,7 @@ html.menu-open,
   display: inline-flex;
   align-items: center;
   gap: 42px;
-  font: 600 14px/1 var(--f-body);
+  font: 600 14px/1.3 var(--f-body);
   letter-spacing: .22em;
   color: #D6DFF3;
   white-space: nowrap;
@@ -2867,6 +2876,21 @@ input[type="checkbox"].is-invalid {
   margin-top: 12px;
 }
 
+/* Sits directly above the submit button, where the instruction is acted on
+   rather than at the top of the page where it is read and forgotten. */
+.form-helper {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.on-navy .form-helper,
+.on-navy .form-note {
+  color: var(--on-navy-muted);
+}
+
 .spinner {
   width: 18px;
   height: 18px;
@@ -2942,7 +2966,7 @@ input[type="checkbox"].is-invalid {
 
 .footer h3 {
   color: #fff;
-  font: 700 12.5px/1 var(--f-body);
+  font: 700 12.5px/1.25 var(--f-body);
   letter-spacing: .16em;
   text-transform: uppercase;
   margin-bottom: 18px;
@@ -3517,6 +3541,13 @@ html.shotmode .scroll-cue {
   transition: opacity .25s var(--ease), transform .35s var(--spring), visibility .25s;
 }
 
+/* Fixed elements are out of flow, so the page has to hold space for them.
+   Scoped with :has() to the two pages that actually carry the button, and
+   inclusive of the home-indicator inset. */
+body:has(.book-float-submit) {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
 .book-float-submit.is-visible {
   opacity: 1;
   visibility: visible;
@@ -3754,6 +3785,34 @@ body.booking-active .wa-fab {
     bottom: calc(14px + env(safe-area-inset-bottom));
   }
 
+  /* The booking page has one job on a phone: show the form. Everything above
+     the first field is overhead, so the section is tightened and the heading
+     block stops behaving like a landing-page hero. */
+  .inner-page .book {
+    padding-block: 32px;
+  }
+
+  .inner-page .book .section-head {
+    margin-bottom: 20px;
+  }
+
+  .inner-page .book .section-head .h2 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .inner-page .book .section-head .lead {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  /* Inline beside the picker rather than a paragraph above it. */
+  .wheel-field .timezone-pill {
+    margin: 0 0 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
   .book-float-submit .btn {
     min-height: 54px;
     padding-inline: 18px;
@@ -3810,6 +3869,7 @@ body.booking-active .wa-fab {
 
 .result-card__title {
   font-size: clamp(22px, 3.2vw, 28px);
+  line-height: 1.25;
   color: var(--heading);
   margin-bottom: 8px;
 }
