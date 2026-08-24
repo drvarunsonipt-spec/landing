@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>document.documentElement.classList.add('js');(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();</script>
-  <title>About Dr. Varun Soni (PT) | PhysioBeats</title>
-  <meta name="description" content="Meet Dr. Varun Soni (PT), founder of PhysioBeats, providing evidence-based online physiotherapy and guided rehabilitation for people worldwide." />
+  <title>Dr. Varun Soni (PT) — Online Physiotherapist | PhysioBeats</title>
+  <meta name="description" content="Dr. Varun Soni (PT) — BPT, COMT, CDCT, CDNT, CSTT, CIASTM. Online physiotherapist treating back, neck, knee and sports injuries through guided telerehabilitation." />
   <link rel="canonical" href="https://physiobeats.co.in/about.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PhysioBeats" />
-  <meta property="og:title" content="About Dr. Varun Soni (PT) | PhysioBeats" />
+  <meta property="og:title" content="Dr. Varun Soni (PT) — Online Physiotherapist | PhysioBeats" />
   <meta property="og:description" content="Evidence-based online physiotherapy with clear guidance, personal attention and recovery plans built around real life." />
   <meta property="og:url" content="https://physiobeats.co.in/about.html" />
   <meta property="og:image" content="https://physiobeats.co.in/assets/og-image-v2.png" />
@@ -26,7 +26,7 @@
   <meta name="application-name" content="PhysioBeats" />
   <link rel="apple-touch-icon" href="assets/physiobeats-logo.png" />
   <meta name="twitter:image" content="https://physiobeats.co.in/assets/og-image-v2.png" />
-  <meta name="twitter:title" content="About Dr. Varun Soni (PT) | PhysioBeats" />
+  <meta name="twitter:title" content="Dr. Varun Soni (PT) — Online Physiotherapist | PhysioBeats" />
   <meta name="twitter:description" content="Evidence-based online physiotherapy with clear guidance, personal attention and recovery plans built around real life." />
   <script type="application/ld+json">
   {
@@ -51,54 +51,162 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Dr. Varun Soni (PT)",
-    "jobTitle": "Physiotherapist",
-    "url": "https://physiobeats.co.in/about.html",
-    "image": "https://physiobeats.co.in/assets/og-image-v2.png",
-    "worksFor": {
-      "@type": "MedicalBusiness",
-      "name": "PhysioBeats",
-      "url": "https://physiobeats.co.in/"
-    },
-    "knowsAbout": [
-      "Musculoskeletal physiotherapy",
-      "Back pain rehabilitation",
-      "Neck pain and posture",
-      "Knee rehabilitation",
-      "ACL rehabilitation",
-      "Telerehabilitation"
-    ],
-    "hasCredential": [
+    "@graph": [
       {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "degree",
-        "name": "BPT"
+        "@type": [
+          "MedicalBusiness",
+          "MedicalClinic"
+        ],
+        "@id": "https://physiobeats.co.in/#practice",
+        "name": "PhysioBeats",
+        "legalName": "PhysioBeats — Dr. Varun Soni (PT)",
+        "alternateName": [
+          "PhysioBeats Online Physiotherapy",
+          "PhysioBeats India"
+        ],
+        "description": "Online physiotherapy and telerehabilitation: assessment, guided exercise and follow-up for back, neck, knee and ACL pain, delivered over video wherever the patient is.",
+        "url": "https://physiobeats.co.in/",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://physiobeats.co.in/#logo",
+          "url": "https://physiobeats.co.in/assets/physiobeats-logo.png",
+          "width": 444,
+          "height": 392
+        },
+        "image": "https://physiobeats.co.in/assets/og-image-v2.png",
+        "telephone": "+919680049176",
+        "medicalSpecialty": "Physiotherapy",
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Worldwide"
+        },
+        "availableLanguage": [
+          "English",
+          "Hindi"
+        ],
+        "isAcceptingNewPatients": true,
+        "currenciesAccepted": "INR",
+        "founder": {
+          "@id": "https://physiobeats.co.in/about.html#varun-soni"
+        },
+        "employee": {
+          "@id": "https://physiobeats.co.in/about.html#varun-soni"
+        },
+        "knowsAbout": [
+          "Online physiotherapy",
+          "Telerehabilitation",
+          "Back pain",
+          "Neck pain and posture",
+          "Knee rehabilitation",
+          "ACL rehabilitation",
+          "Musculoskeletal physiotherapy"
+        ],
+        "availableService": [
+          {
+            "@type": "MedicalTherapy",
+            "name": "Online Physiotherapy Consultation"
+          },
+          {
+            "@type": "MedicalTherapy",
+            "name": "Back Pain Treatment"
+          },
+          {
+            "@type": "MedicalTherapy",
+            "name": "Neck Pain & Posture Correction"
+          },
+          {
+            "@type": "MedicalTherapy",
+            "name": "Knee Pain & Mobility Rehabilitation"
+          },
+          {
+            "@type": "MedicalTherapy",
+            "name": "ACL Injury / Reconstruction Rehabilitation"
+          },
+          {
+            "@type": "MedicalTherapy",
+            "name": "Full-Body Mobility, Strength & Conditioning"
+          }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "name": "Book an online physiotherapy consultation",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://physiobeats.co.in/book.html",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          }
+        },
+        "sameAs": []
       },
       {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "certificate",
-        "name": "COMT"
+        "@type": "Person",
+        "@id": "https://physiobeats.co.in/about.html#varun-soni",
+        "name": "Dr. Varun Soni (PT)",
+        "givenName": "Varun",
+        "familyName": "Soni",
+        "jobTitle": "Physiotherapist",
+        "url": "https://physiobeats.co.in/about.html",
+        "worksFor": {
+          "@id": "https://physiobeats.co.in/#practice"
+        },
+        "knowsLanguage": [
+          "English",
+          "Hindi"
+        ],
+        "knowsAbout": [
+          "Musculoskeletal physiotherapy",
+          "Back pain rehabilitation",
+          "Neck pain and posture",
+          "Knee rehabilitation",
+          "ACL rehabilitation",
+          "Telerehabilitation"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "degree",
+            "name": "BPT (Bachelor of Physiotherapy)"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certificate",
+            "name": "COMT (Certified Orthopaedic Manual Therapist)"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certificate",
+            "name": "CDCT (Certified Dry Cupping Therapist)"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certificate",
+            "name": "CDNT (Certified Dry Needling Therapist)"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certificate",
+            "name": "CSTT (Certified Soft Tissue Therapist)"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certificate",
+            "name": "CIASTM (Certified Instrument Assisted Soft Tissue Mobilization)"
+          }
+        ]
       },
       {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "certificate",
-        "name": "CDCT"
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "certificate",
-        "name": "CDNT"
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "certificate",
-        "name": "CSTT"
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "certificate",
-        "name": "CIASTM"
+        "@type": "WebSite",
+        "@id": "https://physiobeats.co.in/#website",
+        "url": "https://physiobeats.co.in/",
+        "name": "PhysioBeats",
+        "alternateName": "PhysioBeats Online Physiotherapy",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://physiobeats.co.in/#practice"
+        }
       }
     ]
   }
@@ -114,7 +222,7 @@
         <div>
           <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>About</span></div>
           <span class="eyebrow">Meet your physiotherapist</span>
-          <h1 class="inner-title">Expert care that meets you where you are.</h1>
+          <h1 class="inner-title">Meet Dr. Varun Soni (PT), your online physiotherapist.</h1>
           <p class="inner-lead">PhysioBeats was created by Dr. Varun Soni (PT) to make clear, evidence-based physiotherapy guidance accessible beyond the limits of distance.</p>
           <div class="inner-actions"><a class="btn btn--wa btn--lg" href="book.html">Book a Consultation</a><a class="btn btn--ghost btn--lg" href="services.html">Explore Services</a></div>
         </div>
@@ -144,11 +252,11 @@
         </div>
         <nav aria-label="Care">
           <h3>Care</h3>
-          <div class="footer__links"><a href="services.html">Services</a><a href="how-it-works.html">How It Works</a><a href="results.html">Results</a><a href="resources.html">Resources</a><a href="book.html">Book a Consultation</a></div>
+          <div class="footer__links"><a href="online-physiotherapy.html">Online Physiotherapy</a><a href="online-physiotherapy-back-pain.html">Back Pain</a><a href="online-physiotherapy-knee-pain.html">Knee Pain</a><a href="acl-rehabilitation-online.html">ACL Rehabilitation</a><a href="services.html">All Services</a></div>
         </nav>
         <nav aria-label="Practice">
           <h3>Practice</h3>
-          <div class="footer__links"><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></div>
+          <div class="footer__links"><a href="about.html">About</a><a href="how-it-works.html">How It Works</a><a href="results.html">Results</a><a href="resources.html">Resources</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></div>
         </nav>
         <div class="footer__contact">
           <h3>Start Here</h3>

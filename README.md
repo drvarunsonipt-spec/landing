@@ -207,6 +207,78 @@ the same ASCI / Consumer Protection Act exposure that got V3's fabricated
 testimonials removed. `initCounters()` animates it; the real value lives in the
 HTML so it is still correct with JS off.
 
+## SEO
+
+The site was rebuilt around search in one pass. What is done, and what only the
+practice can do, are two different lists — the second one matters more.
+
+### Done in the code
+
+- **Titles, descriptions and H1s target queries.** Every H1 was brand voice with
+  no search term in it — the services page led with "A focused plan for the way
+  you need to move." for the query "online physiotherapy services". All rewritten
+  to carry the term while keeping the voice.
+- **One entity graph, on every page.** A single `@graph` of
+  `MedicalBusiness` + `Person` + `WebSite`, cross-referenced by `@id`, rather
+  than repeated standalone blobs. This is how Google decides *which* PhysioBeats
+  the site is — see the brand-collision note below.
+- **Condition pages at their own URLs.** `services.html` was 187 words covering
+  six conditions; nothing that thin competes for a commercial health query. The
+  head term and the three highest-intent conditions now have dedicated pages of
+  500–900 words each, with `MedicalWebPage` and `FAQPage` schema:
+  `online-physiotherapy.html`, `online-physiotherapy-back-pain.html`,
+  `online-physiotherapy-knee-pain.html`, `acl-rehabilitation-online.html`.
+- **Internal linking.** A Conditions column in the sitewide footer, plus
+  descriptive-anchor links from the services page and the homepage. New pages
+  nothing links to are new pages nothing finds.
+- **Sitemap** rebuilt with all fifteen public URLs, priorities and changefreq.
+
+### ⚠ The brand name is already taken, twice
+
+Searching "physiobeats" today returns **PHYSIOBEATS LTD** (UK, `physiobeats.co.uk`,
+with LinkedIn and business-directory profiles) and **PhysioBeats Advanced
+Physiotherapy & Sports Injury Clinic** in Indirapuram, India — a different
+practice, different owner, with a Facebook page several years old. This site
+appears nowhere.
+
+Ranking for the brand term therefore is not automatic. It needs the `sameAs`
+array in the entity graph filled in with every profile the practice actually
+controls, and consistent naming everywhere. Consider a distinguishing qualifier
+("PhysioBeats — Dr. Varun Soni") in listings and profiles.
+
+### Only the practice can do these, and they outrank everything above
+
+1. **Google Business Profile.** The single biggest lever for a healthcare
+   practice, and impossible to do from the codebase. Verify it, use the exact
+   name, phone and URL that appear on this site, and select the physiotherapist
+   category.
+2. **Google Search Console.** Verify the domain, submit
+   `https://physiobeats.co.in/sitemap.xml`, then request indexing for the four
+   new pages. Nothing gets ranked before it gets crawled.
+3. **Fill in `sameAs`** in the entity graph (it is deliberately an empty array
+   in every page's `@graph`) with the practice's real profiles: Google Business
+   Profile, Instagram, Facebook, LinkedIn, YouTube, Practo.
+4. **Practitioner directories.** Practo, Justdial, Lybrate. Identical name,
+   phone and URL on each — inconsistency here actively hurts.
+5. **Have Dr. Varun review and expand the four condition pages.** They are
+   written conservatively and are not diagnostic, but Google's helpful-content
+   system rewards demonstrable first-hand clinical experience, and that is the
+   one thing that cannot be written for him. Case detail, typical timelines he
+   actually sees, and the questions patients really ask are what will make these
+   pages rank rather than merely exist.
+6. **`www.physiobeats.co.in` does not resolve.** Any inbound link using the www
+   form is currently lost. Either add the DNS record and redirect it to the apex
+   or accept that links must be non-www.
+
+### Honest expectations
+
+"Online physiotherapy" as a head term is held by funded platforms — Portea,
+Resolve360, C7Physio — with apps, large content operations and years of
+accumulated links. That term is a twelve-to-twenty-four month objective, not a
+switch. The realistic near-term wins are the long-tail commercial queries the
+condition pages target, the practitioner's own name, and local search through
+Google Business Profile.
+
 ## Files
 
 ```
