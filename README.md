@@ -152,8 +152,13 @@ India.
 5. **`REVIEWS_API` and `review.html`'s `API` are both blank.** The review
    system is inert until they point at an endpoint that really exists. Nothing
    breaks meanwhile — the reviews block simply stays hidden.
-6. **Keep `assets/og-image-v2.png` available publicly.** It is the 1200×630
+6. **Keep `assets/og-image-v3.jpg` available publicly.** It is the 1200×630
    WhatsApp, Open Graph and X link-preview image referenced by the meta tags.
+   `og-image-v2.png` is deliberately left in place: it is stale, but links
+   already shared still point at it and deleting it would 404 their previews.
+   The version number in the filename is the cache-buster — WhatsApp, Facebook
+   and X key their preview cache on the image URL, so a changed image must get
+   a changed filename or the old card circulates forever.
 7. **Serve `404.html` as the 404 document** in your host's config; it is not
    automatic on every static host.
 
