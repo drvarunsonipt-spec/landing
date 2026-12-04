@@ -122,9 +122,18 @@
 .pk__day:focus-visible, .pk__time:focus-visible { outline: 2px solid #36b0ff; outline-offset: 2px; }
 
 .pk__times { margin-top: 14px; min-height: 120px; }
-.pk__group + .pk__group { margin-top: 16px; }
-.pk__label { margin: 0 0 8px; font: 500 13px/1 'Poppins', sans-serif; color: #8b9096; }
-.pk__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.pk__seg {
+  display: flex; gap: 2px; padding: 3px; margin-bottom: 14px; border-radius: 11px;
+  background: rgba(255, 255, 255, .07);
+}
+.pk__tab {
+  flex: 1; padding: 9px 4px; border: 0; border-radius: 8px; cursor: pointer; background: transparent;
+  color: #b8bcc2; font: 500 14px/1.2 'Poppins', sans-serif; transition: background .2s, color .2s;
+}
+.pk__tab:hover { color: #fff; }
+.pk__tab.is-on { background: #3a3d42; color: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.pk__tab:focus-visible { outline: 2px solid #36b0ff; outline-offset: 1px; }
+.pk__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .pk__time {
   padding: 12px 6px; border-radius: 10px; cursor: pointer; text-align: center;
   background: rgba(255, 255, 255, .04); border: 1px solid rgba(54, 176, 255, .35); color: #36b0ff;

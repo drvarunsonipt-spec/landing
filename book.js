@@ -218,7 +218,7 @@
     var chosenEl = document.getElementById('pkChosen');
     var monthEl = document.getElementById('pkMonth');
     var tzNote = document.getElementById('tzNote');
-    var pick = { day: '', key: '' };
+    var pick = { day: '', key: '', period: '' };
     var pickerReady = false;
 
     function isoDate(iso) { var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
@@ -226,7 +226,7 @@
     function timeLabel(h24, m) { return fmt(new Date(2000, 0, 1, h24, m), { hour: 'numeric', minute: '2-digit' }); }
 
     function buildDays() {
-      var days = window.PBSlots.days().slice(0, 30);
+      var days = window.PBSlots.days().slice(0, 14);
       daysEl.innerHTML = '';
       days.forEach(function (d, i) {
         var dt = isoDate(d.value);
@@ -266,7 +266,8 @@
       paintMonth();
       paintTimes();
     }
-    function group(h) { return h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Evening'; }
+    var PERIODS = ['Morning', 'Afternoon', 'Evening', 'Night'];
+    function group(h) { return h >= 6 && h < 12 ? 'Morning' : h >= 12 && h < 17 ? 'Afternoon' : h >= 17 && h < 21 ? 'Evening' : 'Night'; }
     function paintTimes() {
       var r = window.PBSlots.times(pick.day);
       timesEl.innerHTML = '';
@@ -279,43 +280,58 @@
         return;
       }
       var groups = {};
-      r.slots.forEach(function (s) { (groups[group(s.localHour24)] = groups[group(s.localHour24)] || []).push(s); });
-      ['Morning', 'Afternoon', 'Evening'].forEach(function (g) {
-        if (!groups[g]) return;
-        var wrap = document.createElement('div');
-        wrap.className = 'pk__group';
-        var h = document.createElement('p');
-        h.className = 'pk__label';
-        h.textContent = g;
-        var grid = document.createElement('div');
-        grid.className = 'pk__grid';
-        grid.setAttribute('role', 'radiogroup');
-        grid.setAttribute('aria-label', g + ' times');
-        groups[g].forEach(function (s) {
-          var key = pick.day + 'T' + s.localHour24 + ':' + s.localMinute;
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'pk__time' + (key === pick.key ? ' is-on' : '');
-          b.setAttribute('role', 'radio');
-          b.setAttribute('aria-checked', key === pick.key ? 'true' : 'false');
-          b.textContent = timeLabel(s.localHour24, s.localMinute);
-          b.addEventListener('click', function () {
-            pick.key = key;
-            var res = window.PBSlots.choose(pick.day, s.localHour24, s.localMinute);
-            Array.prototype.forEach.call(timesEl.querySelectorAll('.pk__time'), function (t) {
-              t.classList.toggle('is-on', t === b);
-              t.setAttribute('aria-checked', t === b ? 'true' : 'false');
-            });
-            chosenEl.hidden = false;
-            chosenEl.textContent = res.text + (res.clinic ? '  ·  ' + res.clinic + ' at the clinic' : '');
-            say('');
-          });
-          grid.appendChild(b);
+      r.slots.forEach(function (s) { var g = group(s.localHour24); (groups[g] = groups[g] || []).push(s); });
+      var have = PERIODS.filter(function (g) { return groups[g]; });
+      // Which part of the day to open: the one holding the chosen time, else the last one viewed, else the first daytime one
+      var chosenPeriod = '';
+      if (pick.key && pick.key.indexOf(pick.day + 'T') === 0) chosenPeriod = group(+pick.key.split('T')[1].split(':')[0]);
+      if (chosenPeriod && groups[chosenPeriod]) pick.period = chosenPeriod;
+      if (!pick.period || !groups[pick.period]) pick.period = have.filter(function (g) { return g !== 'Night'; })[0] || have[0];
+
+      if (have.length > 1) {
+        var seg = document.createElement('div');
+        seg.className = 'pk__seg';
+        seg.setAttribute('role', 'tablist');
+        seg.setAttribute('aria-label', 'Part of the day');
+        have.forEach(function (g) {
+          var t = document.createElement('button');
+          t.type = 'button';
+          t.className = 'pk__tab' + (g === pick.period ? ' is-on' : '');
+          t.setAttribute('role', 'tab');
+          t.setAttribute('aria-selected', g === pick.period ? 'true' : 'false');
+          t.textContent = g;
+          t.addEventListener('click', function () { pick.period = g; paintTimes(); });
+          seg.appendChild(t);
         });
-        wrap.appendChild(h);
-        wrap.appendChild(grid);
-        timesEl.appendChild(wrap);
+        timesEl.appendChild(seg);
+      }
+
+      var grid = document.createElement('div');
+      grid.className = 'pk__grid';
+      grid.setAttribute('role', 'radiogroup');
+      grid.setAttribute('aria-label', pick.period + ' times');
+      groups[pick.period].forEach(function (s) {
+        var key = pick.day + 'T' + s.localHour24 + ':' + s.localMinute;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pk__time' + (key === pick.key ? ' is-on' : '');
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', key === pick.key ? 'true' : 'false');
+        b.textContent = timeLabel(s.localHour24, s.localMinute);
+        b.addEventListener('click', function () {
+          pick.key = key;
+          var res = window.PBSlots.choose(pick.day, s.localHour24, s.localMinute);
+          Array.prototype.forEach.call(timesEl.querySelectorAll('.pk__time'), function (t) {
+            t.classList.toggle('is-on', t === b);
+            t.setAttribute('aria-checked', t === b ? 'true' : 'false');
+          });
+          chosenEl.hidden = false;
+          chosenEl.textContent = res.text + (res.clinic ? '  ·  ' + res.clinic + ' at the clinic' : '');
+          say('');
+        });
+        grid.appendChild(b);
       });
+      timesEl.appendChild(grid);
       if (r.state === 'failed') {
         var note = document.createElement('p');
         note.className = 'pk__msg pk__msg--small';
