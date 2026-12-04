@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=26" /><link rel="stylesheet" href="pages.css?v=5" />
   <link rel="stylesheet" href="theme.css?v=3" />
-  <link rel="stylesheet" href="book.css?v=1" />
+  <link rel="stylesheet" href="book.css?v=2" />
   <meta name="robots" content="index, follow" />
   <meta property="og:locale" content="en" />
   <meta name="application-name" content="PhysioBeats" />
@@ -252,8 +252,8 @@
 
         <div class="tf__step" data-step="phone" hidden>
           <label class="tf__q" for="a-phone"><span class="tf__n">6 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>Your WhatsApp number <span class="req">*</span></label>
-          <p class="tf__help" id="a-phone-hint">Pick your country, then type the number without the country code.</p>
-          <div class="phone-row tf__phone"><select id="a-dial" name="dial" class="phone-row__dial" aria-label="Country dialling code"></select><input class="tf__in" id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="18" placeholder="7700 900123" aria-describedby="a-phone-hint phoneEcho" required /></div>
+          <p class="tf__help" id="a-phone-hint">Type your number without the country code. Tap the code to change country.</p>
+          <div class="tf__phone"><span class="tf__dial"><span class="tf__dial-txt" id="dialTxt" aria-hidden="true">+91</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><select id="a-dial" name="dial" aria-label="Country dialling code"></select></span><input class="tf__in" id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="18" placeholder="98765 43210" aria-describedby="a-phone-hint phoneEcho" required /></div>
           <span class="field__echo tf__echo" id="phoneEcho" aria-live="polite"></span>
           <label class="tf__sub" for="a-email">Email <span class="opt">(optional, for your calendar invite)</span></label>
           <input class="tf__in tf__in--sm" id="a-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
@@ -314,5 +314,5 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="script.js?v=22" defer></script>
   <script src="site.js?v=3" defer></script>
-  <script src="book.js?v=1" defer></script>
+  <script src="book.js?v=3" defer></script>
 </body></html>

@@ -226,6 +226,23 @@
       });
     }
 
+    /* Show the chosen country code (IN +91) on the small button beside the number */
+    var dial = form.elements.dial, dialTxt = document.getElementById('dialTxt');
+    function paintDial() {
+      var o = dial.options[dial.selectedIndex];
+      if (o) dialTxt.textContent = '+' + o.value;
+    }
+    if (dial && dialTxt) {
+      dial.addEventListener('change', function () {
+        paintDial();
+        var ph = form.elements.phone;
+        if (window.matchMedia('(pointer: fine)').matches && ph) ph.focus();
+      });
+      paintDial();
+      setTimeout(paintDial, 0);     // after script.js has filled the list and picked the visitor's country
+      window.addEventListener('load', paintDial);
+    }
+
     form.classList.add('tf--on');
     show(0, 1);
   });
