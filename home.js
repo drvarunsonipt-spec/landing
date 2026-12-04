@@ -189,6 +189,8 @@
   var reel = document.getElementById('heroReel');
   if (reel) {
     reel.muted = true;
+    // Upright phones get the upright cut (picked by <source media>); match its cover image
+    if (window.matchMedia('(max-aspect-ratio: 3/4)').matches) reel.poster = 'assets/img/session-bg-tall.jpg';
     function playReel() { var p = reel.play(); if (p && p.catch) p.catch(function () {}); }
     // Low Power Mode / battery saver can block autoplay: start on the first touch or scroll
     function kick() {
