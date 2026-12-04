@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=26" /><link rel="stylesheet" href="pages.css?v=5" />
   <link rel="stylesheet" href="theme.css?v=3" />
-  <link rel="stylesheet" href="book.css?v=2" />
+  <link rel="stylesheet" href="book.css?v=3" />
   <meta name="robots" content="index, follow" />
   <meta property="og:locale" content="en" />
   <meta name="application-name" content="PhysioBeats" />
@@ -260,14 +260,24 @@
         </div>
 
         <div class="tf__step" data-step="when" hidden>
-          <fieldset class="tf__fs wheel-field" id="whenFs"><legend class="tf__q"><span class="tf__n">7 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>Pick a time that suits you <span class="req">*</span></legend>
-            <div class="timezone-pill" id="timezonePill" aria-live="polite">Detecting your timezone…</div>
-            <button type="button" class="when-toggle" id="whenToggle" aria-expanded="false" aria-controls="whenPanel"><span class="when-toggle__icon" aria-hidden="true">📅</span><span class="when-toggle__text"><span class="when-toggle__label">Your local appointment</span><span class="when-toggle__value" id="whenValue" aria-live="polite">—</span></span><span class="when-toggle__action"><span class="when-toggle__cta">Change</span><span class="when-toggle__chev" aria-hidden="true">⌄</span></span></button>
-            <div class="when-panel" id="whenPanel" hidden><div class="wheel" id="wheel"><div class="wheel__band" aria-hidden="true"></div><div class="wheel__col wheel__col--date" data-wheel="date" tabindex="0" role="listbox" aria-label="Date"></div><div class="wheel__col" data-wheel="hour" tabindex="0" role="listbox" aria-label="Hour"></div><div class="wheel__col" data-wheel="minute" tabindex="0" role="listbox" aria-label="Minute"></div><div class="wheel__col" data-wheel="ampm" tabindex="0" role="listbox" aria-label="AM or PM"></div></div><p class="when-status" id="whenStatus" role="status" aria-live="polite"></p><button type="button" class="when-done" id="whenDone">Send on WhatsApp</button></div>
+          <fieldset class="tf__fs" id="whenFs"><legend class="tf__q"><span class="tf__n">7 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>Choose a day and time <span class="req">*</span></legend>
+            <p class="tf__help" id="tzNote">Times are shown in your own timezone.</p>
+            <div class="pk">
+              <div class="pk__head"><span class="pk__month" id="pkMonth"></span><span class="pk__nav"><button type="button" id="pkLeft" aria-label="Earlier days"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" id="pkRight" aria-label="Later days"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></span></div>
+              <div class="pk__days" id="pkDays" role="radiogroup" aria-label="Day"></div>
+              <div class="pk__times" id="pkTimes" aria-live="polite"></div>
+              <p class="pk__chosen" id="pkChosen" aria-live="polite" hidden></p>
+            </div>
+            <!-- The original wheel stays in the page, hidden: script.js keeps its state there -->
+            <div class="pk__legacy" aria-hidden="true">
+              <div class="timezone-pill" id="timezonePill"></div>
+              <button type="button" class="when-toggle" id="whenToggle" tabindex="-1" aria-expanded="false" aria-controls="whenPanel"><span class="when-toggle__value" id="whenValue">—</span></button>
+              <div class="when-panel" id="whenPanel" hidden><div class="wheel" id="wheel"><div class="wheel__col wheel__col--date" data-wheel="date"></div><div class="wheel__col" data-wheel="hour"></div><div class="wheel__col" data-wheel="minute"></div><div class="wheel__col" data-wheel="ampm"></div></div><p class="when-status" id="whenStatus"></p><button type="button" class="when-done" id="whenDone" tabindex="-1">Done</button></div>
+            </div>
           </fieldset>
-          <div class="field--consent tf__consent"><label class="consent"><input id="a-consent" name="consent" type="checkbox" required /><span>I agree that my details and description of symptoms will be used to arrange and deliver my consultation, as set out in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <span class="req">*</span></span></label></div>
+          <input id="a-consent" name="consent" type="checkbox" checked hidden />
           <button class="tf__send" type="submit" id="apptSubmit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Send on WhatsApp</button>
-          <p class="form-note tf__note">WhatsApp opens with your details ready. Press send there to confirm.</p>
+          <p class="form-note tf__note">WhatsApp opens with your details ready. Press send there to confirm. By sending, you agree to our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
         </div>
 
         <p class="form-status tf__status" id="apptStatus" role="status" aria-live="polite"></p>
@@ -312,7 +322,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="script.js?v=22" defer></script>
+  <script src="script.js?v=23" defer></script>
   <script src="site.js?v=3" defer></script>
-  <script src="book.js?v=3" defer></script>
+  <script src="book.js?v=4" defer></script>
 </body></html>

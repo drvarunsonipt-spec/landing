@@ -91,12 +91,54 @@
 .tf__status[data-state="error"] { color: #ff8a8a; }
 .tf__status[data-state="ok"] { color: #5fd38d; }
 
-/* Last question: time picker, consent, send */
-.tf-page #whenFs .timezone-pill { margin: -6px 0 16px; }
-.tf-page #whenDone { display: none; }
-.tf__consent { margin-top: 22px; }
-.tf-page .tf__consent .consent { color: #b5bac0; font-size: 14px; line-height: 1.5; }
-.tf-page .tf__consent a { color: #36b0ff; }
+/* Last question: Apple-style day + time picker */
+.pk__legacy { display: none !important; }
+.pk { margin-top: 4px; }
+.pk__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.pk__month { font: 600 17px/1.2 'Poppins', sans-serif; color: #fff; }
+.pk__nav { display: flex; gap: 6px; }
+.pk__nav button {
+  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); color: #36b0ff; transition: background .2s;
+}
+.pk__nav button:hover { background: rgba(54, 176, 255, .15); }
+.pk__nav svg { width: 15px; height: 15px; }
+.pk__days {
+  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  padding: 4px 2px 10px; margin: 0 -2px; -webkit-overflow-scrolling: touch;
+}
+.pk__days::-webkit-scrollbar { display: none; }
+.pk__day {
+  flex: 0 0 auto; scroll-snap-align: start; width: 62px; padding: 10px 0 12px; border-radius: 14px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); color: #d9d9d9; transition: background .2s, border-color .2s;
+}
+.pk__day:hover { border-color: rgba(54, 176, 255, .5); }
+.pk__dow { font: 500 12px/1 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: .04em; color: #8b9096; }
+.pk__num { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font: 600 18px/1 'Poppins', sans-serif; color: #fff; transition: background .2s; }
+.pk__day.is-on { background: rgba(54, 176, 255, .1); border-color: #36b0ff; }
+.pk__day.is-on .pk__dow { color: #36b0ff; }
+.pk__day.is-on .pk__num { background: #36b0ff; color: #000; }
+.pk__day:focus-visible, .pk__time:focus-visible { outline: 2px solid #36b0ff; outline-offset: 2px; }
+
+.pk__times { margin-top: 14px; min-height: 120px; }
+.pk__group + .pk__group { margin-top: 16px; }
+.pk__label { margin: 0 0 8px; font: 500 13px/1 'Poppins', sans-serif; color: #8b9096; }
+.pk__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.pk__time {
+  padding: 12px 6px; border-radius: 10px; cursor: pointer; text-align: center;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(54, 176, 255, .35); color: #36b0ff;
+  font: 500 15px/1 'Poppins', sans-serif; transition: background .2s, color .2s;
+}
+.pk__time:hover { background: rgba(54, 176, 255, .12); }
+.pk__time.is-on { background: #36b0ff; border-color: #36b0ff; color: #000; }
+.pk__msg { margin: 6px 0 0; color: #8b9096; font-size: 15px; }
+.pk__msg--small { font-size: 13px; margin-top: 14px; }
+.pk__chosen {
+  margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: rgba(54, 176, 255, .08);
+  border: 1px solid rgba(54, 176, 255, .25); color: #fff; font-size: 15px;
+}
+.pk__chosen::before { content: "✓  "; color: #36b0ff; font-weight: 700; }
 .tf__send {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 22px; width: 100%; max-width: 420px;
   padding: 16px 24px; border: 0; border-radius: 8px; cursor: pointer;
@@ -104,7 +146,8 @@
 }
 .tf__send:hover { background: #2ee673; transform: translateY(-1px); }
 .tf__send svg { width: 20px; height: 20px; }
-.tf__note { color: #8b9096; font-size: 13px; margin-top: 12px; }
+.tf__note { color: #8b9096; font-size: 13px; margin-top: 12px; max-width: 520px; }
+.tf__note a { color: #36b0ff; }
 
 /* Up / down arrows, bottom right */
 .tf__arrows { position: fixed; right: 24px; bottom: 24px; display: flex; gap: 2px; z-index: 40; }
@@ -130,6 +173,8 @@
   .tf__choices { align-items: stretch; }
   .tf-page .tf__choice, .tf-page #genderSeg .seg-opt { min-width: 0; width: 100%; }
   .tf__send { max-width: none; }
+  .pk__grid { grid-template-columns: repeat(3, 1fr); }
+  .pk__day { width: 56px; }
   .tf__arrows { right: 16px; bottom: 16px; }
   .tf-page .wa { right: 16px; bottom: 64px; }
 }

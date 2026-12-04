@@ -135,11 +135,7 @@
       });
       cur = i;
       paint();
-      if (stepName(i) === 'when') {
-        var panel = document.getElementById('whenPanel');
-        var toggle = document.getElementById('whenToggle');
-        if (panel && panel.hidden && toggle) toggle.click();
-      }
+      if (stepName(i) === 'when') openPicker();
       window.scrollTo(0, 0);
       focusStep(i);
     }
@@ -214,17 +210,137 @@
       }, 0);
     });
 
-    /* One "Send on WhatsApp" button, placed after the consent box. While the
-       time wheel is open it goes through the wheel's own Done button, which
-       confirms the time shown on the wheel and then submits. */
-    var panel = document.getElementById('whenPanel');
-    var send = document.getElementById('apptSubmit');
-    var done = document.getElementById('whenDone');
-    if (panel && send && done) {
-      send.addEventListener('click', function (e) {
-        if (!panel.hidden) { e.preventDefault(); done.click(); }
+    /* ---------- Day + time picker (Apple-style) ----------
+       A row of days, then the free times for the chosen day as buttons.
+       script.js (window.PBSlots) supplies the times and keeps the choice. */
+    var daysEl = document.getElementById('pkDays');
+    var timesEl = document.getElementById('pkTimes');
+    var chosenEl = document.getElementById('pkChosen');
+    var monthEl = document.getElementById('pkMonth');
+    var tzNote = document.getElementById('tzNote');
+    var pick = { day: '', key: '' };
+    var pickerReady = false;
+
+    function isoDate(iso) { var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+    function fmt(d, o) { return new Intl.DateTimeFormat(undefined, o).format(d); }
+    function timeLabel(h24, m) { return fmt(new Date(2000, 0, 1, h24, m), { hour: 'numeric', minute: '2-digit' }); }
+
+    function buildDays() {
+      var days = window.PBSlots.days().slice(0, 30);
+      daysEl.innerHTML = '';
+      days.forEach(function (d, i) {
+        var dt = isoDate(d.value);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pk__day';
+        b.setAttribute('role', 'radio');
+        b.setAttribute('data-iso', d.value);
+        b.setAttribute('aria-label', fmt(dt, { weekday: 'long', day: 'numeric', month: 'long' }));
+        var top = i === 0 ? 'Today' : fmt(dt, { weekday: 'short' });
+        b.innerHTML = '<span class="pk__dow"></span><span class="pk__num"></span>';
+        b.querySelector('.pk__dow').textContent = top;
+        b.querySelector('.pk__num').textContent = dt.getDate();
+        b.addEventListener('click', function () { selectDay(d.value, true); });
+        daysEl.appendChild(b);
       });
     }
+    function paintMonth() {
+      // Month of the first day in view, like a calendar header
+      var first = null, box = daysEl.getBoundingClientRect();
+      Array.prototype.some.call(daysEl.children, function (b) {
+        if (b.getBoundingClientRect().right > box.left + 10) { first = b; return true; }
+        return false;
+      });
+      var iso = pick.day || (first && first.getAttribute('data-iso'));
+      if (iso) monthEl.textContent = fmt(isoDate(iso), { month: 'long', year: 'numeric' });
+    }
+    function selectDay(iso, user) {
+      pick.day = iso;
+      Array.prototype.forEach.call(daysEl.children, function (b) {
+        var on = b.getAttribute('data-iso') === iso;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+        if (on && user) b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+      });
+      if (pick.key && pick.key.indexOf(iso) !== 0) { pick.key = ''; window.PBSlots.clear(); chosenEl.hidden = true; }
+      paintMonth();
+      paintTimes();
+    }
+    function group(h) { return h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Evening'; }
+    function paintTimes() {
+      var r = window.PBSlots.times(pick.day);
+      timesEl.innerHTML = '';
+      if (r.state === 'loading') {
+        timesEl.innerHTML = '<p class="pk__msg">Checking free times…</p>';
+        return;
+      }
+      if (!r.slots.length) {
+        timesEl.innerHTML = '<p class="pk__msg">No times left on this day. Please choose another day.</p>';
+        return;
+      }
+      var groups = {};
+      r.slots.forEach(function (s) { (groups[group(s.localHour24)] = groups[group(s.localHour24)] || []).push(s); });
+      ['Morning', 'Afternoon', 'Evening'].forEach(function (g) {
+        if (!groups[g]) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'pk__group';
+        var h = document.createElement('p');
+        h.className = 'pk__label';
+        h.textContent = g;
+        var grid = document.createElement('div');
+        grid.className = 'pk__grid';
+        grid.setAttribute('role', 'radiogroup');
+        grid.setAttribute('aria-label', g + ' times');
+        groups[g].forEach(function (s) {
+          var key = pick.day + 'T' + s.localHour24 + ':' + s.localMinute;
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pk__time' + (key === pick.key ? ' is-on' : '');
+          b.setAttribute('role', 'radio');
+          b.setAttribute('aria-checked', key === pick.key ? 'true' : 'false');
+          b.textContent = timeLabel(s.localHour24, s.localMinute);
+          b.addEventListener('click', function () {
+            pick.key = key;
+            var res = window.PBSlots.choose(pick.day, s.localHour24, s.localMinute);
+            Array.prototype.forEach.call(timesEl.querySelectorAll('.pk__time'), function (t) {
+              t.classList.toggle('is-on', t === b);
+              t.setAttribute('aria-checked', t === b ? 'true' : 'false');
+            });
+            chosenEl.hidden = false;
+            chosenEl.textContent = res.text + (res.clinic ? '  ·  ' + res.clinic + ' at the clinic' : '');
+            say('');
+          });
+          grid.appendChild(b);
+        });
+        wrap.appendChild(h);
+        wrap.appendChild(grid);
+        timesEl.appendChild(wrap);
+      });
+      if (r.state === 'failed') {
+        var note = document.createElement('p');
+        note.className = 'pk__msg pk__msg--small';
+        note.textContent = 'We couldn’t check the diary just now, so these are clinic hours. We’ll confirm the exact time on WhatsApp.';
+        timesEl.appendChild(note);
+      }
+    }
+    function openPicker() {
+      if (!window.PBSlots) return;
+      if (!pickerReady) {
+        pickerReady = true;
+        tzNote.textContent = 'Times are shown in your timezone: ' + window.PBSlots.timezone() + '.';
+        window.PBSlots.engage();
+        buildDays();
+        window.PBSlots.onChange(function () { if (pick.day) paintTimes(); });
+        daysEl.addEventListener('scroll', function () { if (!pick.day) paintMonth(); }, { passive: true });
+        var first = daysEl.firstElementChild;
+        selectDay(first ? first.getAttribute('data-iso') : '', false);
+      }
+    }
+    function pageDays(dir) {
+      daysEl.scrollBy({ left: dir * daysEl.clientWidth * 0.8, behavior: 'smooth' });
+    }
+    document.getElementById('pkLeft').addEventListener('click', function () { pageDays(-1); });
+    document.getElementById('pkRight').addEventListener('click', function () { pageDays(1); });
 
     /* Show the chosen country code (IN +91) on the small button beside the number */
     var dial = form.elements.dial, dialTxt = document.getElementById('dialTxt');

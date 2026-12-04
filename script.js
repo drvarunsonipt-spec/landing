@@ -1018,6 +1018,59 @@
     });
 
     initWhenDisclosure();
+    exposeSlots();
+  }
+
+  /* ---------- day + time picker hook ----------
+     book.js draws an Apple-style picker (row of days, tap a time) instead of
+     the wheel. It reads and sets the same state through this small API, so
+     availability, timezone conversion, the booking record and the WhatsApp
+     message all stay exactly as they are. */
+  var slotListeners = [];
+  function exposeSlots() {
+    var prevOnAvailability = onAvailability;
+    onAvailability = function (iso) {
+      prevOnAvailability(iso);
+      slotListeners.forEach(function (fn) { try { fn(iso); } catch (e) { } });
+    };
+    function dayState(iso) {
+      if (!SLOTS_API) return "none";
+      var entries = clinicCandidates(iso).map(function (c) { return avail[c]; });
+      if (entries.some(function (e) { return e && e.state === "loading"; })) return "loading";
+      if (entries.some(function (e) { return !e || e.state === "failed"; })) return "failed";
+      return "ready";
+    }
+    window.PBSlots = {
+      engage: function () {
+        if (!wheelEngaged) { wheelEngaged = true; syncWheel(); }
+      },
+      days: function () { return dateOptions(); },
+      /* Free start times on a local date, in the patient's timezone, thinned
+         to the clinic's hour and half hour so the list stays short and easy
+         to scan (the diary itself offers every 15 minutes). */
+      times: function (iso) {
+        var state = dayState(iso);
+        var recs = localSlotRecords(iso).filter(function (r) { return r.clinicMinute % 30 === 0; });
+        return { state: state, slots: recs };
+      },
+      choose: function (iso, h24, minute) {
+        var f = from24(h24);
+        wheelSel.date = iso;
+        wheelSel.hour = f.h12;
+        wheelSel.ampm = f.ampm;
+        wheelSel.minute = minute;
+        wheelHasChosen = true;
+        syncWheel();
+        var slot = selectedSlotRecord();
+        return {
+          text: wheelText(),
+          clinic: slot && !onClinicClock(new Date(slot.startMs)) ? clinicSlotText(slot) : ""
+        };
+      },
+      clear: function () { wheelHasChosen = false; syncWheel(); },
+      timezone: function () { return tzLabel(patientTimeZone); },
+      onChange: function (fn) { slotListeners.push(fn); }
+    };
   }
 
   /* ---------- date/time disclosure ----------
