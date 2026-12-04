@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=26" /><link rel="stylesheet" href="pages.css?v=5" />
   <link rel="stylesheet" href="theme.css?v=3" />
+  <link rel="stylesheet" href="book.css?v=1" />
   <meta name="robots" content="index, follow" />
   <meta property="og:locale" content="en" />
   <meta name="application-name" content="PhysioBeats" />
@@ -210,28 +211,74 @@
   }
   </script>
 </head>
-<body class="inner-page has-float-submit" data-no-smooth>
+<body class="inner-page tf-page" data-no-smooth>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="hdr" id="hdr"><div class="hdr__bar"><a class="hdr__brand" href="index.html" aria-label="PhysioBeats home"><img src="assets/physiobeats-logo.png" alt="" width="444" height="392" />PhysioBeats</a><nav class="hdr__nav" aria-label="Primary"><a href="about.html">About</a><a href="services.html">Services</a><a href="how-it-works.html">How It Works</a><a href="results.html">Results</a><a href="resources.html">Resources</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav><a class="hdr__cta" href="book.html" data-cta="header">Book Now</a><button class="hdr__burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button><nav class="hdr__m" id="mnav" aria-label="Mobile"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="how-it-works.html">How It Works</a><a href="results.html">Results</a><a href="resources.html">Resources</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a class="hdr__cta" href="book.html" data-cta="mobile-menu">Book Your Consultation</a></nav></div></header>
   <main class="inner-main" id="main">
-    <section class="section book on-navy" id="book" aria-labelledby="bk-title"><div class="container"><div class="section-head section-head--center"><h1 class="h2" id="bk-title">Book your <span class="accent">consultation.</span></h1><p class="lead">A 30-minute video consultation with Dr. Varun Soni (PT).</p></div><div class="book__card"><div class="book__grid">
-      <form id="apptForm" novalidate>
+    <section class="tf" id="book" aria-labelledby="bk-title">
+      <div class="tf__bar" aria-hidden="true"><span id="tfBar"></span></div>
+      <h1 class="visually-hidden" id="bk-title">Book your online physiotherapy consultation</h1>
+      <form id="apptForm" class="tf__form" novalidate>
         <div class="hp" aria-hidden="true"><label for="a-website">Leave this field empty</label><input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-        <div class="two-col"><div class="field"><label for="a-name">Your Name <span class="req">*</span></label><input id="a-name" name="name" type="text" autocomplete="name" placeholder="Full name" required /></div><div class="field"><label for="a-age">Age <span class="req">*</span></label><input id="a-age" name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="e.g. 34" required /></div></div>
-        <div class="two-col contact-cols"><div class="field"><label for="a-phone">WhatsApp Number <span class="req">*</span></label><div class="phone-row"><select id="a-dial" name="dial" class="phone-row__dial" aria-label="Country dialling code"></select><input id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="18" placeholder="7700 900123" aria-describedby="a-phone-hint phoneEcho" required /></div><span class="field__hint" id="a-phone-hint">Pick your country, then type the number without the country code.</span><span class="field__echo" id="phoneEcho" aria-live="polite"></span></div><div class="field"><label for="a-email">Email <span class="opt">(optional)</span></label><input id="a-email" name="email" type="email" autocomplete="email" placeholder="For your calendar invite" /></div></div>
-        <fieldset class="field"><legend>Gender <span class="req">*</span></legend><div class="seg" id="genderSeg" role="radiogroup" aria-label="Gender"></div></fieldset>
-        <div class="field"><label for="a-concern">Primary Concern <span class="req">*</span></label><select id="a-concern" name="concern" required><option value="" selected disabled>Select a concern</option><option>Online Consultation &amp; Treatment</option><option>Back Pain Treatment</option><option>Neck Pain &amp; Posture</option><option>Knee Pain &amp; Mobility Rehab</option><option>ACL Injury / Reconstruction Rehabilitation</option><option>Full-Body Mobility, Strength &amp; Conditioning</option></select></div>
-        <div class="field"><label for="a-issue">What's troubling you? <span class="req">*</span></label><textarea id="a-issue" name="issue" placeholder="Briefly describe the issue—where it hurts, since when, and what makes it worse." required></textarea></div>
-        <div class="field field--consent"><label class="consent"><input id="a-consent" name="consent" type="checkbox" required /><span>I agree that my details and description of symptoms will be used to arrange and deliver my consultation, as set out in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <span class="req">*</span></span></label></div>
-        <fieldset class="field wheel-field" id="whenFs"><legend>Preferred Date &amp; Time <span class="req">*</span></legend>
-          <div class="timezone-pill" id="timezonePill" aria-live="polite">Detecting your timezone…</div>
-          <button type="button" class="when-toggle" id="whenToggle" aria-expanded="false" aria-controls="whenPanel"><span class="when-toggle__icon" aria-hidden="true">📅</span><span class="when-toggle__text"><span class="when-toggle__label">Your local appointment</span><span class="when-toggle__value" id="whenValue" aria-live="polite">—</span></span><span class="when-toggle__action"><span class="when-toggle__cta">Change</span><span class="when-toggle__chev" aria-hidden="true">⌄</span></span></button>
-          <div class="when-panel" id="whenPanel" hidden><div class="wheel" id="wheel"><div class="wheel__band" aria-hidden="true"></div><div class="wheel__col wheel__col--date" data-wheel="date" tabindex="0" role="listbox" aria-label="Date"></div><div class="wheel__col" data-wheel="hour" tabindex="0" role="listbox" aria-label="Hour"></div><div class="wheel__col" data-wheel="minute" tabindex="0" role="listbox" aria-label="Minute"></div><div class="wheel__col" data-wheel="ampm" tabindex="0" role="listbox" aria-label="AM or PM"></div></div><p class="when-status" id="whenStatus" role="status" aria-live="polite"></p><button type="button" class="when-done" id="whenDone">Done &amp; Send on WhatsApp</button></div>
-        </fieldset>
-        <p class="form-helper">Complete your details and choose a slot, then send the prepared WhatsApp message.</p><button class="btn btn--wa btn--lg btn--block" type="submit" id="apptSubmit">Send Details on WhatsApp</button><p class="form-status" id="apptStatus" role="status" aria-live="polite"></p><p class="form-note">WhatsApp opens with both your local appointment time and the matching clinic time.</p>
+
+        <div class="tf__step" data-step="name">
+          <p class="tf__intro">Book a 30-minute video consultation with Dr. Varun Soni (PT). It takes about a minute.</p>
+          <label class="tf__q" for="a-name"><span class="tf__n">1 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>What's your name? <span class="req">*</span></label>
+          <input class="tf__in" id="a-name" name="name" type="text" autocomplete="name" placeholder="Type your answer here..." required />
+        </div>
+
+        <div class="tf__step" data-step="age" hidden>
+          <label class="tf__q" for="a-age"><span class="tf__n">2 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span data-hi>Thanks.</span> How old are you? <span class="req">*</span></label>
+          <input class="tf__in" id="a-age" name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="e.g. 34" required />
+        </div>
+
+        <div class="tf__step" data-step="gender" hidden>
+          <fieldset class="tf__fs"><legend class="tf__q"><span class="tf__n">3 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>Gender <span class="req">*</span></legend>
+          <div class="seg tf__choices" id="genderSeg" role="radiogroup" aria-label="Gender"></div></fieldset>
+        </div>
+
+        <div class="tf__step" data-step="concern" hidden>
+          <label class="tf__q" for="a-concern"><span class="tf__n">4 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>What do you need help with? <span class="req">*</span></label>
+          <select id="a-concern" name="concern" class="tf__native" required><option value="" selected disabled>Select a concern</option><option>Online Consultation &amp; Treatment</option><option>Back Pain Treatment</option><option>Neck Pain &amp; Posture</option><option>Knee Pain &amp; Mobility Rehab</option><option>ACL Injury / Reconstruction Rehabilitation</option><option>Full-Body Mobility, Strength &amp; Conditioning</option></select>
+          <div class="tf__choices" id="concernChoices" role="radiogroup" aria-label="What do you need help with?"></div>
+        </div>
+
+        <div class="tf__step" data-step="issue" hidden>
+          <label class="tf__q" for="a-issue"><span class="tf__n">5 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>Tell us a little about it <span class="req">*</span></label>
+          <p class="tf__help">Where it hurts, since when, and what makes it worse.</p>
+          <textarea class="tf__in tf__ta" id="a-issue" name="issue" rows="2" placeholder="Type your answer here..." required></textarea>
+          <p class="tf__kbd"><b>Shift ⇧ + Enter ↵</b> for a new line</p>
+        </div>
+
+        <div class="tf__step" data-step="phone" hidden>
+          <label class="tf__q" for="a-phone"><span class="tf__n">6 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>Your WhatsApp number <span class="req">*</span></label>
+          <p class="tf__help" id="a-phone-hint">Pick your country, then type the number without the country code.</p>
+          <div class="phone-row tf__phone"><select id="a-dial" name="dial" class="phone-row__dial" aria-label="Country dialling code"></select><input class="tf__in" id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="18" placeholder="7700 900123" aria-describedby="a-phone-hint phoneEcho" required /></div>
+          <span class="field__echo tf__echo" id="phoneEcho" aria-live="polite"></span>
+          <label class="tf__sub" for="a-email">Email <span class="opt">(optional, for your calendar invite)</span></label>
+          <input class="tf__in tf__in--sm" id="a-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
+        </div>
+
+        <div class="tf__step" data-step="when" hidden>
+          <fieldset class="tf__fs wheel-field" id="whenFs"><legend class="tf__q"><span class="tf__n">7 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>Pick a time that suits you <span class="req">*</span></legend>
+            <div class="timezone-pill" id="timezonePill" aria-live="polite">Detecting your timezone…</div>
+            <button type="button" class="when-toggle" id="whenToggle" aria-expanded="false" aria-controls="whenPanel"><span class="when-toggle__icon" aria-hidden="true">📅</span><span class="when-toggle__text"><span class="when-toggle__label">Your local appointment</span><span class="when-toggle__value" id="whenValue" aria-live="polite">—</span></span><span class="when-toggle__action"><span class="when-toggle__cta">Change</span><span class="when-toggle__chev" aria-hidden="true">⌄</span></span></button>
+            <div class="when-panel" id="whenPanel" hidden><div class="wheel" id="wheel"><div class="wheel__band" aria-hidden="true"></div><div class="wheel__col wheel__col--date" data-wheel="date" tabindex="0" role="listbox" aria-label="Date"></div><div class="wheel__col" data-wheel="hour" tabindex="0" role="listbox" aria-label="Hour"></div><div class="wheel__col" data-wheel="minute" tabindex="0" role="listbox" aria-label="Minute"></div><div class="wheel__col" data-wheel="ampm" tabindex="0" role="listbox" aria-label="AM or PM"></div></div><p class="when-status" id="whenStatus" role="status" aria-live="polite"></p><button type="button" class="when-done" id="whenDone">Send on WhatsApp</button></div>
+          </fieldset>
+          <div class="field--consent tf__consent"><label class="consent"><input id="a-consent" name="consent" type="checkbox" required /><span>I agree that my details and description of symptoms will be used to arrange and deliver my consultation, as set out in the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <span class="req">*</span></span></label></div>
+          <button class="tf__send" type="submit" id="apptSubmit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Send on WhatsApp</button>
+          <p class="form-note tf__note">WhatsApp opens with your details ready. Press send there to confirm.</p>
+        </div>
+
+        <p class="form-status tf__status" id="apptStatus" role="status" aria-live="polite"></p>
+        <div class="tf__nav">
+          <button type="button" class="tf__ok" id="tfOk">OK <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <span class="tf__hint" id="tfHint">press <b>Enter ↵</b></span>
+        </div>
       </form>
-      <aside class="wa-preview" aria-label="Preview of your WhatsApp message"><div class="wa-preview__head"><span class="pfp">VS</span><span><b>Dr. Varun Soni (PT)</b><span>Online Physiotherapy</span></span></div><div class="wa-bubble" id="waPreview">Hi Dr. Varun, I'd like to book a consultation.</div><p class="wa-preview__note">Live preview—this is exactly what you'll send.</p></aside>
-    </div></div></div></section>
+      <div class="tf__arrows"><button type="button" id="tfPrev" aria-label="Previous question"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" id="tfNext" aria-label="Next question"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+      <aside class="visually-hidden"><div id="waPreview"></div></aside>
+    </section>
   </main>
   <footer class="ftr">
     <div class="ftr__wrap">
@@ -261,11 +308,11 @@
     </div>
   </footer>
   <a class="wa" href="https://wa.me/919680049176?text=Hi%20Dr.%20Varun%2C%20I%20have%20a%20question%20about%20online%20physiotherapy." target="_blank" rel="noopener noreferrer" data-cta="fab-question" aria-label="Ask a question on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
-  <div class="book-float-submit" id="bookFloatSubmit" aria-hidden="true"><button class="btn btn--wa btn--lg btn--block" type="submit" form="apptForm" id="apptFloatSubmit">Send Details on WhatsApp</button></div>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="script.js?v=22" defer></script>
   <script src="site.js?v=3" defer></script>
+  <script src="book.js?v=1" defer></script>
 </body></html>
