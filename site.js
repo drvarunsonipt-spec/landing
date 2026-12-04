@@ -5,7 +5,9 @@
    data-no-smooth on <body> so its date wheel keeps native scrolling. */
 (function () {
   'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Same motion on every device: the phone's 'reduce animations' / battery-saver
+  // setting is not used to switch the site's motion off (owner's choice).
+  var reduce = false;
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   // ---------- Header / mobile menu ----------

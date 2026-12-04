@@ -87,7 +87,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Hero (Sora, bold, as in the earlier version) ---------- */
 .hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; }
 .hero__bg { position: absolute; inset: 0; }
-.hero__bg img, .hero__bg video { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) brightness(.5); will-change: transform; }
+.hero__bg img, .hero__bg video { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+.hero__bg img { filter: grayscale(1) brightness(.5); }
+/* the video file is already grey and dimmed: no live filter, which can freeze video on iPhones */
 .hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .25) 45%, #000 100%); }
 .hero__in { position: relative; padding: 140px 0 110px; }
 .hero__eyebrow { display: inline-block; font: 600 12px/1.2 'Sora', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #5aa6ff; margin-bottom: 16px; }
@@ -287,10 +289,6 @@ html:not(.gs) .letter .w { color: inherit; }
 .js:not(.gs) [data-rv] { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
 .js:not(.gs) [data-rv].in { opacity: 1; transform: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js [data-rv] { opacity: 1 !important; transform: none !important; }
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {

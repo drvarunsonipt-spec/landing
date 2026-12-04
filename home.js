@@ -4,7 +4,9 @@
    libraries fail to load, a plain fallback keeps every section visible. */
 (function () {
   'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Same motion on every device: the phone's 'reduce animations' / battery-saver
+  // setting is not used to switch the site's motion off (owner's choice).
+  var reduce = false;
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
   var hasScramble = hasGsap && !!window.ScrambleTextPlugin;
   var lenis = null;
@@ -187,13 +189,16 @@
   var reel = document.getElementById('heroReel');
   if (reel) {
     reel.muted = true;
-    if (reduce) { reel.removeAttribute('autoplay'); reel.pause(); }
-    else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); }
-        else reel.pause();
-      }).observe(reel);
+    function playReel() { var p = reel.play(); if (p && p.catch) p.catch(function () {}); }
+    // Low Power Mode / battery saver can block autoplay: start on the first touch or scroll
+    function kick() {
+      if (reel.paused) playReel();
+      ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, kick); });
     }
+    ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, kick, { passive: true }); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting) playReel(); else reel.pause(); }).observe(reel);
+    } else playReel();
   }
 
   // ---------- Stage accordion ----------

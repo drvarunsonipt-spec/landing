@@ -195,6 +195,4 @@ input, select, textarea { font-family: 'Poppins', sans-serif; }
 /* Fallback reveal when the animation library is unavailable */
 .js:not(.gs) [data-rv] { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
 .js:not(.gs) [data-rv].in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .js [data-rv] { opacity: 1 !important; transform: none !important; }
-}
+
