@@ -4,25 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Mark JS available so animations only hide content when they can un-hide it,
-       and apply the saved theme before first paint (dark is the default). -->
-  <script>
-    document.documentElement.classList.add('js');
-    (function () {
-      var t = null;
-      var m = location.search.match(/[?&]theme=(light|dark)/);
-      if (m) { t = m[1]; }
-      else { try { t = localStorage.getItem('theme'); } catch (e) { } }
-      if (t !== 'light' && t !== 'dark') t = 'dark';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  <!-- Mark JS available so animations only hide content when they can un-hide it. -->
+  <script>document.documentElement.classList.add('js');</script>
   <title>Online Physiotherapy & Telerehab Consultation | PhysioBeats</title>
   <meta name="description"
     content="Online physiotherapy and telerehabilitation with Dr. Varun Soni (PT). Assessment, guided exercise and follow-up for back, neck, knee and ACL pain, from home." />
   <meta name="application-name" content="PhysioBeats" />
   <meta name="apple-mobile-web-app-title" content="PhysioBeats" />
-  <meta name="theme-color" content="#0F1C42" />
+  <meta name="theme-color" content="#050608" />
 
   <!-- Keep social URLs absolute so WhatsApp and other crawlers can resolve them. -->
   <link rel="canonical" href="https://physiobeats.co.in/" />
@@ -59,7 +48,7 @@
     href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="home.css?v=1" />
 
   <script type="application/ld+json">
   {
@@ -74,7 +63,7 @@
       {
         "@type": "Question",
         "name": "How do I book a consultation?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Fill in the booking form on this page with your details and preferred date and time. Submitting the form opens WhatsApp with your request pre-filled so you can confirm in one tap." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Open the booking page, fill in your details and pick a date and time. Submitting the form opens WhatsApp with your request pre-filled so you can confirm in one tap." }
       },
       {
         "@type": "Question",
@@ -254,1016 +243,379 @@
   }
   </script>
 </head>
-
 <body>
-
-  <!-- ==================== ICON SPRITE ==================== -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="ic-consult" viewBox="0 0 48 48" fill="none">
-      <circle cx="24" cy="24" r="20" fill="#2E8B8F" opacity=".10" />
-      <rect x="8" y="10" width="32" height="22" rx="3.4" stroke="currentColor" stroke-width="2.6" />
-      <path d="M18 38h12M24 32.4V38" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-      <circle cx="20.5" cy="18.2" r="3.1" fill="currentColor" />
-      <path d="M14.8 27.2c.5-3.4 2.8-5.2 5.7-5.2s5.2 1.8 5.7 5.2" stroke="currentColor" stroke-width="2.4"
-        stroke-linecap="round" />
-      <rect x="29.5" y="14.5" width="7.4" height="6.4" rx="1.8" stroke="#2E8B8F" stroke-width="2.2" />
-      <path d="M36.9 16.6l3-1.7v5.6l-3-1.7" fill="#2E8B8F" />
-    </symbol>
-    <symbol id="ic-spine" viewBox="0 0 48 48" fill="none">
-      <circle cx="24" cy="24" r="20" fill="#2E8B8F" opacity=".10" />
-      <circle cx="25.5" cy="31" r="7" fill="#C8453B" opacity=".22" />
-      <path d="M23.2 6.5c-3.4 3.2-3.4 6.4 0 9.1 3 2.4 3 5.4 0 7.8-3.2 2.6-3.2 5.9.4 8.4 3 2.1 3.2 5 .6 7.7"
-        stroke="#2E8B8F" stroke-width="2" stroke-linecap="round" opacity=".55" />
-      <g fill="currentColor">
-        <rect x="18.4" y="6.4" width="10.4" height="4.6" rx="2.3" />
-        <rect x="16.9" y="13" width="10.4" height="4.6" rx="2.3" transform="rotate(-4 22.1 15.3)" />
-        <rect x="18.6" y="19.6" width="10.4" height="4.6" rx="2.3" transform="rotate(3 23.8 21.9)" />
-      </g>
-      <g fill="#C8453B">
-        <rect x="19.9" y="26.2" width="10.9" height="4.8" rx="2.4" transform="rotate(-3 25.3 28.6)" />
-        <rect x="18.9" y="33" width="10.9" height="4.8" rx="2.4" transform="rotate(4 24.3 35.4)" />
-      </g>
-      <rect x="20.8" y="39.7" width="8.6" height="4.2" rx="2.1" fill="currentColor" />
-    </symbol>
-    <symbol id="ic-neck" viewBox="0 0 48 48" fill="none">
-      <circle cx="24" cy="24" r="20" fill="#2E8B8F" opacity=".10" />
-      <path d="M36.5 9v32" stroke="#2E8B8F" stroke-width="1.8" stroke-dasharray="1.5 4.5" stroke-linecap="round"
-        opacity=".8" />
-      <path
-        d="M28.6 7.6c-6.4-1.4-11.9 2.6-12.6 8.6-.3 2.6.4 4.7 1.6 6.7 1 1.6 1.2 2.7.6 4.4l-1 2.7 3.4.8c1.6.4 2.3 1.2 2.3 2.9V41"
-        stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-      <path
-        d="M28.6 7.6c3.4 1 5.6 3.6 6 7.2.3 3-.6 5.4-2.4 7.6-1.4 1.8-2 3.4-1.8 5.6.2 2.6 1 4.4 2.8 6.2 1.5 1.5 2.2 3 2.4 5"
-        stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-      <g fill="#C8453B">
-        <circle cx="31" cy="23.2" r="1.7" />
-        <circle cx="30.6" cy="28.2" r="1.7" />
-        <circle cx="31.8" cy="33.2" r="1.7" />
-      </g>
-    </symbol>
-    <symbol id="ic-knee" viewBox="0 0 48 48" fill="none">
-      <circle cx="24" cy="24" r="20" fill="#2E8B8F" opacity=".10" />
-      <circle cx="27" cy="22" r="7.5" fill="#C8453B" opacity=".18" />
-      <path d="M9.5 13.5L25 21" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" />
-      <path d="M26.2 23.6L24.6 37.5" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" />
-      <path d="M24.6 38.5h6.6" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-      <circle cx="27.4" cy="21.4" r="3" fill="#C8453B" />
-      <path d="M36.5 11a15.5 15.5 0 015 13" stroke="#2E8B8F" stroke-width="2.4" stroke-linecap="round" />
-      <path d="M41.8 19.6l-.3 4.6-4.2-1.7" stroke="#2E8B8F" stroke-width="2.4" stroke-linecap="round"
-        stroke-linejoin="round" />
-    </symbol>
-    <symbol id="ic-acl" viewBox="0 0 48 48" fill="none">
-      <circle cx="24" cy="24" r="20" fill="#2E8B8F" opacity=".10" />
-      <rect x="18.5" y="4.5" width="11" height="6.5" rx="3.2" fill="currentColor" />
-      <circle cx="18.9" cy="13.2" r="4.1" fill="currentColor" />
-      <circle cx="29.1" cy="13.2" r="4.1" fill="currentColor" />
-      <circle cx="18.9" cy="34.8" r="4.1" fill="currentColor" />
-      <circle cx="29.1" cy="34.8" r="4.1" fill="currentColor" />
-      <rect x="18.5" y="37" width="11" height="6.5" rx="3.2" fill="currentColor" />
-      <path d="M19 16.5l10 15M29 16.5l-10 15" stroke="#2E8B8F" stroke-width="3.6" stroke-linecap="round" />
-      <circle cx="24" cy="24" r="2.2" fill="#C8453B" />
-    </symbol>
-    <symbol id="ic-mobility" viewBox="0 0 48 48" fill="none">
-      <circle cx="24" cy="24" r="20" fill="#2E8B8F" opacity=".10" />
-      <circle cx="19" cy="9.4" r="4" fill="currentColor" />
-      <path d="M20 13.8c1 3.8 1.4 7.4 1.5 11.4" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" />
-      <path d="M20.5 15.8C24 11.6 28.5 9 34 8.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" />
-      <path d="M20.2 17.4l-5.8 4.2 1.4 4.8" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M21.5 25.2l-2 6.8-.4 7.8" stroke="currentColor" stroke-width="5" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M21.5 25.2l6.8 5.4 1.6 8.6" stroke="currentColor" stroke-width="5" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M25.5 6.5c3.8-2.6 8.2-3 12.4-1.2" stroke="#2E8B8F" stroke-width="2.2" stroke-linecap="round"
-        stroke-dasharray="1.5 5" />
-    </symbol>
-    <symbol id="ic-plan" viewBox="0 0 48 48" fill="none">
-      <rect x="10" y="8" width="24" height="32" rx="3.6" stroke="currentColor" stroke-width="2.6" />
-      <rect x="17" y="4.8" width="10" height="6.4" rx="2.4" fill="#2E8B8F" />
-      <path d="M15.5 19.5l2.2 2.2 4-4.4" stroke="#2E8B8F" stroke-width="2.4" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M25.5 20.5h4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-      <path d="M15.5 28l2.2 2.2 4-4.4" stroke="#2E8B8F" stroke-width="2.4" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M25.5 29h4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-      <path d="M38.6 26.8l-7.3 7.3-3.1.8.8-3.1 7.3-7.3a1.9 1.9 0 012.3 2.3z" fill="#fff" stroke="currentColor"
-        stroke-width="2.2" stroke-linejoin="round" />
-    </symbol>
-    <symbol id="ic-assess" viewBox="0 0 48 48" fill="none">
-      <rect x="7" y="9" width="34" height="23" rx="3.4" stroke="currentColor" stroke-width="2.6" />
-      <path d="M17.5 39h13M24 32.6V39" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-      <path d="M14.5 26V15.5l9.6 8.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M14.5 20.8a7.4 7.4 0 015.7 3.4" stroke="#2E8B8F" stroke-width="2.2" stroke-linecap="round" />
-      <circle cx="14.5" cy="15.5" r="1.9" fill="#2E8B8F" />
-      <circle cx="24.1" cy="23.7" r="1.9" fill="#2E8B8F" />
-      <circle cx="14.5" cy="26" r="1.9" fill="#2E8B8F" />
-      <path d="M27.5 16h2.6l1.7-3 2.4 6 1.7-3h2.6" stroke="#2E8B8F" stroke-width="2.2" stroke-linecap="round"
-        stroke-linejoin="round" />
-    </symbol>
-    <symbol id="ic-india" viewBox="0 0 48 48" fill="none">
-      <path d="M24 42c8.4-9.5 13-15.7 13-22.3C37 12 31.2 6.5 24 6.5S11 12 11 19.7C11 26.3 15.6 32.5 24 42z"
-        stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
-      <circle cx="24" cy="19.5" r="4.6" fill="#2E8B8F" />
-      <path d="M16 41.6a8.6 2.9 0 0016 0" stroke="#2E8B8F" stroke-width="2.2" stroke-linecap="round" />
-      <path d="M10.5 40.2a13.8 4.8 0 0027 0" stroke="#2E8B8F" stroke-width="2" stroke-linecap="round" opacity=".45" />
-    </symbol>
-    <symbol id="ic-office" viewBox="0 0 48 48" fill="none">
-      <path d="M9.5 17v13M9.5 30h8M12 30v8" stroke="#2E8B8F" stroke-width="2.6" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <circle cx="17" cy="10.5" r="3.9" fill="currentColor" />
-      <path d="M17.6 15c.8 3.4.9 6.2.5 9.6" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
-      <path d="M17.9 17.8l6.8 3.8 4.6.4" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M18.1 24.6l7.6 1.6" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
-      <path d="M25.7 26.4v11.6" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" />
-      <path d="M27 22.9h14.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-      <path d="M38.5 23v15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-      <path d="M31 22.7l1.6-7.2 6.2 1.4-1.6 5.9z" fill="#2E8B8F" />
-    </symbol>
-    <symbol id="ic-elderly" viewBox="0 0 48 48" fill="none">
-      <circle cx="21.6" cy="9.6" r="4" fill="currentColor" />
-      <path d="M21.9 14.2c-.5 4.4-.7 8.4-.5 12.6" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" />
-      <path d="M21.7 17.8l5.4 4.4 1.5 3.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M28.6 25.2l2.2 14.3" stroke="#2E8B8F" stroke-width="2.9" stroke-linecap="round" />
-      <path d="M21.4 26.8l3.4 6.4.6 6.8" stroke="currentColor" stroke-width="5" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M21.4 26.8l-2.6 6.6-1.2 6.6" stroke="currentColor" stroke-width="5" stroke-linecap="round"
-        stroke-linejoin="round" />
-    </symbol>
-    <symbol id="ic-athlete" viewBox="0 0 48 48" fill="none">
-      <circle cx="30.6" cy="8.8" r="4" fill="currentColor" />
-      <path d="M29.2 13.2l-4.6 10.6" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" />
-      <path d="M28.4 14.6l6.8 2.6 4.8-2.4" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M27.8 16.8l-7 .2-4.6 3.8" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M24.6 23.8l7 5.4 1.6 8.6" stroke="currentColor" stroke-width="5" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M24.6 23.8l-6.4 6-8 2.6" stroke="currentColor" stroke-width="5" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M7.5 12.5h6M5.5 18.5h5" stroke="#2E8B8F" stroke-width="2.4" stroke-linecap="round" />
-    </symbol>
-    <symbol id="ic-painpt" viewBox="0 0 48 48" fill="none">
-      <circle cx="22.8" cy="9.2" r="4" fill="currentColor" />
-      <path d="M22.9 13.8c-.3 4.5-.3 8.6 0 13" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" />
-      <path d="M22.9 16.9l6.2 2.8-1.3 5.9" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M22.9 17.4l-5.4 3.2-.8 6" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M22.9 26.8l2.6 6.4.4 6.6" stroke="currentColor" stroke-width="5" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M22.9 26.8l-2.8 6.4-.6 6.6" stroke="currentColor" stroke-width="5" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M31.9 22.4l3.2-1.4M31.4 25.6l3.4.6M30.2 19.6l2.2-2.6" stroke="#C8453B" stroke-width="2.4"
-        stroke-linecap="round" />
-    </symbol>
-    <symbol id="ic-home" viewBox="0 0 48 48" fill="none">
-      <path d="M8 22L24 9l16 13" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M12.5 20.5V38h23V20.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
-      <path
-        d="M24 32.6s-6-3.7-6-7.6c0-2.1 1.7-3.6 3.6-3.6 1 0 2 .5 2.4 1.4.4-.9 1.4-1.4 2.4-1.4 1.9 0 3.6 1.5 3.6 3.6 0 3.9-6 7.6-6 7.6z"
-        fill="#2E8B8F" />
-    </symbol>
-    <symbol id="ic-clock" viewBox="0 0 48 48" fill="none">
-      <circle cx="24" cy="25" r="13.5" stroke="currentColor" stroke-width="2.8" />
-      <path d="M24 17.5V25l5.4 3.4" stroke="#2E8B8F" stroke-width="2.8" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M37.8 12.6a19 19 0 013.7 5.9M10.2 12.6a19 19 0 00-3.7 5.9" stroke="currentColor" stroke-width="2.6"
-        stroke-linecap="round" />
-    </symbol>
-    <symbol id="ic-recovery" viewBox="0 0 48 48" fill="none">
-      <path d="M7 32.5h6.2l3.6-8 5 13 4-9.5 2.4 4.5h5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
-        stroke-linejoin="round" />
-      <path d="M35 24l6-6m0 0h-5.2M41 18v5.2" stroke="#2E8B8F" stroke-width="2.8" stroke-linecap="round"
-        stroke-linejoin="round" />
-    </symbol>
-    <symbol id="ic-shield" viewBox="0 0 48 48" fill="none">
-      <path d="M24 5.5l14 5.6v9.4c0 9.3-6 15.7-14 18.5-8-2.8-14-9.2-14-18.5v-9.4z" stroke="currentColor"
-        stroke-width="2.8" stroke-linejoin="round" />
-      <path d="M17.5 23.6l4.4 4.4 8.6-9.4" stroke="#2E8B8F" stroke-width="3" stroke-linecap="round"
-        stroke-linejoin="round" />
-    </symbol>
-    <symbol id="ic-cal" viewBox="0 0 48 48" fill="none">
-      <rect x="7" y="10" width="28" height="28" rx="4" stroke="currentColor" stroke-width="2.8" />
-      <path d="M7 18.5h28M15 6.5v7M27 6.5v7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
-      <rect x="12.6" y="23.5" width="7" height="6" rx="1.6" fill="#2E8B8F" />
-      <circle cx="35.5" cy="35.5" r="8.5" fill="#fff" stroke="currentColor" stroke-width="2.6" />
-      <path d="M35.5 31.8v3.7l2.7 1.7" stroke="#2E8B8F" stroke-width="2.4" stroke-linecap="round"
-        stroke-linejoin="round" />
-    </symbol>
-    <symbol id="ic-chat" viewBox="0 0 48 48" fill="none">
-      <path
-        d="M40 21.5c0 7.5-7.2 13.5-16 13.5-1.9 0-3.8-.3-5.5-.8L10 37l1.7-6.4C9.4 28.2 8 25 8 21.5 8 14 15.2 8 24 8s16 6 16 13.5z"
-        stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" />
-      <circle cx="17.5" cy="21.5" r="2" fill="#2E8B8F" />
-      <circle cx="24" cy="21.5" r="2" fill="#2E8B8F" />
-      <circle cx="30.5" cy="21.5" r="2" fill="#2E8B8F" />
-    </symbol>
-    <symbol id="ic-step-tell" viewBox="0 0 48 48" fill="none">
-      <path
-        d="M38 20c0 6.6-6.3 12-14 12-1.7 0-3.3-.2-4.8-.7L12 33l1.5-5.6C11.3 25.2 10 22.7 10 20c0-6.6 6.3-12 14-12s14 5.4 14 12z"
-        stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" />
-      <path d="M24 15.5v9M19.5 20h9" stroke="#7FD6D9" stroke-width="2.8" stroke-linecap="round" />
-      <path d="M16 39.5h16" stroke="#7FD6D9" stroke-width="2.6" stroke-linecap="round" opacity=".55" />
-    </symbol>
-    <symbol id="ic-step-scan" viewBox="0 0 48 48" fill="none">
-      <path
-        d="M8 15v-3.4A3.6 3.6 0 0111.6 8H15M33 8h3.4A3.6 3.6 0 0140 11.6V15M40 33v3.4a3.6 3.6 0 01-3.6 3.6H33M15 40h-3.4A3.6 3.6 0 018 36.4V33"
-        stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
-      <circle cx="24" cy="19" r="4" fill="currentColor" />
-      <path d="M16.5 33c.7-4.4 3.6-6.8 7.5-6.8s6.8 2.4 7.5 6.8" stroke="currentColor" stroke-width="2.8"
-        stroke-linecap="round" />
-      <path d="M8 24h32" stroke="#7FD6D9" stroke-width="2.4" stroke-linecap="round" opacity=".85" />
-    </symbol>
-    <symbol id="ic-step-plan" viewBox="0 0 48 48" fill="none">
-      <path d="M10 40V10" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
-      <path d="M10 12h20.5c1.8 0 2.6 1.4 1.6 2.8L28.5 20l3.6 5.2c1 1.4.2 2.8-1.6 2.8H10" stroke="#7FD6D9"
-        stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="#7FD6D9" fill-opacity=".16" />
-      <path d="M18 40h-8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
-    </symbol>
-    <symbol id="ic-wa" viewBox="0 0 24 24" fill="currentColor">
-      <path
-        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 01-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z" />
-    </symbol>
-    <symbol id="ic-phone" viewBox="0 0 24 24" fill="currentColor">
-      <path
-        d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-    </symbol>
-    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none">
-      <path d="M12 21c4-5 6.5-8 6.5-11a6.5 6.5 0 10-13 0c0 3 2.5 6 6.5 11z" stroke="currentColor" stroke-width="1.9"
-        stroke-linejoin="round" />
-      <circle cx="12" cy="10" r="2.4" fill="currentColor" />
-    </symbol>
-    <symbol id="ic-arrow" viewBox="0 0 24 24" fill="none">
-      <path d="M4 12h15M13.5 5.5L20 12l-6.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-        stroke-linejoin="round" />
-    </symbol>
-    <symbol id="ic-chev" viewBox="0 0 24 24" fill="none">
-      <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-    </symbol>
-    <symbol id="ic-check" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9" />
-      <path d="M8 12.4l2.6 2.6 5-5.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
-        stroke-linejoin="round" />
-    </symbol>
-    <symbol id="ic-video" viewBox="0 0 24 24" fill="none">
-      <rect x="2.5" y="6" width="13" height="12" rx="3" stroke="currentColor" stroke-width="2" />
-      <path d="M15.5 10.2l6-3.4v10.4l-6-3.4" fill="currentColor" />
-    </symbol>
-    <symbol id="ic-sun" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="4.4" stroke="currentColor" stroke-width="2" />
-      <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-    </symbol>
-    <symbol id="ic-moon" viewBox="0 0 24 24" fill="none">
-      <path d="M20.5 14.2A8.8 8.8 0 019.8 3.5a8.8 8.8 0 1010.7 10.7z" stroke="currentColor" stroke-width="2"
-        stroke-linejoin="round" />
-    </symbol>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+    <symbol id="i-spine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="2.5" width="8" height="4" rx="2"/><rect x="7.5" y="10" width="9" height="4" rx="2"/><rect x="8" y="17.5" width="8" height="4" rx="2"/></symbol>
+    <symbol id="i-neck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3.5"/><path d="M10 10v3M14 10v3M5 21c0-4 3-7 7-7s7 3 7 7"/></symbol>
+    <symbol id="i-knee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v8l-2 4 3 8M15 2v7l2 5-3 8"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-acl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l-2 6 4 3-3 8M6 13l5-3M15 13l3 2"/><circle cx="14" cy="3" r="1.5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
   </svg>
 
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-
-  <!-- Liquid blob field — morphing color glow behind all the glass -->
-  <div class="fluid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-  <!-- ==================== SPINE SECTION NAV ==================== -->
-  <nav class="spine-nav" id="spineNav" aria-label="Section navigation"></nav>
-
-  <!-- ==================== HEADER ==================== -->
-  <header class="site-header" id="siteHeader">
-    <div class="container">
-      <a class="brand" href="#home" aria-label="PhysioBeats — Physiotherapy, Fitness, Rehab, top of page">
-        <img class="brand__logo" src="assets/physiobeats-logo.png" alt="" width="50" height="44" />
-        <span>
-          <span class="brand__name">PhysioBeats</span>
-          <span class="brand__tag">Physiotherapy | Fitness | Rehab</span>
-        </span>
+  <!-- ============ HEADER ============ -->
+  <header class="hdr" id="hdr">
+    <div class="wrap hdr__in">
+      <a class="brand" href="index.html" aria-label="PhysioBeats home">
+        <img src="assets/physiobeats-logo.png" alt="" width="444" height="392" />PhysioBeats
       </a>
-
-      <nav class="nav" aria-label="Primary" id="primaryNav">
+      <nav class="nav" aria-label="Main">
+        <a href="#approach">Approach</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#results">Results</a>
+        <a href="#programmes">Programmes</a>
         <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="how-it-works.html">How It Works</a>
-        <a href="results.html">Results</a>
-        <a href="resources.html">Resources</a>
-        <a href="faq.html">FAQ</a>
+        <a href="#faq">FAQ</a>
+        <a href="contact.html">Contact</a>
       </nav>
-
-      <div class="header-actions">
-        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode">
-          <svg class="ic tb-sun">
-            <use href="#ic-sun" />
-          </svg>
-          <svg class="ic tb-moon">
-            <use href="#ic-moon" />
-          </svg>
-        </button>
-        <a class="btn btn--wa btn--sm" href="#book" data-cta="header" aria-label="Book a consultation">
-          <svg class="ic">
-            <use href="#ic-cal" />
-          </svg><span class="full">Book Consultation</span><span class="compact" aria-hidden="true">Book</span>
-        </a>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <a class="btn btn--blue btn--sm" href="book.html" data-cta="header">Book Now</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+      <nav class="mnav" id="mnav" aria-label="Mobile">
+        <a href="#approach">Approach</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#results">Results</a>
+        <a href="#programmes">Programmes</a>
+        <a href="about.html">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn--blue" href="book.html" data-cta="mobile-menu">Book Your Consultation</a>
+      </nav>
     </div>
   </header>
 
-  <!-- ==================== MOBILE MENU ==================== -->
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <a class="mm-link" style="--i:0" href="index.html"><small>01</small>Home</a>
-    <a class="mm-link" style="--i:1" href="about.html"><small>02</small>About</a>
-    <a class="mm-link" style="--i:2" href="services.html"><small>03</small>Services</a>
-    <a class="mm-link" style="--i:3" href="how-it-works.html"><small>04</small>How It Works</a>
-    <a class="mm-link" style="--i:4" href="results.html"><small>05</small>Results</a>
-    <a class="mm-link" style="--i:5" href="resources.html"><small>06</small>Resources</a>
-    <a class="mm-link" style="--i:6" href="faq.html"><small>07</small>FAQ</a>
-    <a class="mm-link" style="--i:7" href="contact.html"><small>08</small>Contact</a>
-    <div class="mm-cta">
-      <a class="btn btn--wa btn--block" href="#book" data-cta="mobile-menu">
-        <svg class="ic">
-          <use href="#ic-cal" />
-        </svg> Book Your Consultation
-      </a>
-    </div>
-  </div>
-
   <main id="main">
 
-    <!-- ==================== HERO ==================== -->
-    <section class="hero grain" id="home" data-spy="Home">
-      <div class="container">
-        <div class="hero__copy">
-          <span class="hero__chip" data-reveal="up">
-            <span class="dot"><svg class="ic">
-                <use href="#ic-video" />
-              </svg></span>
-            Live video consultations · International enquiries welcome
-          </span>
-
-          <h1>
-            <span class="w" style="--i:0">Online</span> <span class="w" style="--i:1">physiotherapy.</span><br />
-            <span class="w" style="--i:2">Anywhere,</span> <span class="w" style="--i:3"><em
-                class="serif">anytime.</em></span>
-          </h1>
-
-          <p class="hero__sub" data-reveal="up" style="--d:120ms">
-            Recover from pain from the comfort of your home — evidence-based physiotherapy
-            with <b>PhysioBeats</b>, guided entirely online wherever you are.
-            <b>Appointments are shown in your own timezone.</b>
-          </p>
-
-          <div class="hero__cta" data-reveal="up" style="--d:220ms">
-            <a class="btn btn--wa btn--lg btn--pulse" data-magnetic href="#book" data-cta="hero">
-              <svg class="ic">
-                <use href="#ic-cal" />
-              </svg> Book Your Consultation
-            </a>
-            <a class="btn btn--ghost btn--lg" data-magnetic href="how-it-works.html">
-              <svg class="ic">
-                <use href="#ic-arrow" />
-              </svg> See how it works
-            </a>
-          </div>
-
-          <p class="hero__meta" data-reveal="up" style="--d:320ms">
-            <span>Choose your slot in local time · Confirm on WhatsApp</span>
-          </p>
-        </div>
-
-        <div class="hero__stack" id="heroStack">
-          <div class="tilt" id="heroTilt">
-            <figure class="hero__photo" data-reveal="clip">
-              <img src="assets/img/hero-online-session.jpg" width="1000" height="1250" data-parallax="0.09"
-                alt="A patient stretching on a mat at home, following her physiotherapist on a laptop video call"
-                fetchpriority="high" />
-              <figcaption>Guided home session <small>Live on video · corrected in real time</small></figcaption>
-            </figure>
-
-            <div class="g-chip g-chip--live float" data-reveal="left" style="--d:350ms">
-              <span class="bubble"><span class="live-dot"></span></span>
-              <span><b>Live guided session</b><span>Real-time form correction</span></span>
-            </div>
-
-            <div class="g-chip g-chip--shield float float--b" data-reveal="right" style="--d:480ms">
-              <span class="bubble"><svg class="ic">
-                  <use href="#ic-shield" />
-                </svg></span>
-              <span><b>SAFE · EFFECTIVE</b><span>Trusted, evidence-based care</span></span>
-            </div>
-
-            <aside class="spine-card" data-reveal="up" style="--d:600ms" aria-label="Spine assessment illustration">
-              <svg viewBox="0 0 56 112" fill="none" aria-hidden="true">
-                <g class="vert" opacity=".9">
-                  <rect x="16" y="4" width="24" height="9" rx="4.5" fill="#8FA3D8" />
-                  <circle cx="46" cy="8.5" r="2.2" fill="#8FA3D8" />
-                </g>
-                <g class="vert">
-                  <rect x="13" y="19" width="26" height="9.5" rx="4.7" fill="#9DB0E0" />
-                  <circle cx="45" cy="23.7" r="2.2" fill="#9DB0E0" />
-                </g>
-                <g class="vert">
-                  <rect x="15" y="35" width="25" height="9.5" rx="4.7" fill="#9DB0E0" />
-                  <circle cx="46" cy="39.7" r="2.2" fill="#9DB0E0" />
-                </g>
-                <g class="vert">
-                  <circle cx="27" cy="68" r="16" fill="#C8453B" opacity=".28" />
-                  <rect x="12" y="51" width="27" height="10" rx="5" fill="#F0897E" />
-                  <circle cx="45" cy="56" r="2.3" fill="#F0897E" />
-                </g>
-                <g class="vert">
-                  <rect x="14" y="67" width="26" height="10" rx="5" fill="#E85C50" />
-                  <circle cx="46" cy="72" r="2.3" fill="#E85C50" />
-                </g>
-                <g class="vert">
-                  <rect x="16" y="83" width="23" height="9" rx="4.5" fill="#9DB0E0" />
-                  <circle cx="45" cy="87.5" r="2.2" fill="#9DB0E0" />
-                </g>
-                <rect x="19" y="97" width="17" height="8" rx="4" fill="#8FA3D8" />
-              </svg>
-              <b>Lumbar focus</b>
-              <span>Assessment view</span>
-            </aside>
-          </div>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero__media" aria-hidden="true">
+        <!-- TODO(video): replace the <img> with
+             <video autoplay muted loop playsinline poster="assets/img/hero-online-session.jpg"><source src="assets/video/hero.mp4" type="video/mp4"></video> -->
+        <img src="assets/img/hero-online-session.jpg" width="1000" height="1250" alt="" fetchpriority="high" />
+      </div>
+      <div class="wrap hero__in">
+        <span class="eyebrow" data-rv>Online physiotherapy · Live video · Worldwide</span>
+        <h1 data-rv style="--d:100ms">Recover from pain with a physiotherapist <em>who stays with you.</em></h1>
+        <p class="hero__sub" data-rv style="--d:200ms">Assessed, guided and followed up from home by Dr. Varun Soni (PT). Appointments are shown in your own timezone.</p>
+        <div class="hero__cta" data-rv style="--d:300ms">
+          <a class="btn btn--blue" href="book.html" data-cta="hero"><svg><use href="#i-cal"/></svg>Book Your Consultation</a>
+          <a class="btn btn--ghost" href="how-it-works.html"><svg><use href="#i-play"/></svg>See how it works</a>
         </div>
       </div>
-
-      <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
     </section>
 
-    <!-- ==================== RESULTS ==================== -->
-    <section class="section" id="results" data-spy="Results" aria-labelledby="st-title">
-      <div class="container">
-        <div class="section-head section-head--center" data-reveal="up">
-          <span class="eyebrow">By the numbers</span>
-          <h2 class="h2" id="st-title">Care that <span class="accent">adds up.</span></h2>
-          <p class="lead">A straightforward number from the practice — no exaggeration, no stock quotes.</p>
+    <!-- ============ TRUST BAR ============ -->
+    <div class="wrap trust">
+      <div class="trust__in" data-rv>
+        <div class="trust__score">
+          <b><span data-count="1600" data-suffix="+">1600+</span></b>
+          <span>Patients treated</span>
         </div>
+        <div class="faces" aria-hidden="true">
+          <!-- TODO(photos): swap initials for patient photos (with consent) -->
+          <span>AK</span><span>RS</span><span>PM</span><span>NJ</span><span>SV</span><span>+</span>
+        </div>
+        <p class="trust__txt">Join the patients who chose to recover from home. Book a consultation and start with a proper assessment.</p>
+      </div>
+    </div>
 
-        <div class="stats-grid stats-grid--single" data-reveal="up" style="--d:100ms">
-          <div class="card stat">
-            <b class="stat__num" data-count="1600" data-suffix="+">1600+</b>
-            <span class="stat__label">Patients treated</span>
+    <!-- ============ CREDENTIALS STRIP ============ -->
+    <section class="creds wrap" aria-label="Qualifications">
+      <small>QUALIFIED &amp; CERTIFIED IN</small>
+      <div class="creds__row">
+        <span title="Bachelor of Physiotherapy">BPT</span>
+        <span title="Certified Orthopaedic Manual Therapist">COMT</span>
+        <span title="Certified Dry Cupping Therapist">CDCT</span>
+        <span title="Certified Dry Needling Therapist">CDNT</span>
+        <span title="Certified Soft Tissue Therapist">CSTT</span>
+        <span title="Certified Instrument Assisted Soft Tissue Mobilization">CIASTM</span>
+      </div>
+    </section>
+
+    <!-- ============ LETTER ============ -->
+    <section class="sec" aria-labelledby="letter-title">
+      <div class="wrap">
+        <div class="center" data-rv>
+          <span class="eyebrow">A note before you book</span>
+          <h2 class="h2" id="letter-title">Tried everything and <em>the pain keeps coming back?</em></h2>
+        </div>
+        <div class="letter" style="margin-top:56px">
+          <div class="letter__from"><span>From the desk of <b>Dr. Varun Soni (PT)</b></span><span>Online · India &amp; worldwide</span></div>
+          <div id="letter">
+            <p>If you're reading this, something probably hurts.</p>
+            <p>Maybe it's your lower back after long hours at a desk. Your neck after a day on the phone. Or a knee that hasn't felt right since that injury.</p>
+            <p>You've likely tried a bit of everything. Rest. A painkiller. A stretch from a random video. Advice from a friend.</p>
+            <p>It helps for a day or two. Then the pain comes back.</p>
+            <p data-hl>Most pain needs a proper assessment and a plan built for you, followed up week after week.</p>
+            <p>That's what we do: online, from your home, in your own timezone. With PhysioBeats you get:</p>
+            <ul>
+              <li>A full assessment over live video</li>
+              <li>A personalised exercise plan you can follow at home</li>
+              <li>Regular follow-ups that adjust the plan as you improve</li>
+              <li>Direct contact with your physiotherapist on WhatsApp</li>
+            </ul>
+            <p data-hl>It all starts with one consultation.</p>
           </div>
+          <div style="margin-top:12px" data-rv><a class="btn btn--blue" href="book.html" data-cta="letter">Book Your Consultation<svg><use href="#i-arrow"/></svg></a></div>
         </div>
+      </div>
+    </section>
 
-        <!-- Posture & Spine Alignment Transformation Showcase -->
-        <div class="results-showcase" data-reveal="up" style="--d:150ms">
-          <div class="card result-card">
-            <div class="result-card__header">
-              <span class="eyebrow" style="margin-bottom: 6px;">Clinical Transformation</span>
-              <h3 class="result-card__title">Spine Alignment &amp; Posture Correction</h3>
-              <p class="result-card__sub">Real patient transformation achieved through guided online therapy &amp;
-                targeted spinal alignment exercises.</p>
-            </div>
-
-            <div class="result-card__media">
-              <figure class="result-card__figure">
-                <img src="assets/img/spine-posture-result.jpg" width="1024" height="1024"
-                  alt="Before and after posture alignment analysis showing visible spinal straightness improvement"
-                  class="result-card__img" loading="lazy" />
-                <div class="result-card__badges">
-                  <span class="res-tag res-tag--before">Before: Spinal Deviation</span>
-                  <span class="res-tag res-tag--after">After: Corrected Alignment</span>
-                </div>
-              </figure>
-            </div>
-
-            <div class="result-card__footer">
-              <div class="res-meta">
-                <span class="res-meta__item"><strong>Target:</strong> Lateral Postural Shift &amp; Spine Curve</span>
-                <span class="res-meta__item"><strong>Outcome:</strong> Restored Symmetry &amp; Zero Pain</span>
+    <!-- ============ RECOVERY STAGES ============ -->
+    <section class="sec" id="approach" aria-labelledby="stages-title" style="background:var(--bg-2)">
+      <div class="wrap">
+        <div class="center" data-rv>
+          <span class="eyebrow">Our approach</span>
+          <h2 class="h2" id="stages-title">How we <em>help you recover</em></h2>
+          <p class="lead">Every plan moves through five stages. We start where you are, not where a template says you should be.</p>
+        </div>
+        <div class="stages" data-rv style="--d:100ms">
+          <div class="stage-tabs" role="tablist" aria-label="Recovery stages">
+            <button class="stage-tab" role="tab" id="st1" aria-controls="sp1" aria-selected="true"><i>01</i><b>Assess</b></button>
+            <button class="stage-tab" role="tab" id="st2" aria-controls="sp2" aria-selected="false" tabindex="-1"><i>02</i><b>Relieve</b></button>
+            <button class="stage-tab" role="tab" id="st3" aria-controls="sp3" aria-selected="false" tabindex="-1"><i>03</i><b>Mobilise</b></button>
+            <button class="stage-tab" role="tab" id="st4" aria-controls="sp4" aria-selected="false" tabindex="-1"><i>04</i><b>Strengthen</b></button>
+            <button class="stage-tab" role="tab" id="st5" aria-controls="sp5" aria-selected="false" tabindex="-1"><i>05</i><b>Return</b></button>
+          </div>
+          <div>
+            <div class="stage-panel" role="tabpanel" id="sp1" aria-labelledby="st1">
+              <div class="stage-panel__top"><h3>Assess</h3><span class="stage-panel__count">01/05</span></div>
+              <div class="stage-grid">
+                <div><h4>Focus</h4><p>Understanding what is driving your pain, not just where it hurts.</p></div>
+                <div><h4>What we do</h4><p>Your history, posture check and movement tests over live video.</p></div>
+                <div><h4>Your part</h4><p>Show us how you move and tell us what makes it better or worse.</p></div>
+                <div><h4>You leave with</h4><p>A clear explanation of your problem and a written starting plan.</p></div>
               </div>
-              <a class="btn btn--wa btn--sm" href="#book" data-cta="results-case">
-                <svg class="ic">
-                  <use href="#ic-cal" />
-                </svg> Start Your Transformation
-              </a>
+            </div>
+            <div class="stage-panel" role="tabpanel" id="sp2" aria-labelledby="st2" hidden>
+              <div class="stage-panel__top"><h3>Relieve</h3><span class="stage-panel__count">02/05</span></div>
+              <div class="stage-grid">
+                <div><h4>Focus</h4><p>Calming pain and irritation so you can move with confidence.</p></div>
+                <div><h4>What we do</h4><p>Gentle movement, positioning, self-release techniques and advice on daily load.</p></div>
+                <div><h4>Your part</h4><p>Short daily routines and small changes to how you sit, work and sleep.</p></div>
+                <div><h4>Goal</h4><p>Pain that is easier to manage day to day.</p></div>
+              </div>
+            </div>
+            <div class="stage-panel" role="tabpanel" id="sp3" aria-labelledby="st3" hidden>
+              <div class="stage-panel__top"><h3>Mobilise</h3><span class="stage-panel__count">03/05</span></div>
+              <div class="stage-grid">
+                <div><h4>Focus</h4><p>Restoring range of motion in stiff joints and tight tissue.</p></div>
+                <div><h4>What we do</h4><p>Progressive mobility drills, corrected live on camera.</p></div>
+                <div><h4>Your part</h4><p>Practise between sessions and note how each exercise feels.</p></div>
+                <div><h4>Goal</h4><p>Moving more freely in everyday tasks.</p></div>
+              </div>
+            </div>
+            <div class="stage-panel" role="tabpanel" id="sp4" aria-labelledby="st4" hidden>
+              <div class="stage-panel__top"><h3>Strengthen</h3><span class="stage-panel__count">04/05</span></div>
+              <div class="stage-grid">
+                <div><h4>Focus</h4><p>Building the strength and control your body needs to stay well.</p></div>
+                <div><h4>What we do</h4><p>Graded strengthening using your bodyweight, bands or whatever you have at home.</p></div>
+                <div><h4>Your part</h4><p>Stay consistent. Follow-ups adjust the plan as you get stronger.</p></div>
+                <div><h4>Goal</h4><p>A body that handles more without flaring up.</p></div>
+              </div>
+            </div>
+            <div class="stage-panel" role="tabpanel" id="sp5" aria-labelledby="st5" hidden>
+              <div class="stage-panel__top"><h3>Return</h3><span class="stage-panel__count">05/05</span></div>
+              <div class="stage-grid">
+                <div><h4>Focus</h4><p>Getting back to work, sport and the things you love.</p></div>
+                <div><h4>What we do</h4><p>Activity-specific training and a long-term plan to prevent setbacks.</p></div>
+                <div><h4>Your part</h4><p>Keep up your maintenance routine and check in if anything changes.</p></div>
+                <div><h4>Goal</h4><p>Confidence in your body, without needing us every week.</p></div>
+              </div>
+            </div>
+            <div class="stage-nav">
+              <button data-stage="-1" aria-label="Previous stage"><svg><use href="#i-left"/></svg></button>
+              <button data-stage="1" aria-label="Next stage"><svg><use href="#i-right"/></svg></button>
             </div>
           </div>
         </div>
-
-        <!-- Populated at runtime from approved reviews only. Stays hidden when empty. -->
-        <div class="reviews" id="reviewsBlock" hidden>
-          <h3 class="reviews__title">What patients say</h3>
-          <div class="reviews__grid" id="reviewsGrid"></div>
-        </div>
       </div>
     </section>
 
-    <!-- ==================== FEATURE MARQUEE ==================== -->
-    <section class="marquee" aria-label="Key features">
-      <div class="marquee__track">
-        <div class="marquee__group">
-          <span>100% Online Consultations</span><span>Personalized Recovery Plans</span><span>Live Video
-            Guidance</span><span>Back &amp; Neck Care</span><span>Knee &amp; Joint Rehab</span><span>Evidence-Based
-            Care</span>
-          <span>Supporting Patients Across Borders</span><span>Consult · Treat · Recover — All From Home</span>
+    <!-- ============ CONDITIONS (WHO IS IT FOR) ============ -->
+    <section class="sec" id="conditions" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="center" data-rv>
+          <span class="eyebrow">Who is it for?</span>
+          <h2 class="h2" id="who-title">Care for <em>what actually hurts</em></h2>
+          <p class="lead">Focused, evidence-based care for the conditions we treat most, each guided end to end online. New to this? Read <a href="online-physiotherapy.html" style="color:var(--blue-2)">how online physiotherapy works</a>.</p>
         </div>
-        <div class="marquee__group" aria-hidden="true">
-          <span>100% Online Consultations</span><span>Personalized Recovery Plans</span><span>Live Video
-            Guidance</span><span>Back &amp; Neck Care</span><span>Knee &amp; Joint Rehab</span><span>Evidence-Based
-            Care</span>
-          <span>Supporting Patients Across Borders</span><span>Consult · Treat · Recover — All From Home</span>
-        </div>
-      </div>
-    </section>
-
-
-
-    <!-- ==================== SERVICES ==================== -->
-    <section class="section" id="services" data-spy="Services" aria-labelledby="svc-title">
-      <div class="container">
-        <div class="section-head section-head--center" data-reveal="up">
-          <span class="eyebrow">Our Services</span>
-          <h2 class="h2" id="svc-title">Evidence-based treatment for <span class="accent">what actually hurts.</span>
-          </h2>
-          <p class="lead">Focused, professional care for the conditions we treat most — each guided end-to-end, online.
-            New to this? Start with <a href="online-physiotherapy.html">how online physiotherapy works</a>.
-          </p>
-        </div>
-
-        <div class="svc-grid">
-          <article class="card svc-card" data-reveal="up">
-            <span class="num">01</span>
-            <span class="ic-wrap"><svg class="ic">
-                <use href="#ic-consult" />
-              </svg></span>
-            <h3>Online Consultation &amp; Treatment</h3>
-            <p>A complete assessment and treatment session over video — understand your condition and start care the
-              same day.</p>
-            <a class="link-arrow" href="#book" data-cta="svc-consult"
-              data-concern="Online Consultation &amp; Treatment">Book a consultation <svg class="ic">
-                <use href="#ic-arrow" />
-              </svg></a>
-          </article>
-
-          <article class="card svc-card" data-reveal="up" style="--d:90ms">
-            <span class="num">02</span>
-            <span class="ic-wrap"><svg class="ic">
-                <use href="#ic-spine" />
-              </svg></span>
-            <h3>Back Pain Treatment</h3>
-            <p>Relieve lower-back and spinal pain with targeted mobility, strengthening and posture correction you do at
-              home.</p>
-            <a class="link-arrow" href="#book" data-cta="svc-back" data-concern="Back Pain Treatment">Book a
-              consultation <svg class="ic">
-                <use href="#ic-arrow" />
-              </svg></a>
-          </article>
-
-          <article class="card svc-card" data-reveal="up" style="--d:180ms">
-            <span class="num">03</span>
-            <span class="ic-wrap"><svg class="ic">
-                <use href="#ic-neck" />
-              </svg></span>
+        <div class="who">
+          <a class="who-card" href="online-physiotherapy-back-pain.html" data-rv>
+            <span class="ico"><svg><use href="#i-spine"/></svg></span>
+            <h3>Back Pain</h3>
+            <p>Lower-back and spinal pain eased with targeted mobility, strengthening and posture work you do at home.</p>
+            <span class="more">Learn more <svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="who-card" href="services.html" data-rv style="--d:80ms">
+            <span class="ico"><svg><use href="#i-neck"/></svg></span>
             <h3>Neck Pain &amp; Posture</h3>
-            <p>Ease stiffness, tension headaches and “tech neck” with posture retraining and gentle, guided release
-              work.</p>
-            <a class="link-arrow" href="#book" data-cta="svc-neck" data-concern="Neck Pain &amp; Posture">Book a
-              consultation <svg class="ic">
-                <use href="#ic-arrow" />
-              </svg></a>
-          </article>
-
-          <article class="card svc-card" data-reveal="up">
-            <span class="num">04</span>
-            <span class="ic-wrap"><svg class="ic">
-                <use href="#ic-knee" />
-              </svg></span>
-            <h3>Knee Pain &amp; Mobility Rehab</h3>
-            <p>Rebuild pain-free movement after injury, arthritis or overuse with progressive strengthening and load
-              control.</p>
-            <a class="link-arrow" href="#book" data-cta="svc-knee" data-concern="Knee Pain &amp; Mobility Rehab">Book a
-              consultation <svg class="ic">
-                <use href="#ic-arrow" />
-              </svg></a>
-          </article>
-
-          <article class="card svc-card" data-reveal="up" style="--d:90ms">
-            <span class="num">05</span>
-            <span class="ic-wrap"><svg class="ic">
-                <use href="#ic-acl" />
-              </svg></span>
-            <h3>ACL Injury / Reconstruction Rehabilitation</h3>
-            <p>Structured post-surgical and non-surgical ACL rehab to restore strength, stability and confidence to
-              return to sport.</p>
-            <a class="link-arrow" href="#book" data-cta="svc-acl"
-              data-concern="ACL Injury / Reconstruction Rehabilitation">Book a consultation <svg class="ic">
-                <use href="#ic-arrow" />
-              </svg></a>
-          </article>
-
-          <article class="card svc-card" data-reveal="up" style="--d:180ms">
-            <span class="num">06</span>
-            <span class="ic-wrap"><svg class="ic">
-                <use href="#ic-mobility" />
-              </svg></span>
-            <h3>Full-Body Mobility, Strength &amp; Conditioning</h3>
-            <p>Move better and stay resilient with a progressive mobility, strength and conditioning plan for everyday
-              life.</p>
-            <a class="link-arrow" href="#book" data-cta="svc-mobility"
-              data-concern="Full-Body Mobility, Strength &amp; Conditioning">Book a consultation <svg class="ic">
-                <use href="#ic-arrow" />
-              </svg></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-
-    <!-- ==================== HOW IT WORKS ==================== -->
-    <section class="section how" id="how" data-spy="Steps" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section-head section-head--center" data-reveal="up">
-          <span class="eyebrow">How It Works</span>
-          <h2 class="h2" id="how-title">Three simple steps to <span class="accent">start recovery.</span></h2>
-        </div>
-
-        <div class="steps-wrap">
-          <div class="steps-line" aria-hidden="true">
-            <svg viewBox="0 0 1000 70" preserveAspectRatio="none" fill="none">
-              <path id="howPath" d="M30 35C190 -8 330 78 500 35S810 -8 970 35" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-dasharray="2 11" />
-            </svg>
-          </div>
-          <div class="steps">
-            <div class="step" data-step data-reveal="up">
-              <div class="step__badge"><svg class="ic">
-                  <use href="#ic-step-tell" />
-                </svg><i>1</i></div>
-              <h3>Share your symptoms</h3>
-              <p>Tell us where it hurts, how long it has been happening, and what activities are limited.</p>
-            </div>
-            <div class="step" data-step data-reveal="up" style="--d:120ms">
-              <div class="step__badge"><svg class="ic">
-                  <use href="#ic-step-scan" />
-                </svg><i>2</i></div>
-              <h3>Online assessment</h3>
-              <p>We review your concerns, ask focused questions, and observe your movement patterns.</p>
-            </div>
-            <div class="step" data-step data-reveal="up" style="--d:240ms">
-              <div class="step__badge"><svg class="ic">
-                  <use href="#ic-step-plan" />
-                </svg><i>3</i></div>
-              <h3>Start recovery from home</h3>
-              <p>Receive a personalized plan, clear exercise instructions, and follow-up support.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="how__cta" data-reveal="up">
-          <a class="btn btn--wa btn--lg" data-magnetic href="#book" data-cta="how">
-            <svg class="ic">
-              <use href="#ic-cal" />
-            </svg> Start Step 1 — Book Now
+            <p>Stiffness, tension headaches and “tech neck” addressed with posture retraining and guided release work.</p>
+            <span class="more">Learn more <svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="who-card" href="online-physiotherapy-knee-pain.html" data-rv style="--d:160ms">
+            <span class="ico"><svg><use href="#i-knee"/></svg></span>
+            <h3>Knee Pain</h3>
+            <p>Rebuild pain-free movement after injury, arthritis or overuse with progressive strengthening.</p>
+            <span class="more">Learn more <svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="who-card" href="acl-rehabilitation-online.html" data-rv>
+            <span class="ico"><svg><use href="#i-acl"/></svg></span>
+            <h3>ACL Rehabilitation</h3>
+            <p>Structured rehab after ACL injury or reconstruction to restore strength, stability and confidence.</p>
+            <span class="more">Learn more <svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="who-card" href="services.html" data-rv style="--d:80ms">
+            <span class="ico"><svg><use href="#i-bolt"/></svg></span>
+            <h3>Mobility &amp; Strength</h3>
+            <p>A progressive mobility, strength and conditioning plan to move better and stay resilient.</p>
+            <span class="more">Learn more <svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="who-card" href="online-physiotherapy.html" data-rv style="--d:160ms">
+            <span class="ico"><svg><use href="#i-video"/></svg></span>
+            <h3>Not Sure What's Wrong?</h3>
+            <p>Start with an online consultation. We assess, explain your problem and plan your next step.</p>
+            <span class="more">Learn more <svg><use href="#i-arrow"/></svg></span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== WHY ONLINE ==================== -->
-    <section class="section" id="why" data-spy="Why Online" aria-labelledby="why-title">
-      <div class="container why__grid">
-        <div>
-          <span class="eyebrow" data-reveal="up">Why Online Care</span>
-          <h2 class="h2" id="why-title" data-reveal="up">Why patients <span class="accent">trust online care.</span>
-          </h2>
-          <p class="lead" data-reveal="up" style="--d:100ms">The same clinical rigour as an in-person visit, delivered
-            where recovery actually happens — at home.</p>
-
-          <div class="checklist">
-            <div class="check" data-reveal="left">
-              <svg class="ic">
-                <use href="#ic-check" />
-              </svg>
-              <span><b>Personalized Treatment Plans</b><span>Built for your body, not a template.</span></span>
-            </div>
-            <div class="check" data-reveal="left" style="--d:90ms">
-              <svg class="ic">
-                <use href="#ic-check" />
-              </svg>
-              <span><b>Expert Guidance</b><span>Care from a qualified physiotherapist.</span></span>
-            </div>
-            <div class="check" data-reveal="left" style="--d:180ms">
-              <svg class="ic">
-                <use href="#ic-check" />
-              </svg>
-              <span><b>Safe &amp; Effective</b><span>Proven techniques, carefully progressed.</span></span>
-            </div>
-            <div class="check" data-reveal="left" style="--d:270ms">
-              <svg class="ic">
-                <use href="#ic-check" />
-              </svg>
-              <span><b>Track Progress from Home</b><span>Regular follow-ups keep you improving.</span></span>
-            </div>
-          </div>
+    <!-- ============ RESULTS / TESTIMONIALS ============ -->
+    <section class="sec" id="results" aria-labelledby="res-title" style="background:var(--bg-2)">
+      <div class="wrap">
+        <div class="center" data-rv>
+          <span class="eyebrow">Patient results</span>
+          <h2 class="h2" id="res-title">What our <em>patients say</em></h2>
+          <p class="lead">Real people, real recoveries. No stock quotes.</p>
         </div>
 
-        <div class="why__visual">
-          <div class="photo-wrap">
-            <figure class="photo-card" data-reveal="clip">
-              <img src="assets/img/mobility-band-home.jpg" width="1000" height="1250" data-parallax="0.08"
-                alt="A patient doing a guided overhead mobility exercise with a resistance band at home, following a physiotherapist on a tablet"
-                loading="lazy" />
-            </figure>
-            <div class="why__seal" data-reveal="up" style="--d:200ms">
-              <svg class="ic">
-                <use href="#ic-shield" />
-              </svg>
-              <span><b>SAFE. EFFECTIVE.<br />TRUSTED CARE.</b></span>
-            </div>
-          </div>
-          <div class="benefit-rows" data-reveal="up" style="--d:150ms">
-            <div class="benefit-row">
-              <svg class="ic">
-                <use href="#ic-home" />
-              </svg>
-              <span><b>At-Home Care</b><span>Recover in your own space, at your own pace.</span></span>
-            </div>
-            <div class="benefit-row">
-              <svg class="ic">
-                <use href="#ic-clock" />
-              </svg>
-              <span><b>Flexible Timings</b><span>Sessions that fit around your schedule.</span></span>
-            </div>
-            <div class="benefit-row">
-              <svg class="ic">
-                <use href="#ic-recovery" />
-              </svg>
-              <span><b>Better Recovery</b><span>Consistent guidance means lasting results.</span></span>
-            </div>
+        <div class="stats">
+          <div class="stat" data-rv><b data-count="1600" data-suffix="+">1600+</b><span>Patients treated</span></div>
+          <!-- TODO(stats): fill these with real, verifiable numbers or delete them -->
+          <div class="stat todo" data-rv style="--d:80ms"><b>—</b><span>Years of practice</span><br><span class="todo-note">Need number</span></div>
+          <div class="stat todo" data-rv style="--d:160ms"><b>—</b><span>Google rating</span><br><span class="todo-note">Need rating</span></div>
+          <div class="stat todo" data-rv style="--d:240ms"><b>—</b><span>Countries served</span><br><span class="todo-note">Need number</span></div>
+        </div>
+
+        <!-- TODO(testimonials): replace each placeholder with
+             <video controls preload="none" poster="assets/img/t1.jpg"><source src="assets/video/t1.mp4" type="video/mp4"></video> -->
+        <div class="vids">
+          <div class="vid" data-rv><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>Patient testimonial video 1</p><span class="todo-note">Video needed</span></div></div>
+          <div class="vid" data-rv style="--d:80ms"><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>Patient testimonial video 2</p><span class="todo-note">Video needed</span></div></div>
+          <div class="vid" data-rv style="--d:160ms"><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>Patient testimonial video 3</p><span class="todo-note">Video needed</span></div></div>
+        </div>
+
+        <div class="case" data-rv>
+          <img src="assets/img/spine-posture-result.jpg" width="1024" height="1024" loading="lazy"
+            alt="Before and after posture alignment analysis showing visible spinal straightness improvement" />
+          <div>
+            <span class="eyebrow">Clinical result</span>
+            <h3>Spine Alignment &amp; Posture Correction</h3>
+            <p>Real patient result achieved through guided online therapy and targeted spinal alignment exercises.</p>
+            <div class="tags"><span>Lateral postural shift</span><span>Spine curve</span><span>Restored symmetry</span></div>
+            <a class="btn btn--blue" href="book.html" data-cta="results-case">Start Your Recovery<svg><use href="#i-arrow"/></svg></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== OUR DOCTORS ==================== -->
-    <section class="section section--tight" aria-labelledby="dr-title">
-      <div class="container">
-        <div class="section-head text-center" style="margin-bottom: 40px;">
-          <h2 class="h2" id="dr-title">Our Doctors</h2>
+    <!-- ============ PROGRAMMES ============ -->
+    <section class="sec" id="programmes" aria-labelledby="prog-title">
+      <div class="wrap">
+        <div class="center" data-rv>
+          <span class="eyebrow">Ready to start?</span>
+          <h2 class="h2" id="prog-title">Choose how you <em>want to begin</em></h2>
+          <p class="lead">Every path starts with an assessment. Fees are shared on WhatsApp before you book.</p>
         </div>
-        <div class="card" data-reveal="up"
-          style="max-width: 680px; margin: 0 auto; text-align: center; padding: 40px 24px;">
-          <h3 class="h3" style="font-size:clamp(24px,3.4vw,32px); margin-bottom: 8px; color: var(--heading);">Dr. Varun
-            Soni <span class="accent">(PT)</span></h3>
-          <p class="dr-designation">
-            BPT &nbsp;·&nbsp; COMT &nbsp;·&nbsp; CDCT &nbsp;·&nbsp; CDNT &nbsp;·&nbsp; CSTT &nbsp;·&nbsp; CIASTM
-          </p>
-          <p class="bio" style="font-size: 16px; line-height: 1.6; color: var(--muted); margin-bottom: 20px;">
-            A certified physiotherapist helping patients recover from back, neck, knee and sports
-            injuries through structured, evidence-based online care. Every plan is assessed,
-            personalised and followed up — so you always know your next step.
-          </p>
-          <p class="physio__tag" style="font-style: italic; font-weight: 500; color: var(--h-accent);">“Your Partner in
-            Pain Relief, Recovery &amp; Performance”</p>
-        </div>
-      </div>
-    </section>
-
-
-
-    <!-- ==================== FAQ ==================== -->
-    <section class="section section--tight" id="faq" data-spy="FAQ" aria-labelledby="faq-title">
-      <div class="container">
-        <div class="section-head section-head--center" data-reveal="up">
-          <span class="eyebrow">FAQ</span>
-          <h2 class="h2" id="faq-title">Questions, <span class="accent">answered.</span></h2>
-        </div>
-
-        <div class="faq2">
-          <div class="faq2-item" data-open="true" data-reveal="up">
-            <button class="faq2-q" aria-expanded="true" aria-controls="fa1">
-              Is online physiotherapy effective?
-              <span class="tgl"><svg class="ic">
-                  <use href="#ic-chev" />
-                </svg></span>
-            </button>
-            <div class="faq2-a" id="fa1">
-              <div>
-                <p>Yes, for many pain, posture, mobility, and rehabilitation needs, online physiotherapy can provide a
-                  thorough assessment, guided exercises, and follow-up support.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq2-item" data-open="false" data-reveal="up" style="--d:80ms">
-            <button class="faq2-q" aria-expanded="false" aria-controls="fa2">
-              How do I book a consultation?
-              <span class="tgl"><svg class="ic">
-                  <use href="#ic-chev" />
-                </svg></span>
-            </button>
-            <div class="faq2-a" id="fa2">
-              <div>
-                <p>Fill in the booking form on this page with your details and preferred date and time.
-                  Submitting the form opens WhatsApp with your request pre-filled, so you can confirm in one tap.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq2-item" data-open="false" data-reveal="up" style="--d:160ms">
-            <button class="faq2-q" aria-expanded="false" aria-controls="fa3">
-              Can I book from another country?
-              <span class="tgl"><svg class="ic">
-                  <use href="#ic-chev" />
-                </svg></span>
-            </button>
-            <div class="faq2-a" id="fa3">
-              <div>
-                <p>Yes. PhysioBeats welcomes international enquiries, and available appointments are shown in your local
-                  timezone.</p>
-              </div>
-            </div>
-          </div>
-          <div class="faq2-item" data-open="false" data-reveal="up" style="--d:240ms">
-            <button class="faq2-q" aria-expanded="false" aria-controls="fa4">
-              What should I prepare before the session?
-              <span class="tgl"><svg class="ic">
-                  <use href="#ic-chev" />
-                </svg></span>
-            </button>
-            <div class="faq2-a" id="fa4">
-              <div>
-                <p>Keep a phone or laptop ready, wear comfortable clothing, and be prepared to show the area of concern
-                  and perform a few simple movements if needed.</p>
-              </div>
-            </div>
-          </div>
+        <div class="progs">
+          <article class="prog" data-rv>
+            <small>Not sure what's wrong?</small>
+            <h3>Online Consultation</h3>
+            <p>A one-to-one video assessment to understand your problem and get started.</p>
+            <ul><li>Live video assessment</li><li>Clear explanation of your condition</li><li>Starter exercise plan</li></ul>
+            <a class="btn btn--ghost" href="book.html" data-cta="prog-consult">Book Consultation</a>
+          </article>
+          <article class="prog prog--hot" data-rv style="--d:80ms">
+            <small>Ongoing pain or injury?</small>
+            <h3>Recovery Programme</h3>
+            <p>Guided treatment over several weeks, adjusted as you improve.</p>
+            <ul><li>Full assessment and personalised plan</li><li>Regular live follow-up sessions</li><li>Plan updated as you progress</li><li>WhatsApp support between sessions</li></ul>
+            <a class="btn btn--blue" href="book.html" data-cta="prog-recovery">Start Your Programme</a>
+          </article>
+          <article class="prog" data-rv style="--d:160ms">
+            <small>After surgery or a sports injury?</small>
+            <h3>ACL &amp; Sports Rehab</h3>
+            <p>Phased rehabilitation to rebuild strength, stability and confidence for sport.</p>
+            <ul><li>Stage-by-stage rehab plan</li><li>Strength and control progressions</li><li>Return-to-activity guidance</li></ul>
+            <a class="btn btn--ghost" href="acl-rehabilitation-online.html">Learn More</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== BOOK ==================== -->
-    <section class="section book on-navy grain" id="book" data-spy="Book" aria-labelledby="bk-title">
-      <div class="container">
-        <div class="section-head section-head--center" data-reveal="up">
-          <span class="eyebrow">Book an appointment</span>
-          <h2 class="h2" id="bk-title">Book your <span class="accent">consultation.</span></h2>
-          <p class="lead">A 30-minute video consultation with a qualified physiotherapist. The form takes under a minute.</p>
+    <!-- ============ FAQ ============ -->
+    <section class="sec" id="faq" aria-labelledby="faq-title" style="background:var(--bg-2)">
+      <div class="wrap">
+        <div class="center" data-rv>
+          <span class="eyebrow">Have a question?</span>
+          <h2 class="h2" id="faq-title">Frequently asked <em>questions</em></h2>
         </div>
+        <div class="faq">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="true" aria-controls="fa1">Is online physiotherapy effective?<i aria-hidden="true"></i></button>
+            <div class="faq-a" id="fa1"><div><p>Yes, for many pain, posture, mobility and rehabilitation needs, online physiotherapy can provide a thorough assessment, guided exercises and follow-up support.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa2">How do I book a consultation?<i aria-hidden="true"></i></button>
+            <div class="faq-a" id="fa2"><div><p>Open the <a href="book.html" style="color:var(--blue-2)">booking page</a>, fill in your details and pick a date and time. Submitting the form opens WhatsApp with your request pre-filled, so you can confirm in one tap.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa3">Can I book from another country?<i aria-hidden="true"></i></button>
+            <div class="faq-a" id="fa3"><div><p>Yes. PhysioBeats welcomes international enquiries, and available appointments are shown in your local timezone.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="fa4">What should I prepare before the session?<i aria-hidden="true"></i></button>
+            <div class="faq-a" id="fa4"><div><p>Keep a phone or laptop ready, wear comfortable clothing, and be prepared to show the area of concern and perform a few simple movements if needed.</p></div></div>
+          </div>
+        </div>
+        <p class="center" style="margin-top:32px"><a class="more" href="faq.html">See all questions <svg><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </section>
 
-        <div class="book__card" data-reveal="up" style="--d:120ms">
-          <div class="book__grid">
-            <form id="apptForm" novalidate>
-              <!-- Honeypot: hidden from humans, filled by bots. Server drops any row with it set. -->
-              <div class="hp" aria-hidden="true">
-                <label for="a-website">Leave this field empty</label>
-                <input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-              </div>
-
-              <div class="two-col">
-                <div class="field">
-                  <label for="a-name">Your Name <span class="req">*</span></label>
-                  <input id="a-name" name="name" type="text" autocomplete="name" placeholder="Full name" required />
-                </div>
-                <div class="field">
-                  <label for="a-age">Age <span class="req">*</span></label>
-                  <input id="a-age" name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="e.g. 34"
-                    required />
-                </div>
-              </div>
-
-              <div class="two-col contact-cols">
-                <div class="field">
-                  <label for="a-phone">WhatsApp Number <span class="req">*</span></label>
-                  <div class="phone-row">
-                    <select id="a-dial" name="dial" class="phone-row__dial"
-                      aria-label="Country dialling code"></select>
-                    <input id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national"
-                      maxlength="18" placeholder="98765 43210" aria-describedby="a-phone-hint phoneEcho" required />
-                  </div>
-                  <span class="field__hint" id="a-phone-hint">Pick your country, then type the number without the country code.</span>
-                  <span class="field__echo" id="phoneEcho" aria-live="polite"></span>
-                </div>
-                <div class="field">
-                  <label for="a-email">Email <span class="opt">(optional)</span></label>
-                  <input id="a-email" name="email" type="email" autocomplete="email"
-                    placeholder="For your calendar invite" />
-                </div>
-              </div>
-
-              <fieldset class="field">
-                <legend>Gender <span class="req">*</span></legend>
-                <div class="seg" id="genderSeg" role="radiogroup" aria-label="Gender"></div>
-              </fieldset>
-
-              <div class="field">
-                <label for="a-concern">Primary Concern <span class="req">*</span></label>
-                <select id="a-concern" name="concern" required>
-                  <option value="" selected disabled>Select a concern</option>
-                  <option>Online Consultation &amp; Treatment</option>
-                  <option>Back Pain Treatment</option>
-                  <option>Neck Pain &amp; Posture</option>
-                  <option>Knee Pain &amp; Mobility Rehab</option>
-                  <option>ACL Injury / Reconstruction Rehabilitation</option>
-                  <option>Full-Body Mobility, Strength &amp; Conditioning</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="a-issue">What's troubling you? <span class="req">*</span></label>
-                <textarea id="a-issue" name="issue"
-                  placeholder="Briefly describe the issue — where it hurts, since when, and what makes it worse."
-                  required></textarea>
-              </div>
-
-
-              <div class="field field--consent">
-                <label class="consent">
-                  <input id="a-consent" name="consent" type="checkbox" required />
-                  <span>I agree that my details and description of symptoms will be used to arrange
-                    and deliver my consultation, as set out in the
-                    <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <span
-                      class="req">*</span></span>
-                </label>
-              </div>
-
-              <!-- Kept as the final form step: after choosing a slot, the action
-                 below validates the completed form and opens WhatsApp. -->
-              <fieldset class="field wheel-field" id="whenFs">
-                <legend>Preferred Date &amp; Time <span class="req">*</span></legend>
-                <p class="timezone-note" id="timezoneNote">Available times will be shown in your local timezone.</p>
-
-                <button type="button" class="when-toggle" id="whenToggle" aria-expanded="false"
-                  aria-controls="whenPanel">
-                  <span class="when-toggle__icon"><svg class="ic">
-                      <use href="#ic-cal" />
-                    </svg></span>
-                  <span class="when-toggle__text">
-                    <span class="when-toggle__label">Your local appointment</span>
-                    <span class="when-toggle__value" id="whenValue" aria-live="polite">—</span>
-                  </span>
-                  <span class="when-toggle__action">
-                    <span class="when-toggle__cta">Change</span>
-                    <span class="when-toggle__chev" aria-hidden="true"><svg class="ic">
-                        <use href="#ic-chev" />
-                      </svg></span>
-                  </span>
-                </button>
-
-                <div class="when-panel" id="whenPanel" hidden>
-                  <div class="wheel" id="wheel">
-                    <div class="wheel__band" aria-hidden="true"></div>
-                    <div class="wheel__col wheel__col--date" data-wheel="date" tabindex="0" role="listbox"
-                      aria-label="Date"></div>
-                    <div class="wheel__col" data-wheel="hour" tabindex="0" role="listbox" aria-label="Hour"></div>
-                    <div class="wheel__col" data-wheel="minute" tabindex="0" role="listbox" aria-label="Minute"></div>
-                    <div class="wheel__col" data-wheel="ampm" tabindex="0" role="listbox" aria-label="AM or PM"></div>
-                  </div>
-                  <p class="when-status" id="whenStatus" role="status" aria-live="polite"></p>
-                  <button type="button" class="when-done" id="whenDone">
-                    <svg class="ic" aria-hidden="true">
-                      <use href="#ic-wa" />
-                    </svg>
-                    Done &amp; Send on WhatsApp
-                  </button>
-                </div>
-              </fieldset>
-
-              <button class="btn btn--wa btn--lg btn--block" type="submit" id="apptSubmit">
-                <svg class="ic">
-                  <use href="#ic-wa" />
-                </svg> Send Details on WhatsApp
-              </button>
-              <p class="form-status" id="apptStatus" role="status" aria-live="polite"></p>
-              <p class="form-note">Opens WhatsApp with your local time and the matching clinic time pre-filled.</p>
-            </form>
-
-            <aside class="wa-preview" aria-label="Preview of your WhatsApp message">
-              <div class="wa-preview__head">
-                <span class="pfp">VS</span>
-                <span><b>Dr. Varun Soni (PT)</b><span>Online Physiotherapy</span></span>
-              </div>
-              <div class="wa-bubble" id="waPreview">Hi Dr. Varun, I'd like to book a consultation. 🗓</div>
-              <p class="wa-preview__note">Live preview — this is exactly what you'll send.</p>
-            </aside>
+    <!-- ============ CTA BAND ============ -->
+    <section class="sec cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta__box" data-rv>
+          <span class="eyebrow">Start today</span>
+          <h2 class="h2" id="cta-title">Your recovery starts with <em>one conversation.</em></h2>
+          <p class="lead">Book a video consultation with Dr. Varun Soni (PT), or ask a question on WhatsApp first.</p>
+          <div class="hero__cta">
+            <a class="btn btn--blue" href="book.html" data-cta="cta-band"><svg><use href="#i-cal"/></svg>Book Your Consultation</a>
+            <a class="btn btn--ghost" href="https://wa.me/919680049176?text=Hi%20Dr.%20Varun%2C%20I%20have%20a%20question%20about%20online%20physiotherapy." target="_blank" rel="noopener noreferrer" data-cta="cta-wa">Ask on WhatsApp</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <a class="brand" href="index.html" aria-label="PhysioBeats home">
-            <img class="brand__logo" src="assets/physiobeats-logo.png" alt="" width="50" height="44" />
-            <span class="brand__name">PhysioBeats</span>
-          </a>
-          <p class="footer__tagline">Your Partner in Pain Relief, Recovery &amp; Performance</p>
-          <p class="footer__creds">Dr. Varun Soni (PT) &nbsp;·&nbsp; BPT &nbsp;·&nbsp; COMT &nbsp;·&nbsp; CDCT &nbsp;·&nbsp; CDNT &nbsp;·&nbsp; CSTT &nbsp;·&nbsp; CIASTM</p>
+  <!-- ============ FOOTER ============ -->
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__grid">
+        <div>
+          <a class="brand" href="index.html"><img src="assets/physiobeats-logo.png" alt="" width="444" height="392" />PhysioBeats</a>
+          <p class="ftr__about">Your partner in pain relief, recovery &amp; performance. Online physiotherapy and telerehabilitation, worldwide.</p>
+          <p class="ftr__creds">Dr. Varun Soni (PT) · BPT · COMT · CDCT · CDNT · CSTT · CIASTM</p>
         </div>
         <nav aria-label="Care">
-          <h3>Care</h3>
-          <div class="footer__links">
+          <h4>Care</h4>
+          <div class="ftr__links">
             <a href="online-physiotherapy.html">Online Physiotherapy</a>
             <a href="online-physiotherapy-back-pain.html">Back Pain</a>
             <a href="online-physiotherapy-knee-pain.html">Knee Pain</a>
@@ -1272,65 +624,37 @@
           </div>
         </nav>
         <nav aria-label="Practice">
-          <h3>Practice</h3>
-          <div class="footer__links">
+          <h4>Practice</h4>
+          <div class="ftr__links">
             <a href="about.html">About</a>
             <a href="how-it-works.html">How It Works</a>
             <a href="results.html">Results</a>
             <a href="resources.html">Resources</a>
             <a href="faq.html">FAQ</a>
             <a href="contact.html">Contact</a>
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms</a>
           </div>
         </nav>
-        <div class="footer__contact">
-          <h3>Start Here</h3>
-          <a class="footer__wa" href="#book" data-cta="footer">
-            <svg class="ic">
-              <use href="#ic-cal" />
-            </svg> Book a Consultation
-          </a>
-          <p>Appointments are shown in your own timezone.<br />International enquiries are welcome.</p>
+        <div>
+          <h4>Start here</h4>
+          <div class="ftr__links">
+            <a href="book.html" data-cta="footer">Book a Consultation</a>
+            <a href="https://wa.me/919680049176?text=Hi%20Dr.%20Varun%2C%20I%20have%20a%20question%20about%20online%20physiotherapy." target="_blank" rel="noopener noreferrer">WhatsApp: +91 96800 49176</a>
+            <span style="color:var(--muted)">Appointments are shown in your own timezone. International enquiries welcome.</span>
+          </div>
         </div>
       </div>
-      <p class="footer__notice">PhysioBeats provides online physiotherapy consultations and telerehabilitation. It does not provide emergency care. If symptoms are severe, sudden or quickly worsening, contact your local emergency service.</p>
-      <div class="footer__bottom">
+      <p class="ftr__note">PhysioBeats provides online physiotherapy consultations and telerehabilitation. It does not provide emergency care. If symptoms are severe, sudden or quickly worsening, contact your local emergency service.</p>
+      <div class="ftr__bottom">
         <span>© <span id="year">2026</span> PhysioBeats · Dr. Varun Soni (PT)</span>
-        <span>Online physiotherapy &amp; telerehabilitation, worldwide &nbsp;·&nbsp; Stock photography via Unsplash</span>
+        <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
       </div>
     </div>
   </footer>
 
-  <!-- Contextual booking action: shown only while the booking section is in view. -->
-  <div class="book-float-submit" id="bookFloatSubmit" aria-hidden="true">
-    <button class="btn btn--wa btn--lg btn--block" type="submit" form="apptForm" id="apptFloatSubmit">
-      <svg class="ic">
-        <use href="#ic-wa" />
-      </svg> Send Details on WhatsApp
-    </button>
-  </div>
+  <a class="wa" href="https://wa.me/919680049176?text=Hi%20Dr.%20Varun%2C%20I%20have%20a%20question%20about%20online%20physiotherapy."
+    target="_blank" rel="noopener noreferrer" data-cta="fab-question" aria-label="Ask a question on WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
-  <!-- Floating WhatsApp — a question, not a booking. Opens with an opening
-       line already written so the conversation never starts blank. -->
-  <a class="wa-fab" href="https://wa.me/919680049176?text=Hi%20Dr.%20Varun%2C%20I%20have%20a%20question%20about%20online%20physiotherapy."
-    target="_blank" rel="noopener noreferrer" data-cta="fab-question" aria-label="Ask a question on WhatsApp">
-    <svg class="ic">
-      <use href="#ic-wa" />
-    </svg>
-    <span class="wa-fab__tooltip">Ask a question</span>
-  </a>
-
-  <!-- ==================== MOBILE STICKY BAR ==================== -->
-  <div class="mobile-bar" id="mobileBar">
-    <a class="btn btn--wa btn--block" href="#book" data-cta="mobile-bar">
-      <svg class="ic">
-        <use href="#ic-cal" />
-      </svg> Book Your Consultation
-    </a>
-  </div>
-
-  <script src="script.js?v=22" defer></script>
+  <script src="home.js?v=1" defer></script>
 </body>
 
 </html>
