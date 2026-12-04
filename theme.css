@@ -196,3 +196,7 @@ input, select, textarea { font-family: 'Poppins', sans-serif; }
 .js:not(.gs) [data-rv] { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
 .js:not(.gs) [data-rv].in { opacity: 1; transform: none; }
 
+
+@media (max-width: 680px) {
+  .hdr__bar { background: rgba(28, 28, 28, .96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

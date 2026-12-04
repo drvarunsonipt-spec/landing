@@ -63,7 +63,7 @@
 
     var mm = gsap.matchMedia();
     mm.add({ desk: '(min-width: 800px)', mob: '(max-width: 799px)' }, function (ctx) {
-      var end = ctx.conditions.desk ? 'top 30%' : 'top 70%';
+      var end = ctx.conditions.desk ? 'top 30%' : 'top 78%';
       rv.forEach(function (el) {
         if (el.closest('.inner-hero')) {
           // Already on screen at load: just ease it in

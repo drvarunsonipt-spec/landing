@@ -86,7 +86,7 @@
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
     gsap.to('.hero__in', {
-      yPercent: -18, opacity: 0.15, ease: 'none',
+      yPercent: window.innerWidth < 800 ? 0 : -18, opacity: 0.15, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
 
@@ -98,7 +98,7 @@
       rv.forEach(function (el) {
         gsap.fromTo(el, { y: 80, opacity: 0 }, {
           y: 0, opacity: 1, ease: 'power2.inOut',
-          scrollTrigger: { trigger: el, start: 'top 100%', end: desk ? 'top 30%' : 'top 70%', scrub: 1 }
+          scrollTrigger: { trigger: el, start: desk ? 'top 100%' : 'top 98%', end: desk ? 'top 30%' : 'top 78%', scrub: desk ? 1 : 0.5 }
         });
       });
 
@@ -125,11 +125,11 @@
 
     // Letter: each word brightens in turn as you read down
     if (words.length) {
-      gsap.fromTo(words, { color: '#404040' }, {
+      gsap.fromTo(words, { color: window.innerWidth < 800 ? '#5a5a5a' : '#404040' }, {
         color: function (i, w) { return w.classList.contains('hl') ? '#36b0ff' : '#ffffff'; },
         ease: 'none',
         stagger: { each: 0.3 },
-        scrollTrigger: { trigger: letter, start: 'top 80%', end: 'bottom 40%', scrub: true }
+        scrollTrigger: { trigger: letter, start: 'top 80%', end: window.innerWidth < 800 ? 'bottom 75%' : 'bottom 40%', scrub: true }
       });
     }
 

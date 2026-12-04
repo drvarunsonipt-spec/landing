@@ -320,3 +320,21 @@ html:not(.gs) .letter .w { color: inherit; }
   .creds__row span { font-size: 16px; }
   .stat { padding: 0 16px; }
 }
+
+/* ---------- Phones: tighter spacing, solid header ---------- */
+@media (max-width: 680px) {
+  /* Android Chrome can draw a blurred fixed bar in the wrong place while scrolling */
+  .hdr__bar { background: rgba(28, 28, 28, .96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .hbtn--ghost { backdrop-filter: none; }
+  .hero { min-height: 0; }
+  .hero__in { padding: 120px 0 56px; }
+  .sec { padding: 52px 0; }
+  .trust { gap: 18px; }
+  .trust-cta { margin-top: 28px; }
+  .creds { margin-top: 36px; padding: 20px 0 22px; }
+  .letter .h2 { margin-bottom: 28px; }
+  .stats, .slider { margin-top: 40px; }
+  .case { margin-top: 48px; gap: 28px; }
+
+  .letter .w { color: #5a5a5a; }
+}
