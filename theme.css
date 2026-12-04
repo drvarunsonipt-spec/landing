@@ -1,0 +1,200 @@
+/* PhysioBeats — dark theme for the content pages.
+   Loaded after styles.css and pages.css. Re-points the old design tokens to the
+   homepage's black-and-blue look, and styles the shared floating header and
+   footer (class names kept distinct from styles.css to avoid clashes). */
+
+/* ---------- Tokens: one dark look, whatever theme was saved ---------- */
+html[data-theme],
+html {
+  color-scheme: dark;
+  --bg: #000;
+  --g1: #000;
+  --g2: #000;
+  --g3: #000;
+  --heading: #fff;
+  --text: #d9d9d9;
+  --muted: #a3a3a3;
+  --glass-card: #111;
+  --glass-strong: #111;
+  --glass-border: #1f1f1f;
+  --glass-hi: transparent;
+  --glass-lo: transparent;
+  --card-solid: #111;
+  --glass-sheen: none;
+  --chip-bg: #161616;
+  --ic-bg: rgba(54, 176, 255, .12);
+  --num: #333;
+  --dot: #333;
+  --accent-text: #36b0ff;
+  --h-accent: #36b0ff;
+  --link: #36b0ff;
+  --teal: #36b0ff;
+  --teal-on-navy: #36b0ff;
+  --border-strong: #2c2c2c;
+  --input-bg: #0d0d0d;
+  --header-bg: transparent;
+  --header-border: transparent;
+  --band-bg: #090909;
+  --band-bg-deep: #090909;
+  --footer-bg: #000;
+  --on-navy: #fff;
+  --on-navy-muted: #a3a3a3;
+  --btn-primary-bg: #36b0ff;
+  --btn-primary-bg-hover: #1a8fdb;
+  --ghost-border: rgba(255, 255, 255, .16);
+  --ghost-ink: #fff;
+  --ghost-bg: transparent;
+  --img-filter: grayscale(1);
+  --grain-op: 0;
+  --blob-a: transparent;
+  --blob-b: transparent;
+  --blob-c: transparent;
+  --blob-d: transparent;
+  --wa-btn: #36b0ff;
+  --wa-btn-hover: #1a8fdb;
+  --tab-rail: #0d0d0d;
+  --chat-bg: #0b0b0b;
+  --seal-bg: #111;
+  --tip-bg: #1a1a1a;
+  --sb-track: #000;
+  --sb-thumb: #2a2a2a;
+  --header-h: 96px;
+  --f-head: 'Poppins', system-ui, sans-serif;
+  --f-body: 'Poppins', system-ui, sans-serif;
+  --f-display: 'Poppins', system-ui, sans-serif;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body,
+body.inner-page { background: #000 !important; color: #d9d9d9; font-family: 'Poppins', system-ui, sans-serif; }
+body::before,
+body::after { display: none !important; }
+
+/* ---------- Type ---------- */
+h1, h2, h3, h4 { letter-spacing: -.035em; text-wrap: balance; }
+.inner-title { font: 800 clamp(36px, 5.4vw, 68px)/1.2 'Sora', sans-serif; letter-spacing: -.03em; color: #fff; max-width: 18ch; }
+.inner-title em, .inner-title .accent { font-style: normal; color: #36b0ff; }
+.inner-lead { color: #c9c9c9; font-size: clamp(16px, 1.5vw, 19px); }
+.h2 { font: 500 clamp(28px, 2.7vw, 38px)/1.2 'Poppins', sans-serif; letter-spacing: -.045em; color: #fff; }
+.h2 .accent, .h2 em, .h2 b { font-style: normal; font-weight: 700; color: #36b0ff; }
+.lead { color: #c9c9c9; }
+.eyebrow { font: 600 12px/1.2 'Poppins', sans-serif !important; letter-spacing: .25em !important; text-transform: uppercase; color: #36b0ff !important; }
+.eyebrow::before { display: none !important; }
+.breadcrumbs { font-family: 'Poppins', sans-serif; color: #8a8a8a; }
+.breadcrumbs a { color: #36b0ff; }
+main a:not(.btn) { color: #36b0ff; }
+.content-card h2 { font-size: clamp(20px, 2vw, 24px) !important; }
+.content-card h3 { font-size: 19px !important; }
+.content-card h2, .content-card h3 { font-family: 'Poppins', sans-serif; font-weight: 600; letter-spacing: -.02em; color: #fff; }
+.content-card p, .content-card li { color: #a9a9a9; }
+
+/* ---------- Sections and cards ---------- */
+.inner-main { padding-top: 0; }
+.inner-hero {
+  padding: clamp(150px, 16vw, 200px) 0 clamp(64px, 8vw, 100px);
+  background: radial-gradient(60% 70% at 85% 0%, rgba(54, 176, 255, .16), transparent 70%), #000 !important;
+}
+.book-page-intro { padding-top: clamp(130px, 14vw, 170px) !important; background: radial-gradient(60% 70% at 85% 0%, rgba(54, 176, 255, .16), transparent 70%), #000 !important; }
+.section.book { padding-top: clamp(140px, 14vw, 170px) !important; background: radial-gradient(60% 50% at 85% 0%, rgba(54, 176, 255, .14), transparent 70%), #000 !important; border: 0 !important; }
+.book__card { background: #0b0b0b !important; border: 1px solid #1c1c1c; }
+.inner-visual { border: 1px solid #1f1f1f; border-radius: 21px; background: #111; box-shadow: none; }
+.inner-visual img { filter: grayscale(1); }
+.inner-visual__note { background: rgba(0, 0, 0, .78); border-color: rgba(255, 255, 255, .12); backdrop-filter: blur(10px); }
+.page-section--band { background: #090909 !important; border-color: transparent; }
+.content-card {
+  background: #111 !important;
+  border: 1px solid #1c1c1c !important;
+  border-radius: 16px;
+  box-shadow: none !important;
+  transition: border-color .4s, transform .4s cubic-bezier(.65, 0, .35, 1);
+}
+.content-card:hover { border-color: #36b0ff !important; transform: translateY(-4px); }
+.global-band { background: #1c1c1c; border-color: #1c1c1c; border-radius: 16px; }
+.global-band__item { background: #111; }
+.global-band__item b { font-family: 'Poppins', sans-serif; color: #fff; }
+
+/* ---------- Buttons ---------- */
+.btn { font: 500 15px/1.2 'Poppins', sans-serif !important; border-radius: 6px !important; box-shadow: none !important; letter-spacing: 0; }
+.btn--wa, .btn--primary { background: #36b0ff !important; color: #fff !important; border: 0 !important; }
+.btn--wa:hover, .btn--primary:hover { background: #1a8fdb !important; }
+.btn--ghost { background: transparent !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .16) !important; }
+.btn--ghost:hover { background: rgba(255, 255, 255, .08) !important; }
+
+/* ---------- Forms (booking, contact, review) ---------- */
+input, select, textarea { font-family: 'Poppins', sans-serif; }
+.field input, .field select, .field textarea, .phone-row select, .phone-row input {
+  background: #0d0d0d !important; border-color: #2a2a2a !important; color: #fff !important; border-radius: 8px;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: #36b0ff !important; box-shadow: 0 0 0 3px rgba(54, 176, 255, .2) !important; }
+.timezone-pill { background: #111; border-color: #1f1f1f; color: #fff; }
+
+/* Retired pieces from the old design */
+.site-header, .mobile-menu, .theme-btn, .wa-fab, .mobile-bar, .footer { display: none !important; }
+
+/* ---------- Floating header ---------- */
+.hdr { position: fixed; top: 14px; left: 0; right: 0; z-index: 60; font-family: 'Poppins', sans-serif; }
+.hdr__bar {
+  position: relative; width: min(100% - 40px, 1180px); margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 12px 14px 12px 22px; border-radius: 40px;
+  background: rgba(58, 58, 58, .73); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.hdr__brand { display: flex; align-items: center; gap: 10px; font: 600 18px/1.2 'Poppins', sans-serif; letter-spacing: -.02em; color: #fff; text-decoration: none; }
+.hdr__brand img { width: 34px; height: auto; }
+.hdr__nav { display: flex; gap: 24px; font-size: 13px; font-weight: 500; }
+.hdr__nav a { color: #fff; opacity: .9; text-decoration: none; transition: color .25s; }
+.hdr__nav a:hover, .hdr__nav a[aria-current="page"] { color: #36b0ff; opacity: 1; }
+.hdr__cta { display: inline-flex; align-items: center; padding: 12px 30px; border-radius: 30px; background: #36b0ff; color: #fff; font: 500 14px/1.2 'Poppins', sans-serif; text-decoration: none; white-space: nowrap; transition: background .3s; }
+.hdr__cta:hover { background: #1a8fdb; }
+.hdr__burger { display: none; background: none; border: 0; width: 40px; height: 40px; padding: 9px; cursor: pointer; }
+.hdr__burger span { display: block; height: 2px; background: #fff; margin: 5px 0; transition: transform .3s, opacity .3s; }
+.hdr.menu-open .hdr__burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hdr.menu-open .hdr__burger span:nth-child(2) { opacity: 0; }
+.hdr.menu-open .hdr__burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.hdr__m { display: none; }
+@media (max-width: 1000px) {
+  .hdr__nav, .hdr__bar > .hdr__cta { display: none; }
+  .hdr__burger { display: block; }
+  .hdr__m { display: flex; flex-direction: column; position: absolute; top: calc(100% + 10px); left: 0; right: 0; background: #141414; border-radius: 20px; padding: 14px 22px 22px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .35s, transform .35s, visibility .35s; }
+  .hdr__m a { color: #fff; text-decoration: none; font: 500 18px/1.2 'Poppins', sans-serif; padding: 14px 0; border-bottom: 1px solid #222; }
+  .hdr__m a[aria-current="page"] { color: #36b0ff; }
+  .hdr__m .hdr__cta { margin-top: 16px; justify-content: center; border: 0; border-radius: 6px; }
+  .hdr.menu-open .hdr__m { opacity: 1; visibility: visible; transform: none; }
+}
+
+/* ---------- Footer ---------- */
+.ftr { padding: 60px 0 30px; background: #000; border-top: 1px solid #141414; font-family: 'Poppins', sans-serif; color: #fff; }
+.ftr__wrap { width: min(100% - 40px, 1100px); margin-inline: auto; }
+.ftr__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 40px; }
+.ftr__brand { display: flex; align-items: center; gap: 10px; font: 600 18px/1.2 'Poppins', sans-serif; color: #fff; text-decoration: none; }
+.ftr__brand img { width: 34px; height: auto; }
+.ftr h4 { font: 500 11px/1.2 'Poppins', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8a8a8a; margin: 0 0 18px; }
+.ftr__links { display: grid; gap: 10px; font-size: 13px; }
+.ftr__links a { color: #fff; text-decoration: none; }
+.ftr__links a:hover { color: #36b0ff; }
+.ftr__links span { color: #8a8a8a; }
+.ftr__about { color: #8a8a8a; font-size: 13px; margin: 14px 0 0; max-width: 300px; }
+.ftr__note { color: #777; font-size: 12px; line-height: 1.7; border-top: 1px solid #1d1d1d; margin: 46px 0 0; padding-top: 24px; }
+.ftr__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: #888; font-size: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #1d1d1d; }
+.ftr__bottom nav { display: flex; gap: 14px; }
+.ftr__bottom a { color: #888; text-decoration: none; }
+.ftr__bottom a:hover { color: #36b0ff; }
+.ftr__bottom nav a:not(:last-child)::after { content: "|"; margin-left: 14px; color: #444; }
+@media (max-width: 1000px) { .ftr__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) { .ftr__grid { grid-template-columns: 1fr; } }
+
+/* WhatsApp button */
+.wa { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 10px 30px -8px rgba(37, 211, 102, .6); transition: transform .3s; }
+.wa:hover { transform: scale(1.08); }
+.wa svg { width: 28px; height: 28px; }
+/* The booking page has its own floating submit button there on phones */
+.has-float-submit .wa { bottom: 90px; }
+
+/* Fallback reveal when the animation library is unavailable */
+.js:not(.gs) [data-rv] { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
+.js:not(.gs) [data-rv].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-rv] { opacity: 1 !important; transform: none !important; }
+}
