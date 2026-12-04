@@ -84,29 +84,31 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hdr.menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .mnav { display: none; }
 
-/* ---------- Hero ---------- */
-.hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden; }
+/* ---------- Hero (Sora, bold, as in the earlier version) ---------- */
+.hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; }
 .hero__bg { position: absolute; inset: 0; }
-.hero__bg img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); opacity: .55; }
-.hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, .2) 50%, #000 100%); }
-.hero__in { position: relative; padding: 150px 0 120px; }
-.hero__dot { width: 66px; height: 66px; border-radius: 50%; background: var(--blue); margin: 0 auto 28px; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(54, 176, 255, .18); }
-.hero__dot img { width: 30px; height: auto; filter: brightness(0) invert(1); }
-.h1 { font-size: clamp(34px, 3.4vw, 50px); max-width: 760px; margin: 0 auto; }
-.hero__sub { color: var(--muted); font-size: 15px; max-width: 520px; margin: 18px auto 0; }
-
-/* Video card that grows as you scroll */
-.vcard-sec { margin-top: -90px; position: relative; z-index: 2; }
-.vcard { position: relative; width: min(100% - 40px, 900px); margin-inline: auto; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: #111; transform-origin: 50% 0; }
-.vcard img, .vcard video { width: 100%; height: 100%; object-fit: cover; }
-.vcard::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .25); pointer-events: none; }
+.hero__bg img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.5); will-change: transform; }
+.hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .25) 45%, #000 100%); }
+.hero__in { position: relative; padding: 140px 0 110px; }
+.hero__eyebrow { display: inline-block; font: 600 12px/1.2 'Sora', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #5aa6ff; margin-bottom: 16px; }
+.hero h1 { font: 800 clamp(38px, 6.4vw, 84px)/1.2 'Sora', sans-serif; letter-spacing: -.02em; max-width: 1000px; margin: 0 auto; }
+.hero h1 em { font-style: normal; color: #2f8cff; }
+.hero__sub { color: #c9d0dc; font-size: clamp(16px, 1.6vw, 20px); max-width: 640px; margin: 22px auto 0; }
+.hero__cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+.hbtn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 999px; border: 0; font: 600 15px/1.2 'Sora', sans-serif; white-space: nowrap; transition: transform .25s, background .25s; }
+.hbtn svg { width: 18px; height: 18px; }
+.hbtn--blue { background: #2f8cff; color: #fff; box-shadow: 0 10px 30px -10px rgba(47, 140, 255, .7); }
+.hbtn--blue:hover { background: #5aa6ff; transform: translateY(-2px); }
+.hbtn--ghost { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .09); color: #fff; backdrop-filter: blur(8px); }
+.hbtn--ghost:hover { background: rgba(255, 255, 255, .16); }
+.trust-sec { position: relative; }
 .play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 1; width: 78px; height: 78px; border-radius: 50%; border: 0; background: var(--blue); display: grid; place-items: center; }
 .play::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 2px solid rgba(54, 176, 255, .55); animation: ring 2s infinite; }
 @keyframes ring { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
 .play svg { width: 26px; height: 26px; margin-left: 4px; color: #fff; }
 
 /* Trust row */
-.trust { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; margin-top: 70px; }
+.trust { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; margin-top: 10px; }
 .score { border: 1px solid var(--line); border-radius: 10px; padding: 20px 30px; display: flex; align-items: center; gap: 22px; }
 .score b { font: 700 30px/1.2 var(--font); letter-spacing: -.03em; }
 .score > span { color: var(--muted); font-size: 13px; line-height: 1.4; }
@@ -309,8 +311,7 @@ html:not(.gs) .letter .w { color: inherit; }
   .tst-head { grid-template-columns: 1fr; }
   .quote { display: none; }
   .score { padding: 16px 20px; }
-  .vcard-sec { margin-top: -40px; }
-  .vcard { border-radius: 16px; }
+  .hero__cta .hbtn { width: 100%; justify-content: center; }
   .ftr__grid { grid-template-columns: 1fr; }
   .creds__row { justify-content: center; }
   .creds__row span { font-size: 16px; }

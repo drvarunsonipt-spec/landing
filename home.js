@@ -79,20 +79,18 @@
     });
 
     // Hero background drifts and the copy lifts away as you scroll
-    gsap.to('.hero__bg img', {
-      yPercent: 14, scale: 1.08, ease: 'none',
+    gsap.fromTo('.hero__bg img', { scale: 1.15 }, {
+      scale: 1, yPercent: 12, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    gsap.to('.hero__in', {
+      yPercent: -18, opacity: 0.15, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
 
     var mm = gsap.matchMedia();
     mm.add({ desk: '(min-width: 800px)', mob: '(max-width: 799px)' }, function (ctx) {
       var desk = ctx.conditions.desk;
-
-      // Video card grows from half size to full as the hero scrolls away
-      gsap.fromTo('#vcard', { y: desk ? -100 : 0, scale: desk ? 0.5 : 0.8 }, {
-        y: 0, scale: 1, ease: 'power2.inOut',
-        scrollTrigger: { trigger: '.hero', start: 'top 5%', end: desk ? 'top -65%' : 'top -15%', scrub: 1 }
-      });
 
       // Sections rise and fade in, tied to scroll position
       rv.forEach(function (el) {
