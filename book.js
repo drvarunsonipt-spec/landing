@@ -266,6 +266,20 @@
       paintMonth();
       paintTimes();
     }
+    var WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
+    // A time button shows its time; once chosen it becomes a green "Send" button
+    function paintTime(b, label, on) {
+      b.setAttribute('data-label', label);
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      if (on) {
+        b.innerHTML = '<span class="pk__t">' + label + '</span><span class="pk__go">' + WA_ICON + 'Send</span>';
+        b.setAttribute('aria-label', label + ' chosen. Tap again to send on WhatsApp');
+      } else {
+        b.textContent = label;
+        b.removeAttribute('aria-label');
+      }
+    }
     var PERIODS = ['Morning', 'Afternoon', 'Evening', 'Night'];
     function group(h) { return h >= 6 && h < 12 ? 'Morning' : h >= 12 && h < 17 ? 'Afternoon' : h >= 17 && h < 21 ? 'Evening' : 'Night'; }
     function paintTimes() {
@@ -317,13 +331,18 @@
         b.className = 'pk__time' + (key === pick.key ? ' is-on' : '');
         b.setAttribute('role', 'radio');
         b.setAttribute('aria-checked', key === pick.key ? 'true' : 'false');
-        b.textContent = timeLabel(s.localHour24, s.localMinute);
+        var label = timeLabel(s.localHour24, s.localMinute);
+        paintTime(b, label, key === pick.key);
         b.addEventListener('click', function () {
+          // Second tap on the chosen time sends the booking straight away
+          if (pick.key === key && b.classList.contains('is-on')) {
+            document.getElementById('apptSubmit').click();
+            return;
+          }
           pick.key = key;
           var res = window.PBSlots.choose(pick.day, s.localHour24, s.localMinute);
           Array.prototype.forEach.call(timesEl.querySelectorAll('.pk__time'), function (t) {
-            t.classList.toggle('is-on', t === b);
-            t.setAttribute('aria-checked', t === b ? 'true' : 'false');
+            paintTime(t, t.getAttribute('data-label'), t === b);
           });
           chosenEl.hidden = false;
           chosenEl.textContent = res.text + (res.clinic ? '  ·  ' + res.clinic + ' at the clinic' : '');

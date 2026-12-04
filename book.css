@@ -140,7 +140,13 @@
   font: 500 15px/1 'Poppins', sans-serif; transition: background .2s, color .2s;
 }
 .pk__time:hover { background: rgba(54, 176, 255, .12); }
-.pk__time.is-on { background: #36b0ff; border-color: #36b0ff; color: #000; }
+.pk__time { min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.pk__time.is-on { background: #25d366; border-color: #25d366; color: #04210f; animation: pkPop .25s ease-out; }
+.pk__time.is-on:hover { background: #2ee374; }
+.pk__t { font-size: 12px; font-weight: 500; line-height: 1.2; }
+.pk__go { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 15px; line-height: 1.2; }
+.pk__go svg { width: 15px; height: 15px; }
+@keyframes pkPop { 0% { transform: scale(.94); } 100% { transform: scale(1); } }
 .pk__msg { margin: 6px 0 0; color: #8b9096; font-size: 15px; }
 .pk__msg--small { font-size: 13px; margin-top: 14px; }
 .pk__chosen {
