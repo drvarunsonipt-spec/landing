@@ -48,7 +48,7 @@
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="home.css?v=7" />
+  <link rel="stylesheet" href="home.css?v=8" />
 
   <script type="application/ld+json">
   {
@@ -297,9 +297,12 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
       <div class="hero__bg" aria-hidden="true">
-        <img src="assets/img/hero-online-session.jpg" width="1000" height="1250" alt="" fetchpriority="high" />
+        <video id="heroReel" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-reel-poster.jpg">
+          <source src="assets/video/hero-reel-tall.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)" />
+          <source src="assets/video/hero-reel-wide.mp4" type="video/mp4" />
+        </video>
       </div>
-      <div class="wrap hero__grid"><div class="hero__in">
+      <div class="wrap hero__in">
         <span class="hero__eyebrow up">Online physiotherapy · Live video · Worldwide</span>
         <h1 class="up">Recover from pain with a physiotherapist <em>who stays with you.</em></h1>
         <p class="hero__sub up">Assessed, guided and followed up from home by Dr. Varun Soni (PT). Appointments are shown in your own timezone.</p>
@@ -307,16 +310,6 @@
           <a class="hbtn hbtn--blue" href="book.html" data-cta="hero"><svg><use href="#i-cal"/></svg>Book Your Consultation</a>
           <a class="hbtn hbtn--ghost" href="how-it-works.html"><svg><use href="#i-play"/></svg>See how it works</a>
         </div>
-      </div>
-      <div class="hero__reel up">
-        <video id="heroReel" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-reel-poster.jpg" aria-label="PhysioBeats in 35 seconds: recovery plans, live sessions and patient reviews">
-          <source src="assets/video/hero-reel.mp4" type="video/mp4" />
-        </video>
-        <button class="hero__sound" id="heroSound" type="button" aria-pressed="false" aria-label="Turn sound on">
-          <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-      </div>
       </div>
     </section>
 
@@ -678,7 +671,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="home.js?v=7" defer></script>
+  <script src="home.js?v=8" defer></script>
 </body>
 
 </html>
