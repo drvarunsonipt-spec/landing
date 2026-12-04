@@ -83,7 +83,7 @@
       scale: 1, yPercent: 12, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
-    gsap.to('.hero__in', {
+    gsap.to('.hero__grid', {
       yPercent: -18, opacity: 0.15, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
@@ -182,6 +182,25 @@
   }
 
   function refreshSoon(ms) { if (hasGsap) setTimeout(function () { ScrollTrigger.refresh(); }, ms || 560); }
+
+  // ---------- Hero reel: sound toggle, pause when off screen ----------
+  var reel = document.getElementById('heroReel');
+  var sound = document.getElementById('heroSound');
+  if (reel) {
+    if (reduce) { reel.removeAttribute('autoplay'); reel.pause(); reel.setAttribute('controls', ''); }
+    if (sound) sound.addEventListener('click', function () {
+      reel.muted = !reel.muted;
+      if (!reel.muted) reel.play();
+      sound.setAttribute('aria-pressed', reel.muted ? 'false' : 'true');
+      sound.setAttribute('aria-label', reel.muted ? 'Turn sound on' : 'Turn sound off');
+    });
+    if ('IntersectionObserver' in window && !reduce) {
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); }
+        else reel.pause();
+      }).observe(reel);
+    }
+  }
 
   // ---------- Stage accordion ----------
   $$('.acc-item').forEach(function (item) {

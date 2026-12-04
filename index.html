@@ -48,7 +48,7 @@
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="home.css?v=6" />
+  <link rel="stylesheet" href="home.css?v=7" />
 
   <script type="application/ld+json">
   {
@@ -299,7 +299,7 @@
       <div class="hero__bg" aria-hidden="true">
         <img src="assets/img/hero-online-session.jpg" width="1000" height="1250" alt="" fetchpriority="high" />
       </div>
-      <div class="wrap hero__in">
+      <div class="wrap hero__grid"><div class="hero__in">
         <span class="hero__eyebrow up">Online physiotherapy · Live video · Worldwide</span>
         <h1 class="up">Recover from pain with a physiotherapist <em>who stays with you.</em></h1>
         <p class="hero__sub up">Assessed, guided and followed up from home by Dr. Varun Soni (PT). Appointments are shown in your own timezone.</p>
@@ -307,6 +307,16 @@
           <a class="hbtn hbtn--blue" href="book.html" data-cta="hero"><svg><use href="#i-cal"/></svg>Book Your Consultation</a>
           <a class="hbtn hbtn--ghost" href="how-it-works.html"><svg><use href="#i-play"/></svg>See how it works</a>
         </div>
+      </div>
+      <div class="hero__reel up">
+        <video id="heroReel" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-reel-poster.jpg" aria-label="PhysioBeats in 35 seconds: recovery plans, live sessions and patient reviews">
+          <source src="assets/video/hero-reel.mp4" type="video/mp4" />
+        </video>
+        <button class="hero__sound" id="heroSound" type="button" aria-pressed="false" aria-label="Turn sound on">
+          <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
       </div>
     </section>
 
@@ -466,7 +476,7 @@
             <div class="who-card__txt"><h3>Back Pain</h3><div class="who-card__more"><div><p>Lower-back and spinal pain eased with targeted mobility, strengthening and posture work.</p><span>Learn More <svg><use href="#i-arrow"/></svg></span></div></div></div>
           </a>
           <a class="who-card" href="services.html" data-rv>
-            <span class="ph" aria-hidden="true"><svg><use href="#i-neck"/></svg></span><span class="todo-note">Photo needed</span>
+            <img class="keep-colour" src="assets/img/neck-back-pain.jpg" width="600" height="800" alt="" loading="lazy" />
             <div class="who-card__txt"><h3>Neck Pain &amp; Posture</h3><div class="who-card__more"><div><p>Stiffness, tension headaches and “tech neck” addressed with posture retraining.</p><span>Learn More <svg><use href="#i-arrow"/></svg></span></div></div></div>
           </a>
           <a class="who-card" href="online-physiotherapy-knee-pain.html" data-rv>
@@ -502,21 +512,17 @@
 
         <div class="stats" data-rv>
           <div class="stat"><svg><use href="#i-users"/></svg><h6 data-count="1600" data-suffix="+">1600+</h6><p>Patients treated</p></div>
-          <!-- TODO(stats): fill these with real, verifiable numbers or delete them -->
-          <div class="stat todo"><svg><use href="#i-award"/></svg><h6>—</h6><p>Years of practice</p><span class="todo-note">Need number</span></div>
-          <div class="stat todo"><svg><use href="#i-star"/></svg><h6>—</h6><p>Google rating</p><span class="todo-note">Need rating</span></div>
-          <div class="stat todo"><svg><use href="#i-globe"/></svg><h6>—</h6><p>Countries served</p><span class="todo-note">Need number</span></div>
+          <div class="stat"><svg><use href="#i-play"/></svg><h6>Live 1:1 video</h6><p>Assessed and guided in real time</p></div>
+          <div class="stat"><svg><use href="#i-cal"/></svg><h6>Your timezone</h6><p>Appointments shown in local time</p></div>
+          <div class="stat"><svg><use href="#i-award"/></svg><h6>Certified care</h6><p>BPT · COMT · CDNT · CSTT</p></div>
         </div>
-
-        <!-- TODO(testimonials): replace each placeholder with
-             <video controls preload="none" poster="assets/img/t1.jpg"><source src="assets/video/t1.mp4" type="video/mp4"></video> -->
         <div class="slider" data-rv>
           <button class="arrow arrow--l" data-slide="-1" aria-label="Previous video"><svg><use href="#i-left"/></svg></button>
           <div class="track" id="track">
-            <div class="vid"><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>Patient testimonial video 1</p><span class="todo-note">Video needed</span></div></div>
-            <div class="vid"><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>Patient testimonial video 2</p><span class="todo-note">Video needed</span></div></div>
-            <div class="vid"><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>Patient testimonial video 3</p><span class="todo-note">Video needed</span></div></div>
-            <div class="vid"><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>Patient testimonial video 4</p><span class="todo-note">Video needed</span></div></div>
+            <div class="vid vid--real"><video controls preload="none" playsinline poster="assets/img/testimonial-1.jpg" style="object-position:50% 0" aria-label="Patient testimonial video"><source src="assets/video/testimonial-1.mp4" type="video/mp4" /></video></div>
+            <div class="vid vid--real"><video controls preload="none" playsinline poster="assets/img/testimonial-2.jpg" aria-label="Patient testimonial video"><source src="assets/video/testimonial-2.mp4" type="video/mp4" /></video></div>
+            <div class="vid"><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>More patient stories</p><span class="todo-note">Video needed</span></div></div>
+            <div class="vid"><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>More patient stories</p><span class="todo-note">Video needed</span></div></div>
           </div>
           <button class="arrow arrow--r" data-slide="1" aria-label="Next video"><svg><use href="#i-right"/></svg></button>
         </div>
@@ -672,7 +678,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="home.js?v=6" defer></script>
+  <script src="home.js?v=7" defer></script>
 </body>
 
 </html>
