@@ -217,11 +217,24 @@
     $$('[data-count]').forEach(function (el) {
       var end = Number(el.getAttribute('data-count')), suf = el.getAttribute('data-suffix') || '';
       var o = { v: 0 };
+      // Lock the box at the final number's width so nothing beside it moves
+      // while counting. Re-measure once the web font has loaded.
+      el.style.display = 'inline-block';
+      function lock() {
+        var cur = el.textContent;
+        el.style.minWidth = '';
+        el.textContent = end + suf;
+        el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + 'px';
+        el.textContent = cur;
+      }
+      lock();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(lock);
       el.textContent = '0' + suf;
       gsap.to(o, {
         v: end, duration: 2.2, ease: 'power2.out',
         scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-        onUpdate: function () { el.textContent = Math.round(o.v) + suf; }
+        onUpdate: function () { el.textContent = Math.round(o.v) + suf; },
+        onComplete: function () { el.textContent = end + suf; }
       });
     });
   }

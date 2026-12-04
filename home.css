@@ -107,6 +107,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes ring { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
 .play svg { width: 26px; height: 26px; margin-left: 4px; color: #fff; }
 
+/* Count-up numbers: equal-width digits so the number itself does not jitter */
+[data-count] { font-variant-numeric: tabular-nums; }
+
 /* Trust row */
 .trust { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; margin-top: 10px; }
 .score { border: 1px solid var(--line); border-radius: 10px; padding: 20px 30px; display: flex; align-items: center; gap: 22px; }
