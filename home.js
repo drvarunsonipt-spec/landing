@@ -217,6 +217,15 @@
 
   // ---------- Testimonial slider ----------
   var track = document.getElementById('track');
+  // Arrows only when there is more to scroll to
+  function arrowsNeeded() {
+    if (!track) return;
+    var more = track.scrollWidth > track.clientWidth + 4;
+    $$('[data-slide]').forEach(function (b) { b.hidden = !more; });
+  }
+  arrowsNeeded();
+  window.addEventListener('resize', arrowsNeeded);
+  window.addEventListener('load', arrowsNeeded);
   $$('[data-slide]').forEach(function (b) {
     b.addEventListener('click', function () {
       var card = track.firstElementChild;

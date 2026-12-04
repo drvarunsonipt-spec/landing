@@ -48,7 +48,7 @@
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="home.css?v=8" />
+  <link rel="stylesheet" href="home.css?v=9" />
 
   <script type="application/ld+json">
   {
@@ -297,9 +297,8 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
       <div class="hero__bg" aria-hidden="true">
-        <video id="heroReel" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-reel-poster.jpg">
-          <source src="assets/video/hero-reel-tall.mp4?v=2" type="video/mp4" media="(max-aspect-ratio: 3/4)" />
-          <source src="assets/video/hero-reel-wide.mp4?v=2" type="video/mp4" />
+        <video id="heroReel" autoplay muted loop playsinline preload="auto" poster="assets/img/session-bg.jpg">
+          <source src="assets/video/session-bg.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="wrap hero__in">
@@ -323,10 +322,6 @@
           </div>
           <div class="trust__right">
             <p>Join the patients who chose to recover from home. Book a consultation and start with a proper assessment.</p>
-            <div class="faces" aria-hidden="true">
-              <!-- TODO(photos): swap initials for patient photos (with consent) -->
-              <span>AK</span><span>RS</span><span>PM</span><span>NJ</span><span>SV</span><span>+</span>
-            </div>
           </div>
         </div>
         <div class="trust-cta" data-rv><a class="btn" href="book.html" data-cta="trust" data-hover-scramble>Book Your Consultation</a></div>
@@ -476,14 +471,6 @@
             <img src="assets/img/knee-assessment-online.jpg" alt="" loading="lazy" />
             <div class="who-card__txt"><h3>Knee Pain</h3><div class="who-card__more"><div><p>Rebuild pain-free movement after injury, arthritis or overuse.</p><span>Learn More <svg><use href="#i-arrow"/></svg></span></div></div></div>
           </a>
-          <a class="who-card" href="acl-rehabilitation-online.html" data-rv>
-            <span class="ph" aria-hidden="true"><svg><use href="#i-acl"/></svg></span><span class="todo-note">Photo needed</span>
-            <div class="who-card__txt"><h3>ACL Rehabilitation</h3><div class="who-card__more"><div><p>Structured rehab after ACL injury or reconstruction to restore strength and stability.</p><span>Learn More <svg><use href="#i-arrow"/></svg></span></div></div></div>
-          </a>
-          <a class="who-card" href="services.html" data-rv>
-            <span class="ph" aria-hidden="true"><svg><use href="#i-spine"/></svg></span><span class="todo-note">Photo needed</span>
-            <div class="who-card__txt"><h3>Mobility &amp; Strength</h3><div class="who-card__more"><div><p>A progressive mobility, strength and conditioning plan to move better and stay resilient.</p><span>Learn More <svg><use href="#i-arrow"/></svg></span></div></div></div>
-          </a>
           <a class="who-card" href="online-physiotherapy.html" data-rv>
             <img src="assets/img/hero-online-session.jpg" width="1000" height="1250" alt="" loading="lazy" />
             <div class="who-card__txt"><h3>Not Sure What's Wrong?</h3><div class="who-card__more"><div><p>Start with an online consultation. We assess, explain and plan your next step.</p><span>Learn More <svg><use href="#i-arrow"/></svg></span></div></div></div>
@@ -512,10 +499,9 @@
         <div class="slider" data-rv>
           <button class="arrow arrow--l" data-slide="-1" aria-label="Previous video"><svg><use href="#i-left"/></svg></button>
           <div class="track" id="track">
+            <div class="vid vid--real"><video controls preload="none" playsinline poster="assets/img/patient-reel.jpg" aria-label="PhysioBeats patient stories reel"><source src="assets/video/patient-reel.mp4" type="video/mp4" /></video></div>
             <div class="vid vid--real"><video controls preload="none" playsinline poster="assets/img/testimonial-1.jpg" style="object-position:50% 0" aria-label="Patient testimonial video"><source src="assets/video/testimonial-1.mp4" type="video/mp4" /></video></div>
             <div class="vid vid--real"><video controls preload="none" playsinline poster="assets/img/testimonial-2.jpg" aria-label="Patient testimonial video"><source src="assets/video/testimonial-2.mp4" type="video/mp4" /></video></div>
-            <div class="vid"><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>More patient stories</p><span class="todo-note">Video needed</span></div></div>
-            <div class="vid"><div><span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span><p>More patient stories</p><span class="todo-note">Video needed</span></div></div>
           </div>
           <button class="arrow arrow--r" data-slide="1" aria-label="Next video"><svg><use href="#i-right"/></svg></button>
         </div>
@@ -671,7 +657,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="home.js?v=8" defer></script>
+  <script src="home.js?v=9" defer></script>
 </body>
 
 </html>
