@@ -146,7 +146,7 @@ html:not(.gs) .letter .w { color: inherit; }
 .letter .w.hl { font-weight: 600; }
 
 /* ---------- Stages: white section ---------- */
-.stages-sec { background: #fff; color: #111; }
+.stages-sec { background: #fff; color: #111; overflow-x: clip; } /* the sliding "05" must not make the page wider than a phone */
 .stages-sec .h2 { color: #111; }
 .stages-sec .lead { color: #6b6b6b; }
 .big-num { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 40px 0 70px; user-select: none; }

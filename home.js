@@ -105,13 +105,14 @@
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
     });
 
+    var RISE = 80;   // how far sections rise as they fade in (px)
     var mm = gsap.matchMedia();
     mm.add({ desk: '(min-width: 800px)', mob: '(max-width: 799px)' }, function (ctx) {
       var desk = ctx.conditions.desk;
 
       // Sections rise and fade in, tied to scroll position
       rv.forEach(function (el) {
-        gsap.fromTo(el, { y: 80, opacity: 0 }, {
+        gsap.fromTo(el, { y: RISE, opacity: 0 }, {
           y: 0, opacity: 1, ease: 'power2.inOut',
           scrollTrigger: { trigger: el, start: desk ? 'top 100%' : 'top 98%', end: desk ? 'top 30%' : 'top 78%', scrub: desk ? 1 : 0.5 }
         });
@@ -138,23 +139,56 @@
       });
     });
 
-    // Letter: each word brightens in turn as you read down
+    // Where an element sits on the page, ignoring any movement
+    function pageTop(el) { var y = 0; for (var n = el; n; n = n.offsetParent) y += n.offsetTop; return y; }
+    var hasMeta = !!(letterMeta && metaWords.length);
+    var riseEase = gsap.parseEase('power2.inOut');
+    // Where a point of the "From the desk of…" lines shows on screen at scroll position s,
+    // including how far they are still risen-in at that moment
+    function metaOnScreen(s, below) {
+      var y = pageTop(letterMeta) + below - s;
+      var rise = ScrollTrigger.getAll().filter(function (t) {
+        return t.trigger === letterMeta && t.animation && t.animation.targets()[0] === letterMeta;
+      })[0];
+      if (rise && rise.end > rise.start) {
+        var p = Math.min(1, Math.max(0, (s - rise.start) / (rise.end - rise.start)));
+        y += RISE * (1 - riseEase(p));
+      }
+      return y;
+    }
+    // Scroll position at which that point of the lines is seen at a given share of the screen height
+    function whenSeenAt(below, share) {
+      var lo = 0, hi = pageTop(letterMeta) + below + window.innerHeight;
+      for (var i = 0; i < 40; i++) {
+        var mid = (lo + hi) / 2;
+        if (metaOnScreen(mid, below) > window.innerHeight * share) lo = mid; else hi = mid;
+      }
+      return hi;
+    }
+    // Start when the top of the lines is seen at line A (80% down the screen); finish when their bottom reaches 66%
+    function metaStart() { return whenSeenAt(0, 0.80); }
+    function metaEnd() { return whenSeenAt(letterMeta.offsetHeight, 0.66); }
+
+    // Letter: each word brightens in turn as you read down, after the "From the desk of…" lines are done
     if (words.length) {
       gsap.fromTo(words, { color: window.innerWidth < 800 ? '#5a5a5a' : '#404040' }, {
         color: function (i, w) { return w.classList.contains('hl') ? '#36b0ff' : '#ffffff'; },
         ease: 'none',
         stagger: { each: 0.3 },
-        scrollTrigger: { trigger: letter, start: 'top 80%', end: window.innerWidth < 800 ? 'bottom 75%' : 'bottom 40%', scrub: true }
+        scrollTrigger: {
+          trigger: letter,
+          start: function () { var own = pageTop(letter) - window.innerHeight * 0.80; return hasMeta ? Math.max(own, metaEnd()) : own; },
+          end: window.innerWidth < 800 ? 'bottom 75%' : 'bottom 40%', scrub: true, refreshPriority: -1
+        }
       });
     }
 
-    // "From the desk of…" lines brighten the same way, a little ahead of the letter
-    if (metaWords.length) {
+    if (hasMeta) {
       gsap.fromTo(metaWords, { color: window.innerWidth < 800 ? '#5a5a5a' : '#404040' }, {
         color: '#ffffff',
         ease: 'none',
         stagger: { each: 0.3 },
-        scrollTrigger: { trigger: letterMeta, start: 'top 92%', end: 'bottom 78%', scrub: true }
+        scrollTrigger: { trigger: letterMeta, start: metaStart, end: metaEnd, scrub: true, refreshPriority: -1 }
       });
     }
 
