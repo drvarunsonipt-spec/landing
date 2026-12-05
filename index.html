@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Mark JS available so animations only hide content when they can un-hide it. -->
   <script>document.documentElement.classList.add('js');</script>
-  <title>Online Physiotherapy & Telerehab Consultation | PhysioBeats</title>
+  <title>Online Physiotherapy for Back and Neck Pain | PhysioBeats</title>
   <meta name="description"
-    content="Online physiotherapy and telerehabilitation with Dr. Varun Soni (PT). Assessment, guided exercise and follow-up for back and neck pain, from home." />
+    content="1-on-1 video consultation for back and neck pain with Dr. Varun Soni (PT). Drug-free relief from home. Book your virtual physio consultation." />
   <meta name="application-name" content="PhysioBeats" />
   <meta name="apple-mobile-web-app-title" content="PhysioBeats" />
   <meta name="theme-color" content="#000000" />
@@ -21,9 +21,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://physiobeats.co.in/" />
   <meta property="og:site_name" content="PhysioBeats" />
-  <meta property="og:title" content="Online Physiotherapy &amp; Telerehabilitation | PhysioBeats" />
+  <meta property="og:title" content="Online Physiotherapy for Back and Neck Pain | PhysioBeats" />
   <meta property="og:description"
-    content="Assessed, guided and followed up from home — in your own timezone. Book a consultation with Dr. Varun Soni (PT)." />
+    content="1-on-1 video consultation for back and neck pain with Dr. Varun Soni (PT). Drug-free relief from home. Book your virtual physio consultation." />
   <meta property="og:image" content="https://physiobeats.co.in/assets/og-image-v3.jpg" />
   <meta property="og:image:secure_url" content="https://physiobeats.co.in/assets/og-image-v3.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -31,9 +31,9 @@
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="PhysioBeats — Online Physiotherapy. Expert care, anywhere, anytime." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Online Physiotherapy &amp; Telerehabilitation | PhysioBeats" />
+  <meta name="twitter:title" content="Online Physiotherapy for Back and Neck Pain | PhysioBeats" />
   <meta name="twitter:description"
-    content="Assessed, guided and followed up from home — in your own timezone. Book a consultation with Dr. Varun Soni (PT)." />
+    content="1-on-1 video consultation for back and neck pain with Dr. Varun Soni (PT). Drug-free relief from home. Book your virtual physio consultation." />
   <meta name="twitter:image" content="https://physiobeats.co.in/assets/og-image-v3.jpg" />
   <meta name="twitter:image:alt" content="PhysioBeats — Online Physiotherapy. Expert care, anywhere, anytime." />
 
@@ -48,32 +48,89 @@
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="home.css?v=15" />
+  <link rel="stylesheet" href="home.css?v=16" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
+    "@type": [
+      "MedicalWebPage",
+      "FAQPage"
+    ],
+    "@id": "https://physiobeats.co.in/#page",
+    "url": "https://physiobeats.co.in/",
+    "name": "Online Physiotherapy for Back and Neck Pain | PhysioBeats",
+    "description": "1-on-1 video consultation for back and neck pain with Dr. Varun Soni (PT). Drug-free relief from home. Book your virtual physio consultation.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://physiobeats.co.in/#website"
+    },
+    "publisher": {
+      "@id": "https://physiobeats.co.in/#practice"
+    },
+    "specialty": "https://schema.org/Physiotherapy",
+    "about": [
+      {
+        "@type": "MedicalCondition",
+        "name": "Low back pain"
+      },
+      {
+        "@type": "MedicalCondition",
+        "name": "Neck pain"
+      }
+    ],
+    "audience": {
+      "@type": "Patient"
+    },
+    "reviewedBy": {
+      "@type": "Person",
+      "@id": "https://physiobeats.co.in/about.html#varun-soni",
+      "name": "Dr. Varun Soni (PT)",
+      "honorificSuffix": "BPT, MPT (Sports)",
+      "jobTitle": "Physiotherapist",
+      "url": "https://physiobeats.co.in/about.html"
+    },
+    "lastReviewed": "2026-12-06",
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Is online physiotherapy effective?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes, for many pain, posture, mobility, and rehabilitation needs, online physiotherapy can provide a thorough assessment, guided exercises, and follow-up support." }
+        "name": "Can a physiotherapist assess back or neck pain accurately online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, for most back and neck pain. Over video, a physiotherapist can take your history, analyse your posture, measure range of motion and guide movement and nerve tests. Research reviews show online assessment agrees well with in-person assessment for many checks, such as range of motion. If you need hands-on tests or a scan, we'll tell you."
+        }
       },
       {
         "@type": "Question",
-        "name": "How do I book a consultation?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Open the booking page, fill in your details and pick a date and time. Submitting the form opens WhatsApp with your request pre-filled so you can confirm in one tap." }
+        "name": "How much does an online physiotherapy session cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fees depend on what you book: a single online consultation or a recovery programme. The exact fee is shared with you on WhatsApp before you book, so you know the cost before you confirm anything. You're also welcome to ask about fees on WhatsApp before choosing a time."
+        }
       },
       {
         "@type": "Question",
-        "name": "Can I book from another country?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. PhysioBeats welcomes international enquiries, and appointment times are displayed in the patient's local timezone." }
+        "name": "What do I need for an online physio consultation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A phone or laptop with a camera, a stable internet connection and enough floor space to lie down and move safely. Wear comfortable, close-fitting clothes so your back or neck movement is easy to see, and keep any MRI or X-ray reports handy. You don't need any gym equipment."
+        }
       },
       {
         "@type": "Question",
-        "name": "What should I prepare before the session?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Keep a phone or laptop ready, wear comfortable clothing, and be prepared to show the area of concern and perform a few simple movements if needed." }
+        "name": "How long does recovery from back or neck pain take with online physiotherapy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the cause and how long you've had the pain. Many people with recent back or neck pain feel clearly better within a few weeks, while long-standing pain often needs 6–12 weeks of consistent exercise. You'll get a realistic timeline after your assessment, reviewed at every follow-up. No one can guarantee a result. Progress depends on your condition, your consistency and whether online care suits your problem."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is online physiotherapy as effective as in-clinic physiotherapy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For many people with back and neck pain, yes. Studies comparing live video physiotherapy with in-person care for muscle and joint problems found similar improvements in pain and function. Online care has no hands-on treatment, so it centres on assessment, exercise and education, which guidelines treat as the core of back and neck pain care. If your problem needs hands-on care or a scan, we'll tell you and point you to the right in-person help."
+        }
       }
     ]
   }
@@ -116,7 +173,6 @@
           "Hindi"
         ],
         "isAcceptingNewPatients": true,
-        "currenciesAccepted": "INR",
         "founder": {
           "@id": "https://physiobeats.co.in/about.html#varun-soni"
         },
@@ -126,22 +182,28 @@
         "knowsAbout": [
           "Online physiotherapy",
           "Telerehabilitation",
-          "Back pain",
-          "Neck pain and posture",
-          "Musculoskeletal physiotherapy"
+          "Lower back pain",
+          "Sciatica",
+          "Slip disc",
+          "Neck pain",
+          "Cervical spondylosis",
+          "Tech neck"
         ],
         "availableService": [
           {
             "@type": "MedicalTherapy",
-            "name": "Online Physiotherapy Consultation"
+            "name": "Online Physiotherapy Consultation",
+            "url": "https://physiobeats.co.in/how-it-works.html"
           },
           {
             "@type": "MedicalTherapy",
-            "name": "Back Pain Treatment"
+            "name": "Back Pain Treatment",
+            "url": "https://physiobeats.co.in/online-physiotherapy-back-pain.html"
           },
           {
             "@type": "MedicalTherapy",
-            "name": "Neck Pain & Posture Correction"
+            "name": "Neck Pain & Posture Correction",
+            "url": "https://physiobeats.co.in/online-physiotherapy-neck-pain.html"
           },
           {
             "@type": "MedicalTherapy",
@@ -168,7 +230,9 @@
         "name": "Dr. Varun Soni (PT)",
         "givenName": "Varun",
         "familyName": "Soni",
+        "honorificSuffix": "BPT, MPT (Sports)",
         "jobTitle": "Physiotherapist",
+        "description": "Spine-focused physiotherapist treating back and neck pain over live 1-on-1 video.",
         "url": "https://physiobeats.co.in/about.html",
         "worksFor": {
           "@id": "https://physiobeats.co.in/#practice"
@@ -178,10 +242,14 @@
           "Hindi"
         ],
         "knowsAbout": [
-          "Musculoskeletal physiotherapy",
-          "Back pain rehabilitation",
-          "Neck pain and posture",
-          "Telerehabilitation"
+          "Lower back pain",
+          "Sciatica",
+          "Slip disc",
+          "Neck pain",
+          "Cervical spondylosis",
+          "Telerehabilitation",
+          "Exercise prescription",
+          "Manual therapy"
         ],
         "hasCredential": [
           {
@@ -191,28 +259,22 @@
           },
           {
             "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "certificate",
-            "name": "COMT (Certified Orthopaedic Manual Therapist)"
+            "credentialCategory": "degree",
+            "name": "MPT (Master of Physiotherapy – Sports)"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "registration",
+            "name": "NCAHP enrollment no. 99-5587-4763-7055",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "National Commission for Allied and Healthcare Professions"
+            }
           },
           {
             "@type": "EducationalOccupationalCredential",
             "credentialCategory": "certificate",
-            "name": "CDCT (Certified Dry Cupping Therapist)"
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "certificate",
-            "name": "CDNT (Certified Dry Needling Therapist)"
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "certificate",
-            "name": "CSTT (Certified Soft Tissue Therapist)"
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "certificate",
-            "name": "CIASTM (Certified Instrument Assisted Soft Tissue Mobilization)"
+            "name": "COMT (Certified Orthopaedic Manual Therapy)"
           }
         ]
       },
@@ -256,10 +318,10 @@
         <img src="assets/physiobeats-logo.png" alt="" width="444" height="392" />PhysioBeats
       </a>
       <nav class="nav" aria-label="Main">
+        <a href="#conditions">Conditions</a>
+        <a href="how-it-works.html">How it works</a>
         <a href="#approach">Approach</a>
-        <a href="#conditions">Who is it for?</a>
         <a href="#results">Results</a>
-        <a href="#programmes">Programmes</a>
         <a href="about.html">About</a>
         <a href="#faq">FAQ</a>
         <a href="contact.html">Contact</a>
@@ -267,10 +329,10 @@
       <a class="btn" href="book.html" data-cta="header" data-hover-scramble>Book Now</a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
       <nav class="mnav" id="mnav" aria-label="Mobile">
+        <a href="#conditions">Conditions</a>
+        <a href="how-it-works.html">How it works</a>
         <a href="#approach">Approach</a>
-        <a href="#conditions">Who is it for?</a>
         <a href="#results">Results</a>
-        <a href="#programmes">Programmes</a>
         <a href="about.html">About</a>
         <a href="#faq">FAQ</a>
         <a href="contact.html">Contact</a>
@@ -290,13 +352,15 @@
         </video>
       </div>
       <div class="wrap hero__in">
-        <span class="hero__eyebrow up">Online physiotherapy · Live video · Worldwide</span>
-        <h1 class="up">Recover from pain with a physiotherapist <em>who stays with you.</em></h1>
-        <p class="hero__sub up">Assessed, guided and followed up from home by Dr. Varun Soni (PT). Appointments are shown in your own timezone.</p>
+        <span class="hero__eyebrow up">Online physiotherapy · Back &amp; neck pain · Live 1-on-1 video</span>
+        <h1 class="up">Online physiotherapy for <em>back and neck pain</em></h1>
+        <p class="hero__sub up">PhysioBeats offers online physiotherapy for back and neck pain, and nothing else. Dr. Varun Soni (PT), a spine-focused physiotherapist, assesses, treats and follows you up over live 1-on-1 video.</p>
+        <p class="hero__sub hero__sub--tz up">Appointments are shown in your own timezone, whether you're in India, the UK, the US or anywhere else.</p>
         <div class="hero__cta up">
-          <a class="hbtn hbtn--blue" href="book.html" data-cta="hero"><svg><use href="#i-cal"/></svg>Book Your Consultation</a>
-          <a class="hbtn hbtn--ghost" href="how-it-works.html"><svg><use href="#i-play"/></svg>See how it works</a>
+          <a class="hbtn hbtn--blue" href="book.html" data-cta="hero"><svg><use href="#i-cal"/></svg>Book a video consultation</a>
+          <a class="hbtn hbtn--ghost" href="#assessment"><svg><use href="#i-play"/></svg>See how online assessment works</a>
         </div>
+        <p class="hero__byline up">Medically reviewed by <a href="about.html">Dr. Varun Soni (PT)</a>, BPT, MPT (Sports), NCAHP enrollment no. 99-5587-4763-7055 · Last reviewed: <time datetime="2026-12-06">6 December 2026</time></p>
       </div>
     </section>
 
@@ -315,14 +379,14 @@
         <div class="trust-cta" data-rv><a class="btn" href="book.html" data-cta="trust" data-hover-scramble>Book Your Consultation</a></div>
 
         <div class="creds" data-rv aria-label="Qualifications">
-          <small>QUALIFIED &amp; CERTIFIED IN</small>
+          <small>QUALIFIED &amp; TRAINED IN</small>
           <div class="creds__row">
             <span title="Bachelor of Physiotherapy">BPT</span>
-            <span title="Certified Orthopaedic Manual Therapist">COMT</span>
-            <span title="Certified Dry Cupping Therapist">CDCT</span>
-            <span title="Certified Dry Needling Therapist">CDNT</span>
-            <span title="Certified Soft Tissue Therapist">CSTT</span>
-            <span title="Certified Instrument Assisted Soft Tissue Mobilization">CIASTM</span>
+            <span title="Master of Physiotherapy – Sports">MPT (Sports)</span>
+            <span title="Certified Orthopaedic Manual Therapy">COMT</span>
+            <span title="Maitland manual therapy">Maitland</span>
+            <span title="Mobilisation with Movement">MWM</span>
+            <span title="Muscle Energy Techniques">MET</span>
           </div>
         </div>
       </div>
@@ -337,16 +401,16 @@
           <p>This page takes 2 minutes to read and 1 minute to book.</p>
         </div>
         <div class="letter__body" id="letter">
-          <p>If you're reading this, something probably hurts.</p>
-          <p>Maybe it's your lower back after long hours at a desk. Your neck after a day on the phone.</p>
+          <p>If you're reading this, your back or neck probably hurts.</p>
+          <p>Maybe it's your lower back after long hours at a desk. A stiff neck after a day on your phone. Or pain that travels down your leg or into your arm.</p>
           <p>You've likely tried a bit of everything. Rest. A painkiller. A stretch from a random video. Advice from a friend.</p>
           <p>It helps for a day or two. Then the pain comes back.</p>
-          <p data-hl>Most pain needs a proper assessment and a plan built for you, followed up week after week.</p>
-          <p>That's what we do: online, from your home, in your own timezone. With PhysioBeats you get:</p>
+          <p data-hl>Most back and neck pain needs a proper assessment and a plan built for you, followed up week after week.</p>
+          <p>That's what we do, from your home:</p>
           <ul>
-            <li>A full assessment over live video</li>
-            <li>A personalised exercise plan you can follow at home</li>
-            <li>Regular follow-ups that adjust the plan as you improve</li>
+            <li>A full virtual physiotherapy consultation over live video</li>
+            <li>A customised home exercise programme (HEP), with no gym needed</li>
+            <li>Follow-ups that adjust your plan as you improve</li>
             <li>Direct contact with your physiotherapist on WhatsApp</li>
           </ul>
           <p data-hl>It all starts with one consultation.</p>
@@ -355,11 +419,60 @@
       </div>
     </section>
 
+    <!-- ============ CONDITIONS ============ -->
+    <section class="sec" id="conditions" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="center" data-rv>
+          <h2 class="h2" id="who-title" data-scramble>Back and neck conditions <b>we treat online</b></h2>
+          <p class="lead">We treat back and neck pain only, so every assessment, exercise and follow-up is built around the spine.</p>
+          <p class="lead">Most back and neck pain gets better without surgery. Our focus is non-surgical pain relief and spine rehabilitation. New to online care? Read <a href="how-it-works.html" style="color:var(--blue)">how online physiotherapy works</a>.</p>
+        </div>
+        <div class="who">
+          <a class="who-card" href="online-physiotherapy-back-pain.html" data-rv>
+            <img src="assets/img/mobility-band-home.jpg" width="1000" height="1250" alt="" loading="lazy" />
+            <div class="who-card__txt"><h3>Lower back pain and sciatica</h3><div class="who-card__more"><div><p>Desk-related back pain, a slipped disc (often at L4-L5 or L5-S1), sciatica that travels down the leg, and stiffness that keeps coming back.</p><span>Online physiotherapy for back pain <svg><use href="#i-arrow"/></svg></span></div></div></div>
+          </a>
+          <a class="who-card" href="online-physiotherapy-neck-pain.html" data-rv>
+            <img class="keep-colour" src="assets/img/neck-back-pain.jpg" width="600" height="800" alt="" loading="lazy" />
+            <div class="who-card__txt"><h3>Neck pain and cervical spondylosis</h3><div class="who-card__more"><div><p>Stiff, sore necks, cervical spondylosis, a pinched nerve sending pain or tingling into the arm, tech neck, and headaches that start in the neck.</p><span>Online physiotherapy for neck pain <svg><use href="#i-arrow"/></svg></span></div></div></div>
+          </a>
+          <a class="who-card" href="book.html" data-cta="who-unsure" data-rv>
+            <img src="assets/img/hero-online-session.jpg" width="1000" height="1250" alt="" loading="lazy" />
+            <div class="who-card__txt"><h3>Not sure what's wrong?</h3><div class="who-card__more"><div><p>Start with a consultation. We'll assess, explain and plan your next step, and tell you honestly if online care isn't right for you.</p><span>Book a consultation <svg><use href="#i-arrow"/></svg></span></div></div></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEO ASSESSMENT ============ -->
+    <section class="sec bg-grey" id="assessment" aria-labelledby="assess-title">
+      <div class="wrap">
+        <div class="center" data-rv>
+          <span class="eyebrow">Your first session</span>
+          <h2 class="h2" id="assess-title" data-scramble>How a physiotherapist diagnoses back and neck pain <b>over video</b></h2>
+          <p class="lead">A physiotherapist diagnoses back and neck pain over video by combining your story with what you show on camera: posture analysis, range of motion (ROM) assessment, virtual movement screening and guided nerve checks. Together they show what's driving your pain, without touch or gym equipment.</p>
+        </div>
+        <ol class="steps">
+          <li class="step" data-rv><span class="step__n" aria-hidden="true">01</span><h3>Safety check and your story</h3><p>We start by screening for warning signs that need a hospital, not a video call.</p><p>Then we go through where it hurts, when it started, what eases or worsens it, and how you sleep, sit and work. Much of a spine assessment comes from this conversation.</p></li>
+          <li class="step" data-rv><span class="step__n" aria-hidden="true">02</span><h3>Posture analysis on camera</h3><p>You'll sit, stand and show your usual desk or phone position while we watch from the front, side and back.</p><p>Prop your phone on a shelf, or ask someone at home to hold it.</p></li>
+          <li class="step" data-rv><span class="step__n" aria-hidden="true">03</span><h3>Range of motion (ROM) assessment</h3><p>We guide you through bending, arching, turning and tilting your back or neck. We compare both sides and note exactly where the pain starts.</p><p>That gives every follow-up a clear starting point to measure progress against.</p></li>
+          <li class="step" data-rv><span class="step__n" aria-hidden="true">04</span><h3>Virtual movement screening</h3><p>Everyday tasks show how your spine copes with load: standing up from a chair, bending to pick something up, reaching overhead, looking over your shoulder.</p><p>This shows which movements to protect for now, and which to train.</p></li>
+          <li class="step" data-rv><span class="step__n" aria-hidden="true">05</span><h3>Nerve and strength checks</h3><p>If pain travels into your leg or arm, guided self-tests help show whether a nerve is involved, as in sciatica or a pinched nerve in the neck. These include heel and toe walking and gentle nerve-tension movements.</p><p>We may also guide you, or someone at home, to press on specific spots and tell us what you feel.</p></li>
+          <li class="step" data-rv><span class="step__n" aria-hidden="true">06</span><h3>A clear explanation and your plan</h3><p>You'll learn what's driving your pain and get a customised home exercise programme (HEP). We'll also check your ergonomic workstation setup on camera: chair, screen and laptop height.</p><p>If anything needs a scan, a doctor or hands-on care, we'll say so and tell you where to go.</p></li>
+        </ol>
+        <div class="side-notes">
+          <div class="side-note" data-rv><h3>No gym? No problem.</h3><p>Your exercises use your bodyweight and things you already have: a chair, a wall, a towel, a pillow. If a resistance band would help later, we'll tell you.</p></div>
+          <div class="side-note" data-rv><h3>What online care can't do</h3><p>There's no hands-on treatment over video, such as spinal manipulation or massage.</p><p>For most back and neck pain, clinical guidelines make exercise and self-management the core of care, with hands-on treatment as an extra rather than a replacement. That core is where online care is strongest.</p></div>
+        </div>
+        <p class="center more-link" data-rv>The full walkthrough: <a href="how-it-works.html">how online physiotherapy works, step by step</a>.</p>
+      </div>
+    </section>
+
     <!-- ============ RECOVERY STAGES (white) ============ -->
     <section class="sec stages-sec" id="approach" aria-labelledby="stages-title">
       <div class="wrap">
         <div class="center" data-rv>
-          <h2 class="h2" id="stages-title" data-scramble>How can we help you?</h2>
+          <h2 class="h2" id="stages-title" data-scramble>Your spine rehabilitation, <b>stage by stage</b></h2>
           <p class="lead">Every recovery moves through five stages. We start where you are, not where a template says you should be.</p>
         </div>
         <div class="big-num" aria-hidden="true" id="bigNum"><span>01</span><svg><use href="#i-long"/></svg><span>05</span></div>
@@ -439,26 +552,58 @@
       </div>
     </section>
 
-    <!-- ============ WHO IS IT FOR ============ -->
-    <section class="sec" id="conditions" aria-labelledby="who-title">
-      <div class="wrap">
-        <div class="center" data-rv>
-          <h2 class="h2" id="who-title" data-scramble>Who is it for?</h2>
-          <p class="lead">Focused, evidence-based care for the conditions we treat most, each guided end to end online. New to this? Read <a href="online-physiotherapy.html" style="color:var(--blue)">how online physiotherapy works</a>.</p>
+    <!-- ============ WHY PHYSIOBEATS ============ -->
+    <section class="sec" id="why" aria-labelledby="why-title">
+      <div class="wrap why">
+        <div data-rv>
+          <span class="eyebrow">Why PhysioBeats</span>
+          <h2 class="h2" id="why-title" data-scramble>Why book your online physio consultation <b>with PhysioBeats</b></h2>
+          <p class="lead">Searching for an "online physiotherapist near me"? With telehealth physiotherapy, distance stops mattering: you join from home, wherever home is.</p>
+          <p class="lead">In the US, the same care is called online physical therapy for back and neck pain.</p>
         </div>
-        <div class="who">
-          <a class="who-card" href="online-physiotherapy-back-pain.html" data-rv>
-            <img src="assets/img/mobility-band-home.jpg" width="1000" height="1250" alt="" loading="lazy" />
-            <div class="who-card__txt"><h3>Back Pain</h3><div class="who-card__more"><div><p>Lower-back and spinal pain eased with targeted mobility, strengthening and posture work.</p><span>Learn More <svg><use href="#i-arrow"/></svg></span></div></div></div>
-          </a>
-          <a class="who-card" href="services.html" data-rv>
-            <img class="keep-colour" src="assets/img/neck-back-pain.jpg" width="600" height="800" alt="" loading="lazy" />
-            <div class="who-card__txt"><h3>Neck Pain &amp; Posture</h3><div class="who-card__more"><div><p>Stiffness, tension headaches and “tech neck” addressed with posture retraining.</p><span>Learn More <svg><use href="#i-arrow"/></svg></span></div></div></div>
-          </a>
-          <a class="who-card" href="online-physiotherapy.html" data-rv>
-            <img src="assets/img/hero-online-session.jpg" width="1000" height="1250" alt="" loading="lazy" />
-            <div class="who-card__txt"><h3>Not Sure What's Wrong?</h3><div class="who-card__more"><div><p>Start with an online consultation. We assess, explain and plan your next step.</p><span>Learn More <svg><use href="#i-arrow"/></svg></span></div></div></div>
-          </a>
+        <ul class="why__list" data-rv>
+          <li><b>Back and neck only.</b> Every session is about the spine, because that's all we treat.</li>
+          <li><b>1-on-1 video physiotherapy</b> with Dr. Varun Soni (PT), from first assessment to last follow-up.</li>
+          <li><b>Your timezone.</b> Appointments show in your local time, wherever you are.</li>
+          <li><b>Help between sessions.</b> Direct contact on WhatsApp, so you're not left guessing.</li>
+          <li><b>Plans that change as you do.</b> Follow-ups review your progress and adjust your programme.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ YOUR PHYSIOTHERAPIST ============ -->
+    <section class="sec bg-grey" id="physio" aria-labelledby="physio-title">
+      <div class="wrap physio">
+        <div data-rv>
+          <span class="eyebrow">Your physiotherapist</span>
+          <h2 class="h2" id="physio-title" data-scramble>Meet your physiotherapist: <b>Dr. Varun Soni (PT)</b></h2>
+          <p class="lead">Dr. Varun Soni (PT) is the lead physiotherapist at PhysioBeats, with a clinical focus on lower back pain and neck pain: remote assessment, guided recovery and exercise prescription.</p>
+          <p class="lead">Trained in Maitland, Mobilisation with Movement (MWM) and Muscle Energy Techniques (MET). Online, parts of these are taught as self-mobilisations you can do at home.</p>
+          <p class="lead">Bring your MRI or X-ray reports. They're read alongside how you move, not instead of it.</p>
+          <a class="btn btn--line physio__link" href="about.html">Read Dr. Varun's full profile</a>
+        </div>
+        <div class="physio__lists" data-rv>
+          <div class="physio__box">
+            <h3>Qualifications</h3>
+            <ul>
+              <li>Bachelor of Physiotherapy (BPT)</li>
+              <li>Master of Physiotherapy (MPT – Sports)</li>
+              <li>NCAHP enrollment no. 99-5587-4763-7055</li>
+            </ul>
+          </div>
+          <div class="physio__box">
+            <h3>Spine training</h3>
+            <ul>
+              <li>Manual Therapy for Low Back Pain – Dr. P.P. Mohanty (AIIMS)</li>
+              <li>Manual Therapy for Neck Pain &amp; Cervicogenic Headache – Dr. Priti George</li>
+              <li>Strategies for Examination and Rehabilitation of the Spine – Dr. Himanshu Mathur</li>
+              <li>COMT (Certified Orthopaedic Manual Therapy) – Prof. Dr. Deepak Kumar Capri</li>
+              <li>Spinal Manipulation Techniques – PHYSIOCON</li>
+              <li>Radiological Interpretation for Physiotherapists – Dr. Dhruv Taneja</li>
+              <li>Exercise Prescription internship – S. Azharuddin (Chennai)</li>
+              <li>Basic Life Support (BLS)</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -468,7 +613,7 @@
       <div class="wrap">
         <div class="tst-head" data-rv>
           <div>
-            <h2 class="h2" id="res-title" data-scramble>Patient Testimonials</h2>
+            <h2 class="h2" id="res-title" data-scramble>Real patients, <b>real progress</b></h2>
             <p class="lead">Real people, real recoveries. Hear from patients who were assessed and guided online.</p>
           </div>
           <svg class="quote" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 88V52C8 26 20 10 46 2l4 10C34 18 28 30 28 44h20v44zM70 88V52c0-26 12-42 38-50l4 10c-16 6-22 18-22 32h20v44z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
@@ -478,7 +623,7 @@
           <div class="stat"><svg><use href="#i-users"/></svg><h6 data-count="1600" data-suffix="+">1600+</h6><p>Patients treated</p></div>
           <div class="stat"><svg><use href="#i-play"/></svg><h6>Live 1:1 video</h6><p>Assessed and guided in real time</p></div>
           <div class="stat"><svg><use href="#i-cal"/></svg><h6>Your timezone</h6><p>Appointments shown in local time</p></div>
-          <div class="stat"><svg><use href="#i-award"/></svg><h6>Certified care</h6><p>BPT · COMT · CDNT · CSTT</p></div>
+          <div class="stat"><svg><use href="#i-award"/></svg><h6>Qualified care</h6><p>BPT · MPT (Sports)</p></div>
         </div>
         <div class="slider" data-rv>
           <button class="arrow arrow--l" data-slide="-1" aria-label="Previous video"><svg><use href="#i-left"/></svg></button>
@@ -504,23 +649,58 @@
       </div>
     </section>
 
+    <!-- ============ RED FLAGS ============ -->
+    <section class="sec" id="red-flags" aria-labelledby="flags-title">
+      <div class="wrap">
+        <div class="center" data-rv>
+          <span class="eyebrow">Safety first</span>
+          <h2 class="h2" id="flags-title" data-scramble>Red flags: when back or neck pain needs <b>a hospital, not a video call</b></h2>
+          <p class="lead">Online physiotherapy is not an emergency service. We check for these warning signs at the start of every assessment.</p>
+        </div>
+        <div class="flags">
+          <div class="flag flag--urgent" data-rv>
+            <h3>Call 112 (India), 999 (UK) or 911 (US), or go to the nearest emergency department, if your pain comes with:</h3>
+            <ul>
+              <li>Numbness around your genitals, buttocks or inner thighs</li>
+              <li>New trouble passing urine, leaking urine, or loss of bowel control</li>
+              <li>Weakness or numbness in both legs, or leg weakness that's getting worse</li>
+              <li>A sudden, severe headache with a stiff neck, fever, vomiting or confusion</li>
+              <li>Dizziness, double vision, slurred speech, trouble swallowing, a drooping face or sudden weakness on one side</li>
+              <li>Chest pain, or pain spreading to your arm or jaw, with breathlessness or sweating</li>
+              <li>Pain after a serious fall, accident or injury</li>
+            </ul>
+          </div>
+          <div class="flag" data-rv>
+            <h3>See a doctor the same day (in the UK, NHS 111 can advise) if you have:</h3>
+            <ul>
+              <li>Fever or chills with your pain, or you feel generally unwell</li>
+              <li>A history of cancer, or weight loss you can't explain</li>
+              <li>Severe pain that no position eases, including at night</li>
+              <li>Clumsy hands, unsteady walking, or pins and needles in both hands</li>
+              <li>Back pain after even a minor fall, if you have osteoporosis or take long-term steroids</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PROGRAMMES ============ -->
     <section class="sec bg-grey" id="programmes" aria-labelledby="prog-title">
       <div class="wrap">
         <div class="center" data-rv>
-          <h2 class="h2" id="prog-title" data-scramble>Ready to start?</h2>
-          <p class="lead">Every path starts with an assessment. Choose how you want to begin, and <b style="color:var(--blue);font-weight:500">fees are shared on WhatsApp</b> before you book.</p>
+          <h2 class="h2" id="prog-title" data-scramble>Start online physiotherapy for <b>back and neck pain</b></h2>
+          <p class="lead">Every path starts with an assessment. <b style="color:var(--blue);font-weight:500">Fees are shared on WhatsApp</b> before you book.</p>
         </div>
         <div class="progs">
           <article class="prog" data-rv>
             <h3>Online Consultation</h3>
-            <p>Not sure what's wrong? A one-to-one video assessment to understand your problem and get started.</p>
+            <p>Not sure what's wrong? A 1-on-1 video assessment to understand your back or neck pain and get you started.</p>
             <ul><li>Live video assessment</li><li>Clear explanation of your condition</li><li>Starter exercise plan</li></ul>
             <a class="btn btn--block" href="book.html" data-cta="prog-consult" data-hover-scramble>Book Consultation</a>
           </article>
           <article class="prog" data-rv>
             <h3>Recovery Programme</h3>
-            <p>Ongoing pain or injury? Guided treatment over several weeks, adjusted as you improve.</p>
+            <p>Ongoing back or neck pain? Guided treatment over several weeks, adjusted as you improve.</p>
             <ul><li>Full assessment and personalised plan</li><li>Regular live follow-up sessions</li><li>WhatsApp support between sessions</li></ul>
             <a class="btn btn--block" href="book.html" data-cta="prog-recovery" data-hover-scramble>Start Your Programme</a>
           </article>
@@ -533,30 +713,31 @@
       <div class="wrap">
         <div class="center" data-rv>
           <span class="eyebrow">Have a question?</span>
-          <h2 class="h2" id="faq-title" data-scramble>Frequently asked questions</h2>
+          <h2 class="h2" id="faq-title" data-scramble>Online physiotherapy for back and neck pain: <b>FAQs</b></h2>
         </div>
         <div class="faq" data-rv>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false" aria-controls="fa1">Is online physiotherapy effective?<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-            <div class="faq-a" id="fa1"><div><p>Yes, for many pain, posture, mobility and rehabilitation needs, online physiotherapy can provide a thorough assessment, guided exercises and follow-up support.</p></div></div>
+            <button class="faq-q" aria-expanded="false" aria-controls="fa1">Can a physiotherapist assess back or neck pain accurately online?<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <div class="faq-a" id="fa1"><div><p>Yes, for most back and neck pain. Over video, a physiotherapist can take your history, analyse your posture, measure range of motion and guide movement and nerve tests. Research reviews show online assessment agrees well with in-person assessment for many checks, such as range of motion. If you need hands-on tests or a scan, we'll tell you.</p></div></div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false" aria-controls="fa2">How do I book a consultation?<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-            <div class="faq-a" id="fa2"><div><p>Open the <a href="book.html" style="color:var(--blue)">booking page</a>, fill in your details and pick a date and time. Submitting the form opens WhatsApp with your request pre-filled, so you can confirm in one tap.</p></div></div>
+            <button class="faq-q" aria-expanded="false" aria-controls="fa2">How much does an online physiotherapy session cost?<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <div class="faq-a" id="fa2"><div><p>Fees depend on what you book: a single online consultation or a recovery programme. The exact fee is shared with you on WhatsApp before you book, so you know the cost before you confirm anything. You're also welcome to ask about fees on WhatsApp before choosing a time.</p></div></div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false" aria-controls="fa3">Can I book from another country?<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-            <div class="faq-a" id="fa3"><div><p>Yes. PhysioBeats welcomes international enquiries, and available appointments are shown in your local timezone.</p></div></div>
+            <button class="faq-q" aria-expanded="false" aria-controls="fa3">What do I need for an online physio consultation?<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <div class="faq-a" id="fa3"><div><p>A phone or laptop with a camera, a stable internet connection and enough floor space to lie down and move safely. Wear comfortable, close-fitting clothes so your back or neck movement is easy to see, and keep any MRI or X-ray reports handy. You don't need any gym equipment.</p></div></div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false" aria-controls="fa4">What should I prepare before the session?<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-            <div class="faq-a" id="fa4"><div><p>Keep a phone or laptop ready, wear comfortable clothing, and be prepared to show the area of concern and perform a few simple movements if needed.</p></div></div>
+            <button class="faq-q" aria-expanded="false" aria-controls="fa4">How long does recovery from back or neck pain take with online physiotherapy?<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <div class="faq-a" id="fa4"><div><p>It depends on the cause and how long you've had the pain. Many people with recent back or neck pain feel clearly better within a few weeks, while long-standing pain often needs 6–12 weeks of consistent exercise. You'll get a realistic timeline after your assessment, reviewed at every follow-up.</p><p>No one can guarantee a result. Progress depends on your condition, your consistency and whether online care suits your problem.</p></div></div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false" aria-controls="fa5">Where can I read more?<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-            <div class="faq-a" id="fa5"><div><p>See the full <a href="faq.html" style="color:var(--blue)">FAQ page</a>, or ask us directly on WhatsApp.</p></div></div>
+            <button class="faq-q" aria-expanded="false" aria-controls="fa5">Is online physiotherapy as effective as in-clinic physiotherapy?<svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <div class="faq-a" id="fa5"><div><p>For many people with back and neck pain, yes. Studies comparing live video physiotherapy with in-person care for muscle and joint problems found similar improvements in pain and function. Online care has no hands-on treatment, so it centres on assessment, exercise and education, which guidelines treat as the core of back and neck pain care.</p><p>If your problem needs hands-on care or a scan, we'll tell you and point you to the right in-person help.</p></div></div>
           </div>
         </div>
+        <p class="faq-more" data-rv>More questions? See the <a href="faq.html">full FAQ page</a>, or ask on WhatsApp.</p>
       </div>
     </section>
 
@@ -567,7 +748,7 @@
         <div data-rv>
           <span class="eyebrow">Start today</span>
           <h2 class="h2" id="cta-title">Your recovery starts with<br /><b>one conversation.</b></h2>
-          <p class="lead">Book a video consultation with Dr. Varun Soni (PT), or ask a question on WhatsApp first.</p>
+          <p class="lead">Book a virtual physiotherapy consultation with Dr. Varun Soni (PT), or ask a question on WhatsApp first.</p>
           <a class="btn" href="book.html" data-cta="cta-band" data-hover-scramble>Book Your Consultation</a>
         </div>
         <div class="glass" data-rv>
@@ -580,6 +761,19 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ NOTES ============ -->
+    <section class="notes-sec" aria-label="Medical disclaimer and sources">
+      <div class="wrap notes">
+        <p class="notes__disc">This page is general information, not a diagnosis. If you have any of the red-flag signs above, get urgent medical help.</p>
+        <h2 class="notes__title">Sources</h2>
+        <ol class="notes__list">
+          <li>Cottrell MA, et al. Real-time telerehabilitation for the treatment of musculoskeletal conditions is effective and comparable to standard practice: a systematic review and meta-analysis. <em>Clinical Rehabilitation</em>, 2017.</li>
+          <li>Mani S, et al. Validity and reliability of Internet-based physiotherapy assessment for musculoskeletal disorders: a systematic review. <em>Journal of Telemedicine and Telecare</em>, 2017.</li>
+          <li>NICE guideline NG59. Low back pain and sciatica in over 16s: assessment and management. 2016, updated 2020.</li>
+        </ol>
+      </div>
+    </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
@@ -588,14 +782,15 @@
       <div class="ftr__grid">
         <div>
           <a class="brand" href="index.html"><img src="assets/physiobeats-logo.png" alt="" width="444" height="392" />PhysioBeats</a>
-          <p class="ftr__about">Your partner in pain relief, recovery &amp; performance. Dr. Varun Soni (PT) · BPT · COMT · CDCT · CDNT · CSTT · CIASTM</p>
+          <p class="ftr__about">Online physiotherapy for back and neck pain, over live 1-on-1 video. Dr. Varun Soni (PT) · BPT · MPT (Sports)</p>
         </div>
         <nav aria-label="Care">
           <h4>Care</h4>
           <div class="ftr__links">
-            <a href="online-physiotherapy.html">Online Physiotherapy</a>
-            <a href="online-physiotherapy-back-pain.html">Back Pain</a>
+            <a href="online-physiotherapy-back-pain.html">Back Pain &amp; Sciatica</a>
+            <a href="online-physiotherapy-neck-pain.html">Neck Pain</a>
             <a href="services.html">All Services</a>
+            <a href="resources.html">Guides</a>
           </div>
         </nav>
         <nav aria-label="Practice">
@@ -604,7 +799,6 @@
             <a href="about.html">About</a>
             <a href="how-it-works.html">How It Works</a>
             <a href="results.html">Results</a>
-            <a href="resources.html">Resources</a>
             <a href="faq.html">FAQ</a>
             <a href="contact.html">Contact</a>
           </div>

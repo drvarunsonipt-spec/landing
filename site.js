@@ -56,7 +56,7 @@
     }
 
     // Page title block: items rise in one after another on load
-    var heroItems = $$('.inner-hero .breadcrumbs, .inner-hero .eyebrow, .inner-hero .inner-title, .inner-hero .inner-lead, .inner-hero .inner-actions, .inner-hero .timezone-pill, .book-page-intro > .container > *');
+    var heroItems = $$('.inner-hero .breadcrumbs, .inner-hero .eyebrow, .inner-hero .inner-title, .inner-hero .inner-lead, .inner-hero .inner-actions, .inner-hero .byline, .inner-hero .quick-answer, .inner-hero .timezone-pill, .book-page-intro > .container > *');
     if (heroItems.length) {
       gsap.fromTo(heroItems, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power2.inOut', stagger: 0.15, delay: 0.05 });
     }

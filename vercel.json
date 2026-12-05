@@ -3,6 +3,8 @@
     { "source": "/online-physiotherapy-knee-pain.html", "destination": "/", "permanent": true },
     { "source": "/online-physiotherapy-knee-pain", "destination": "/", "permanent": true },
     { "source": "/acl-rehabilitation-online.html", "destination": "/", "permanent": true },
-    { "source": "/acl-rehabilitation-online", "destination": "/", "permanent": true }
+    { "source": "/acl-rehabilitation-online", "destination": "/", "permanent": true },
+    { "source": "/online-physiotherapy.html", "destination": "/how-it-works.html", "permanent": true },
+    { "source": "/online-physiotherapy", "destination": "/how-it-works.html", "permanent": true }
   ]
 }
