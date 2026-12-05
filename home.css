@@ -135,7 +135,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .letter { max-width: 720px; margin-inline: auto; }
 .letter .h2 { margin-bottom: 44px; }
 .letter__meta { border-top: 1px solid var(--line); }
-.letter__meta p { border-bottom: 1px solid var(--line); padding: 22px 0; font-weight: 500; font-size: 15px; color: #cfcfcf; }
+.letter__meta p { border-bottom: 1px solid var(--line); padding: 22px 0; font-size: clamp(16px, 1.4vw, 19px); font-weight: 600; line-height: 1.6; letter-spacing: -.01em; color: #fff; }
 .letter__body { margin-top: 44px; }
 .letter__body p, .letter__body li { font-size: clamp(16px, 1.4vw, 19px); font-weight: 500; line-height: 1.6; margin-bottom: 22px; letter-spacing: -.01em; }
 .letter__body ul { list-style: none; padding: 0; margin: 0 0 22px; }
