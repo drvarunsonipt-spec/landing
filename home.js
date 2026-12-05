@@ -53,7 +53,22 @@
 
   // ---------- Letter: split into words ----------
   var letter = document.getElementById('letter');
-  var words = [];
+  var words = [], metaWords = [];
+  var letterMeta = document.querySelector('.letter__meta');
+  if (letterMeta) {
+    $$('p', letterMeta).forEach(function (el) {
+      var parts = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      parts.forEach(function (w, i) {
+        var s = document.createElement('span');
+        s.className = 'w';
+        s.textContent = w;
+        el.appendChild(s);
+        if (i < parts.length - 1) el.appendChild(document.createTextNode(' '));
+        metaWords.push(s);
+      });
+    });
+  }
   if (letter) {
     $$('p, li', letter).forEach(function (el) {
       var hl = el.hasAttribute('data-hl');
@@ -130,6 +145,16 @@
         ease: 'none',
         stagger: { each: 0.3 },
         scrollTrigger: { trigger: letter, start: 'top 80%', end: window.innerWidth < 800 ? 'bottom 75%' : 'bottom 40%', scrub: true }
+      });
+    }
+
+    // "From the desk of…" lines brighten the same way, a little ahead of the letter
+    if (metaWords.length) {
+      gsap.fromTo(metaWords, { color: window.innerWidth < 800 ? '#5a5a5a' : '#404040' }, {
+        color: '#ffffff',
+        ease: 'none',
+        stagger: { each: 0.3 },
+        scrollTrigger: { trigger: letterMeta, start: 'top 92%', end: 'bottom 78%', scrub: true }
       });
     }
 
