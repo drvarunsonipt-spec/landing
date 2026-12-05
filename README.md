@@ -231,8 +231,9 @@ practice can do, are two different lists — the second one matters more.
   six conditions; nothing that thin competes for a commercial health query. The
   head term and the three highest-intent conditions now have dedicated pages of
   500–900 words each, with `MedicalWebPage` and `FAQPage` schema:
-  `online-physiotherapy.html`, `online-physiotherapy-back-pain.html`,
-  `online-physiotherapy-knee-pain.html`, `acl-rehabilitation-online.html`.
+  `online-physiotherapy.html`, `online-physiotherapy-back-pain.html`. The knee and ACL pages were removed
+  in Dec 2026 (the practice is back and neck only); `vercel.json` sends their
+  old URLs to the homepage.
 - **Internal linking.** A Conditions column in the sitewide footer, plus
   descriptive-anchor links from the services page and the homepage. New pages
   nothing links to are new pages nothing finds.
