@@ -85,6 +85,19 @@
       });
     });
 
+    // While a heading scrambles, keep its spaces where the real words have them. Without this the
+    // random letters form one long word that can't wrap, and the page gets wider than a phone.
+    function spacesKeeper(el) {
+      var real = el.textContent.replace(/\s+/g, ' ').trim();
+      return function () {
+        var t = el.textContent;
+        if (t === real || t.length !== real.length) return;
+        var out = '';
+        for (var i = 0; i < t.length; i++) out += real.charAt(i) === ' ' ? ' ' : t.charAt(i);
+        if (out !== t) el.textContent = out;
+      };
+    }
+
     // Headings scramble into place once, if the plugin is available
     if (window.ScrambleTextPlugin) {
       gsap.registerPlugin(ScrambleTextPlugin);
@@ -93,7 +106,7 @@
         ScrollTrigger.create({
           trigger: h, start: 'top 92%', once: true,
           onEnter: function () {
-            gsap.to(h, { duration: 0.9, scrambleText: { text: '{original}', chars: 'lowerCase', speed: 0.4, revealDelay: 0.1 } });
+            gsap.to(h, { duration: 0.9, scrambleText: { text: '{original}', chars: 'lowerCase', speed: 0.4, revealDelay: 0.1 }, onUpdate: spacesKeeper(h) });
           }
         });
       });
