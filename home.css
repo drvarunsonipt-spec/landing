@@ -395,3 +395,15 @@ html:not(.gs) .letter .w { color: inherit; }
   .why__list li { padding: 16px 18px 16px 46px; }
   .why__list li::before { left: 18px; top: 16px; }
 }
+
+/* Dr. Varun's own words, as a short signed quote */
+.dr-quote { max-width: 720px; margin: 22px 0 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--blue); }
+.dr-quote blockquote { margin: 0; }
+.dr-quote p { color: var(--text); font-size: 16px; line-height: 1.75; }
+.dr-quote figcaption { margin-top: 10px; color: var(--dim); font-size: 13px; line-height: 1.5; }
+.dr-quote figcaption::before { content: "\2014\00a0"; }
+.physio .dr-quote + .lead { margin-top: 22px; }
+@media (max-width: 680px) {
+  .dr-quote { padding-left: 16px; }
+  .dr-quote p { font-size: 15px; }
+}

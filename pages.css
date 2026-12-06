@@ -208,3 +208,16 @@
   .guide-card, .faq-item { padding: 20px; }
   .inner-actions .btn, .cta-box .btn { max-width: 100%; white-space: normal; text-align: center; }
 }
+
+/* Dr. Varun's own words, as a short signed quote */
+.dr-quote { max-width: 760px; margin: 30px 0 0; padding: 4px 0 4px 22px; border-left: 3px solid #36b0ff; }
+.dr-quote blockquote { margin: 0; }
+.dr-quote blockquote p { color: #e6e6e6; font-size: 18px; line-height: 1.7; }
+.dr-quote figcaption { margin-top: 12px; color: #9a9a9a; font-size: 14px; line-height: 1.5; }
+.dr-quote figcaption::before { content: "\2014\00a0"; }
+.cta-box > .dr-quote { margin-top: 24px; }
+.cta-box > .dr-quote + p { margin-top: 24px; }
+@media (max-width: 620px) {
+  .dr-quote { padding-left: 16px; }
+  .dr-quote blockquote p { font-size: 16px; }
+}
