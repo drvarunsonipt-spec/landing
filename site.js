@@ -97,6 +97,19 @@
     });
     // Where an element sits on the page, ignoring any movement
     function pageTop(el) { var t = 0; for (var n = el; n; n = n.offsetParent) t += n.offsetTop; return t; }
+    // The tallest the screen gets. Phone and tablet browsers (Safari on iPhone and iPad) hide
+    // their toolbars as you scroll down, so the screen grows and the page scrolls a little less
+    // far; finishing the last lines within that shorter distance keeps them from staying grey.
+    var tallest = 0;
+    function measureTallest() {
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+      document.body.appendChild(probe);
+      tallest = Math.max(window.innerHeight, probe.offsetHeight);
+      document.body.removeChild(probe);
+    }
+    measureTallest();
+    ScrollTrigger.addEventListener('refreshInit', measureTallest);
 
     var mm = gsap.matchMedia();
     mm.add({ desk: '(min-width: 800px)', mob: '(max-width: 799px)' }, function (ctx) {
@@ -106,7 +119,7 @@
       var grey = ctx.conditions.desk ? '#404040' : '#5a5a5a';
       var doneAt = ctx.conditions.desk ? 0.40 : 0.75;
       reading.forEach(function (r) {
-        function finish() { return Math.min(pageTop(r.el) + r.el.offsetHeight - window.innerHeight * doneAt, ScrollTrigger.maxScroll(window) - 4); }
+        function finish() { return Math.min(pageTop(r.el) + r.el.offsetHeight - window.innerHeight * doneAt, document.documentElement.scrollHeight - tallest - 4); }
         gsap.fromTo(r.words, { color: grey }, {
           color: function (i) { return r.to[i]; },
           ease: 'none',

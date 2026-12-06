@@ -193,3 +193,9 @@
   .tf__arrows { right: 16px; bottom: 16px; }
   .tf-page .wa { right: 16px; bottom: 64px; }
 }
+
+/* iPad portrait (761-900px wide): no room beside the question for the step number, so it
+   sits above the question, as on phones */
+@media (min-width: 761px) and (max-width: 900px) {
+  .tf__n { position: static; display: flex; margin-bottom: 8px; }
+}
