@@ -84,7 +84,7 @@ India.
 
 ## What was new in V5
 
-- **Real public pages** for About, Services, How It Works, Results, Resources,
+- **Real public pages** for About, Services, How It Works, Results, Resources (now Guides),
   FAQ, Booking, Contact, Privacy and Terms, each with its own metadata and
   canonical URL.
 - **Global positioning** replaces Pan-India public copy while keeping English
@@ -217,6 +217,34 @@ HTML so it is still correct with JS off.
 The site was rebuilt around search in one pass. What is done, and what only the
 practice can do, are two different lists — the second one matters more.
 
+### Dec 2026: back and neck pain only
+
+The practice now treats back and neck pain only, by live 1-on-1 video. The
+content was rebuilt in seven steps (keyword map, homepage, back page, neck
+page, How it works + profile, four guides, metadata and structured data).
+
+- **One main search term per page**, so pages don't compete with each other:
+  - `/`: online physiotherapy for back and neck pain
+  - `online-physiotherapy-back-pain.html`: lower back pain, sciatica, slip disc
+  - `online-physiotherapy-neck-pain.html`: neck pain, cervical spondylosis,
+    pinched nerve, tech neck
+  - `how-it-works.html`: how online physiotherapy works (the old
+    `online-physiotherapy.html` was merged into it; `vercel.json` 301s the old
+    address)
+  - `about.html`: Dr. Varun Soni (PT)
+  - four guides, listed on `resources.html` (labelled "Guides" in the menu):
+    `lower-back-pain-exercises-at-home.html`, `sciatica-exercises-at-home.html`,
+    `cervical-spondylosis-exercises.html`, `tech-neck-forward-head-posture.html`
+- **Medical review shown on every health page**: a byline naming Dr. Varun
+  Soni (PT), BPT, MPT (Sports), the NCAHP enrollment number and the date last
+  reviewed. `lastReviewed` in the structured data must match that date.
+- **Structured data**: each health page has one `MedicalWebPage` block
+  (`FAQPage` too where the page has FAQs). The FAQ markup must match the
+  visible questions and answers word for word: change both together.
+- **No prices or currency** anywhere, including the structured data. Fees are
+  shared on WhatsApp before booking.
+- **Red flags on every health page**, with 112 (India), 999 (UK) and 911 (US).
+
 ### Done in the code
 
 - **Titles, descriptions and H1s target queries.** Every H1 was brand voice with
@@ -290,11 +318,16 @@ Google Business Profile.
 ```
 index.html          landing page + inline SVG sprite (all icons)
 404.html            not-found page, shared chrome
-about.html          clinician and care approach
-services.html       detailed service overview
-how-it-works.html   international online-care journey
+about.html          Dr. Varun Soni (PT): qualifications, spine training
+services.html       back and neck services, each linked to its page
+how-it-works.html   how online physiotherapy works, step by step
+online-physiotherapy-back-pain.html   lower back pain and sciatica
+online-physiotherapy-neck-pain.html   neck pain and cervical spondylosis
+lower-back-pain-exercises-at-home.html, sciatica-exercises-at-home.html,
+cervical-spondylosis-exercises.html, tech-neck-forward-head-posture.html
+                    the four guides
 results.html        substantiated results and review policy
-resources.html      patient education
+resources.html      the Guides hub
 faq.html            booking and care questions
 book.html           dedicated timezone-aware booking flow
 contact.html        international contact route
@@ -305,7 +338,7 @@ script.js           rAF scroll engine, wheel picker, booking form, reviews
 page.js             theme, navigation and footer behaviour for content pages
 privacy.html        DPDP-facing privacy policy (draft — needs review)
 review.html         private review submission, ?t=TOKEN
-sitemap.xml         all eleven public URLs
+sitemap.xml         all seventeen public URLs
 robots.txt          allows everything except review.html
 assets/             photos, logo, OG image
 apps-script/

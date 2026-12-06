@@ -230,6 +230,11 @@
       var plain = document.createElement('span');
       while (h.firstChild && h.firstChild.nodeName !== 'B' && h.firstChild.nodeName !== 'BR') plain.appendChild(h.firstChild);
       h.insertBefore(plain, h.firstChild);
+      // The scramble trims the words it animates, so the space before a <b> accent lives outside them
+      if (/\s$/.test(plain.textContent)) {
+        plain.textContent = plain.textContent.replace(/\s+$/, '');
+        h.insertBefore(document.createTextNode(' '), plain.nextSibling);
+      }
       targets.unshift(plain);
       ScrollTrigger.create({
         trigger: h, start: 'top 92%', once: true,
