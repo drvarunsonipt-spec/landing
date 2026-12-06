@@ -113,20 +113,32 @@
 
     var mm = gsap.matchMedia();
     mm.add({ desk: '(min-width: 800px)', mob: '(max-width: 799px)' }, function (ctx) {
-      // Same timing as the homepage letter: a word starts when its line passes 80% down the
-      // screen; the block is white once its bottom reaches 40% (75% on phones). Text near the
-      // foot of the page finishes by the time you can't scroll any further.
+      // Like the letter on the homepage, one point moves down through the text and each word turns
+      // white as the point passes it, in reading order: never several lines half-white at once.
+      // The point sits 60% of the way down the screen (78% on phones), the middle of where the
+      // letter's own point travels. In the last screen of the page it speeds up to the bottom edge,
+      // so every word is white by the time you can't scroll any further.
       var grey = ctx.conditions.desk ? '#404040' : '#5a5a5a';
-      var doneAt = ctx.conditions.desk ? 0.40 : 0.75;
+      var line = ctx.conditions.desk ? 0.60 : 0.78;
+      // The scroll position at which the point reaches a given height on the page
+      function reach(y) {
+        var vh = window.innerHeight;
+        var last = document.documentElement.scrollHeight - tallest - 4; // as far as the page surely scrolls
+        var fast = last - vh * (1 - line);                             // where the point starts to speed up
+        var s = y - vh * line;
+        return s <= fast ? s : Math.min(fast + (s - fast) / 2, last);
+      }
       reading.forEach(function (r) {
-        function finish() { return Math.min(pageTop(r.el) + r.el.offsetHeight - window.innerHeight * doneAt, document.documentElement.scrollHeight - tallest - 4); }
+        // From the block's first word to its last (a list inside a list item has its own timing)
+        var firstWord = r.words[0], lastWord = r.words[r.words.length - 1];
+        function end() { return reach(pageTop(lastWord) + lastWord.offsetHeight); }
         gsap.fromTo(r.words, { color: grey }, {
           color: function (i) { return r.to[i]; },
           ease: 'none',
           stagger: { each: 0.3 },
           scrollTrigger: {
-            trigger: r.el, scrub: true, end: finish,
-            start: function () { return Math.min(pageTop(r.el) - window.innerHeight * 0.80, finish() - 1); }
+            trigger: r.el, scrub: true, end: end,
+            start: function () { return Math.min(reach(pageTop(firstWord)), end() - 1); }
           }
         });
       });
