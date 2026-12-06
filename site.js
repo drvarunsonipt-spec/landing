@@ -1,6 +1,7 @@
 /* PhysioBeats — shared behaviour for the content pages: floating header and
    mobile menu, booking-link attribution, footer year, and (where the libraries
-   load) smooth scrolling with scroll-linked reveals like the homepage.
+   load) smooth scrolling with scroll-linked reveals like the homepage,
+   including reading text that turns from grey to white word by word.
    The booking page also loads script.js for its form; it sets
    data-no-smooth on <body> so its date wheel keeps native scrolling. */
 (function () {
@@ -61,8 +62,62 @@
       gsap.fromTo(heroItems, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power2.inOut', stagger: 0.15, delay: 0.05 });
     }
 
+    // Reading text: like the letter on the homepage, each word starts dark grey and turns
+    // white in turn as you scroll down. The page title block, forms, buttons and links keep
+    // their colours; small print (captions, references, the disclaimer) only reaches its own grey.
+    var READ = 'p, li, figcaption, dd';
+    var KEEP = '.inner-hero, form, nav, a, button, .btn, svg, [aria-hidden="true"], [data-no-fade]';
+    var SMALL = '.disclaimer, .ref-list, .cite, figcaption';
+    var reading = [];
+    $$('main p, main li, main figcaption, main dd').forEach(function (block) {
+      if (block.closest(KEEP)) return;
+      var words = [], texts = [];
+      var walk = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null, false);
+      while (walk.nextNode()) texts.push(walk.currentNode);
+      texts.forEach(function (node) {
+        var parent = node.parentNode;
+        if (!/\S/.test(node.nodeValue) || parent.closest(READ) !== block || parent.closest(KEEP)) return;
+        var frag = document.createDocumentFragment();
+        node.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (!/\S/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement('span');
+          w.className = 'rw';
+          w.textContent = part;
+          frag.appendChild(w);
+          words.push(w);
+        });
+        parent.replaceChild(frag, node);
+      });
+      if (words.length) reading.push({ el: block, words: words });
+    });
+    // Each word's final colour, read once all words are wrapped (one style pass, not one per block)
+    reading.forEach(function (r) {
+      r.to = r.words.map(function (w) { return w.parentNode.closest(SMALL) ? getComputedStyle(w).color : '#ffffff'; });
+    });
+    // Where an element sits on the page, ignoring any movement
+    function pageTop(el) { var t = 0; for (var n = el; n; n = n.offsetParent) t += n.offsetTop; return t; }
+
     var mm = gsap.matchMedia();
     mm.add({ desk: '(min-width: 800px)', mob: '(max-width: 799px)' }, function (ctx) {
+      // Same timing as the homepage letter: a word starts when its line passes 80% down the
+      // screen; the block is white once its bottom reaches 40% (75% on phones). Text near the
+      // foot of the page finishes by the time you can't scroll any further.
+      var grey = ctx.conditions.desk ? '#404040' : '#5a5a5a';
+      var doneAt = ctx.conditions.desk ? 0.40 : 0.75;
+      reading.forEach(function (r) {
+        function finish() { return Math.min(pageTop(r.el) + r.el.offsetHeight - window.innerHeight * doneAt, ScrollTrigger.maxScroll(window) - 4); }
+        gsap.fromTo(r.words, { color: grey }, {
+          color: function (i) { return r.to[i]; },
+          ease: 'none',
+          stagger: { each: 0.3 },
+          scrollTrigger: {
+            trigger: r.el, scrub: true, end: finish,
+            start: function () { return Math.min(pageTop(r.el) - window.innerHeight * 0.80, finish() - 1); }
+          }
+        });
+      });
+
       var end = ctx.conditions.desk ? 'top 30%' : 'top 78%';
       rv.forEach(function (el) {
         if (el.closest('.inner-hero')) {

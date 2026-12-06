@@ -243,3 +243,6 @@
   .toc .toc__list li { font-size: 14px; }
   .author-box { padding: 20px; }
 }
+
+/* Reading text that brightens on scroll (site.js) prints in its normal colour */
+@media print { .rw { color: inherit !important; } }
