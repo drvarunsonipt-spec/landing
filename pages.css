@@ -221,3 +221,25 @@
   .dr-quote { padding-left: 16px; }
   .dr-quote blockquote p { font-size: 16px; }
 }
+
+/* Lower back pain hub: "On this page" index, citations, author box, references */
+.toc { max-width: 760px; margin-top: 26px; padding: 16px 0 18px; border-top: 1px solid #1f1f1f; border-bottom: 1px solid #1f1f1f; }
+.toc .toc__title { margin: 0 0 10px; color: #9a9a9a; font: 600 12px/1.4 'Poppins', sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.toc .toc__list { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
+.toc .toc__list li { margin: 0; font-size: 15px; line-height: 1.5; }
+.toc__list a { color: #36b0ff; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.toc__list a::after { content: "\00a0\2193"; content: "\00a0\2193" / ""; display: inline-block; }
+.cite { color: #8a8a8a; font-size: .8em; white-space: nowrap; }
+.cite a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.cite a:hover, .cite a:focus-visible { color: #36b0ff; }
+.author-box { padding: 24px 26px; border: 1px solid #1c1c1c; border-radius: 16px; background: #0d0d0d; }
+.author-box > * + * { margin-top: 10px; }
+.prose .author-box h2 { margin-top: 0; font-size: 20px; line-height: 1.3; }
+.prose .ref-list li { color: #8a8a8a; font-size: 14px; line-height: 1.6; }
+.prose .ref-list li + li { margin-top: 6px; }
+.content-card--wide { grid-column: 1 / -1; }
+@media (max-width: 620px) {
+  .toc .toc__list { gap: 8px 18px; }
+  .toc .toc__list li { font-size: 14px; }
+  .author-box { padding: 20px; }
+}

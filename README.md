@@ -232,6 +232,9 @@ page, How it works + profile, four guides, metadata and structured data).
     `online-physiotherapy.html` was merged into it; `vercel.json` 301s the old
     address)
   - `about.html`: Dr. Varun Soni (PT)
+  - `lower-back-pain.html`: lower back pain itself (symptoms, causes, relief).
+    It is the hub for the back guides, with an "On this page" index and 12
+    numbered references; the service page keeps the treatment terms.
   - four guides, listed on `resources.html` (labelled "Guides" in the menu):
     `lower-back-pain-exercises-at-home.html`, `sciatica-exercises-at-home.html`,
     `cervical-spondylosis-exercises.html`, `tech-neck-forward-head-posture.html`
@@ -323,6 +326,7 @@ services.html       back and neck services, each linked to its page
 how-it-works.html   how online physiotherapy works, step by step
 online-physiotherapy-back-pain.html   lower back pain and sciatica
 online-physiotherapy-neck-pain.html   neck pain and cervical spondylosis
+lower-back-pain.html  lower back pain: symptoms, causes, relief (the hub)
 lower-back-pain-exercises-at-home.html, sciatica-exercises-at-home.html,
 cervical-spondylosis-exercises.html, tech-neck-forward-head-posture.html
                     the four guides
@@ -338,7 +342,7 @@ script.js           rAF scroll engine, wheel picker, booking form, reviews
 page.js             theme, navigation and footer behaviour for content pages
 privacy.html        DPDP-facing privacy policy (draft — needs review)
 review.html         private review submission, ?t=TOKEN
-sitemap.xml         all seventeen public URLs
+sitemap.xml         all eighteen public URLs
 robots.txt          allows everything except review.html
 assets/             photos, logo, OG image
 apps-script/
